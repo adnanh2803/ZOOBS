@@ -360,7 +360,7 @@
 			"keywords": ["209", "tuđe tablice", "preduzeće", "registarske tablice"],
 			"ucinilac": "preduzeće ili pravno lice",
 			"clan_norme": "Član 209. stav (1)",
-			"citat_norme": "Za vozila koja se registriraju u Bosni i Hercegovini izdaje se jedna od sljedećih registarskih tablica: registarske tablice za motorna vozila, registarske tablice za priključna vozila, registarske tablice za motocikle (...).",
+			"citat_norme": "Za vozila koja se registriraju u Bosni i Hercegovini izdaje se jedna od sljedećih registarskih tablica: 1) registarske tablice za motorna vozila; 2) registarske tablice za priključna vozila; 3) registarske tablice za motocikle;",
 			"tekst": "na vozilu koristi registarske tablice koje nisu izdate za to vozilo (član 209. stav (1));",
 			"kazne_dodatno": [{ "ucinilac": "odgovorno lice", "min": 100, "max": 300, "osnov": "st. (2)" }],
 			"opis": "Za vozača postoji kazna iz čl. 234a st. 1 tač. 9 s obaveznom zabranom i bodovima.",

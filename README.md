@@ -28,8 +28,14 @@ node scripts/tester-queries.mjs  # police queries hit the right record (needs de
 
 ```sh
 npm run check
-npm run build
+npm run build                          # FreeMilk preview/published site (base '/')
+npx vite build --mode github            # GitHub Pages site (base '/ZOOBS')
 ```
+
+The build writes the site to `build/`. The top-level `index.html` is the entry
+FreeMilk looks for to recognise the project; the built site is what gets served.
+Base is `''` in a normal build, so the preview and published site resolve their
+links at the domain root; the GitHub Pages build (`--mode github`) keeps `/ZOOBS`.
 
 ## Data layout
 

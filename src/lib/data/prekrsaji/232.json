@@ -156,7 +156,7 @@
 			"keywords": ["206", "proizvodnja", "preuređenje", "popravka", "vozila"],
 			"ucinilac": "preduzeće ili pravno lice",
 			"clan_norme": "Član 206.",
-			"citat_norme": "Član 206. uređuje uvjete pod kojima se pojedinačno proizvode, preuređuju ili u većem obimu popravljaju motorna i priključna vozila.",
+			"citat_norme": "Motorna i priključna vozila, koja se pojedinačno proizvode, prepravljaju ili popravljaju u većem obimu ili su im oštećeni sklopovi i uređaji značajni za sigurno učešće u saobraćaju na putevima prije puštanja u saobraćaj, moraju biti podvrgnuta ocjenjivanju usklađenosti konstrukcionih i sigurnosnih karakteristika s odgovarajućim važećim propisima u Bosni i Hercegovini i na osnovu pozitivnih rezultata izdaje se uvjerenje (certifikat).",
 			"tekst": "pojedinačno proizvodi, preuređuje ili popravlja u većem obimu vozila na motorni pogon i priključna vozila protivno odredbama člana 206.",
 			"kazne_dodatno": [
 				{ "ucinilac": "fizičko lice (samostalna djelatnost)", "min": 1000, "max": 5000, "osnov": "st. (1)" },

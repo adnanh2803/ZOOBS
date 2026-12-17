@@ -87,7 +87,7 @@
 			"keywords": ["radnja vozilom", "36", "provjera", "uključivanje", "skretanje", "vožnja unazad"],
 			"ucinilac": "vozač",
 			"clan_norme": "Član 36. stav (1)",
-			"citat_norme": "Vozač koji namjerava obaviti neku radnju vozilom na putu ili vozilo uključiti u saobraćaj smije početi takvu radnju samo ako se prethodno uvjerio da to može učiniti bez opasnosti za druge učesnike u saobraćaju ili imovinu, vodeći pritom računa o položaju vozila i pravcu i brzini kretanja.",
+			"citat_norme": "Vozač koji namjerava obaviti neku radnju vozilom na putu ili vozilo uključiti u saobraćaj (pomjeranje vozila udesno ili ulijevo, mijenjanje saobraćajne trake, preticanje, obilaženje, zaustavljanje, skretanje udesno ili ulijevo, polukružno okretanje, vožnja unazad i sl.) smije početi takvu radnju samo ako se prethodno uvjerio da to može učiniti bez opasnosti za druge učesnike u saobraćaju ili imovinu, vodeći pritom računa o položaju vozila i pravcu i brzini kretanja.",
 			"tekst": "vozač koji namjerava na putu obaviti neku radnju vozilom a prethodno se nije uvjerio da to može učiniti bez opasnosti za druge učesnike u saobraćaju ili za imovinu (član 36.);",
 			"opis": "Opća klauzula za sve radnje vozilom: pomjeranje, promjena trake, preticanje, skretanje, polukružno okretanje, vožnja unazad. Otvaranje vrata ima posebnu tačku (čl. 239 st. 1 tač. 16).",
 			"postupanje": [
@@ -449,7 +449,7 @@
 			"keywords": ["158", "evropski izvještaj", "prijava", "nezgoda", "statistika"],
 			"ucinilac": "lice",
 			"clan_norme": "Član 158. st. (2) i (3)",
-			"citat_norme": "Učesnici u saobraćajnoj nezgodi sa manjom materijalnom štetom dužni su popuniti i potpisati evropski izvještaj o saobraćajnoj nezgodi.",
+			"citat_norme": "Poslije saobraćajne nezgode u kojoj je prouzrokovana samo manja materijalna šteta, vozači su dužni odmah ukloniti vozila s kolovoza i razmijeniti lične podatke, te popuniti i potpisati obrazac evropskog izvještaja o saobraćajnoj nezgodi.",
 			"tekst": "ako ne postupi prema odredbama člana 158. st. (2) i (3);",
 			"opis": "Tekst tačke upućuje na čl. 158 st. (2) i (3). Citat norme ovdje je skraćen prikaz tih stavova — provjeri doslovni tekst prije izricanja (status nacrta).",
 			"postupanje": [
@@ -505,7 +505,7 @@
 			"keywords": ["kandidat", "instruktor", "180", "ispit", "osposobljavanje"],
 			"ucinilac": "kandidat za vozača",
 			"clan_norme": "Član 180.",
-			"citat_norme": "Član 180. uređuje pravila ponašanja kandidata za vozača i instruktora vožnje tokom osposobljavanja i ispita.",
+			"citat_norme": "Za vrijeme obučavanja kandidata iz upravljanja motornim vozilom instruktor vožnje kod sebe mora imati: vozačku dozvolu, dozvolu instruktora vožnje i dnevnik rada instruktora vožnje i dužan ih je pokazati na zahtjev ovlaštenog lica.",
 			"tekst": "kandidat za vozača i instruktor vožnje ako postupe suprotno odredbama člana 180. ovog zakona;",
 			"opis": "Tačka pokriva oba lica. Sadržaj zabrane je u čl. 180, pa ga treba citirati doslovno u zapisniku. Isti prekršaj postoji i u čl. 235 st. 1 tač. 27a s višom kaznom.",
 			"postupanje": [

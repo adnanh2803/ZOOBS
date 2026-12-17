@@ -334,7 +334,7 @@
 			"keywords": ["invaliditet", "parkiranje", "73", "poseban iznos", "200"],
 			"ucinilac": "vozač",
 			"clan_norme": "Član 73. stav (1) tačka 12)",
-			"citat_norme": "Vozač ne smije zaustaviti ili parkirati vozilo naročito: 12) na mjestu koje je označeno kao parking-prostor za lica s invaliditetom ako vozilo nije obilježeno znakom iz člana 29. st. (2) i (3) ovog zakona;",
+			"citat_norme": "12) na mjestu koje je označeno kao parking-prostor za lica s invaliditetom ako vozilo nije obilježeno znakom iz člana 29. st. (2) i (3) ovog zakona;",
 			"tekst": "Izuzetno, vozač koji zaustavi ili parkira svoje vozilo protivno odredbama člana 73. stav (1) tačka 12) kaznit će se novčanom kaznom u iznosu od 200,00 KM.",
 			"kazna": {
 				"min": 200,
@@ -468,7 +468,7 @@
 			"keywords": ["100", "bicikl", "stabilnost", "slušalice", "telefon", "upravljač"],
 			"ucinilac": "vozač",
 			"clan_norme": "Član 100.",
-			"citat_norme": "Vozač bicikla, mopeda, lakog motocikla i motocikla mora upravljati vozilom na način kojim se ne umanjuje stabilnost vozila i ne ometaju drugi učesnici u saobraćaju, a naročito ne smije: 1) ispuštati upravljač iz ruku (...); 7) upotrebljavati na oba uha slušalice za audiouređaje, 8) upotrebljavati mobilni telefon.",
+			"citat_norme": "Vozač bicikla, mopeda, lakog motocikla i motocikla mora upravljati vozilom na način kojim se ne umanjuje stabilnost vozila i ne ometaju drugi učesnici u saobraćaju, a naročito ne smije:",
 			"tekst": "vozač bicikla, mopeda ili lahkog motocikla ili motocikla koji postupi protivno odredbama člana 100.;",
 			"opis": "Obuhvata osam zabranjenih radnji, uključujući telefon i slušalice na oba uha.",
 			"postupanje": [

@@ -27,7 +27,13 @@ function sourceText(path) {
 	const file = path.split('#')[0];
 	if (!cache.has(file)) {
 		try {
-			cache.set(file, norm(readFileSync(file, 'utf8')));
+			// Drop markdown blockquote markers so a quote that wraps over a
+			// blockquote line still matches the plain law text.
+			const raw = readFileSync(file, 'utf8')
+				.split('\n')
+				.map((l) => l.replace(/^\s*>\s?/, ''))
+				.join('\n');
+			cache.set(file, norm(raw));
 		} catch {
 			cache.set(file, null);
 		}
@@ -37,6 +43,19 @@ function sourceText(path) {
 
 /** File part of a source_md value ("docs/x.md#clan-5" -> "docs/x.md"). */
 const fileOf = (p) => p.split('#')[0];
+
+/** Longest prefix of `quote` (up to 120 chars) found in any source file. */
+function prefiks(quote, paths) {
+	const seg = norm(quote).split(/\(\.\.\.\)|…/g)[0].trim();
+	const texts = paths.map(sourceText).filter((t) => t !== null);
+	let best = 0;
+	for (const text of texts) {
+		let i = 0;
+		while (i < Math.min(seg.length, 120) && text.includes(seg.slice(0, i + 1))) i++;
+		best = Math.max(best, i);
+	}
+	return best;
+}
 
 /**
  * True when `quote` occurs in any of the given source files. A quote may elide
@@ -103,12 +122,12 @@ for (const file of readdirSync(DATA_DIR)) {
 			const izvori = [data.source_md, PRAVILA].join(' ni u ');
 
 			if (!normOk) {
-				const msg = `${where}: citat_norme nije doslovno u ${izvori}: "${t.citat_norme.slice(0, 70)}…"`;
+				const msg = `${where}: citat_norme nije doslovno u ${izvori} (poklapa se prvih ${prefiks(t.citat_norme, [data.source_md, PRAVILA])} znakova): "${t.citat_norme.slice(0, 70)}…"`;
 				if (t.status === 'nacrt') warnings.push(msg);
 				else errors.push(msg);
 			}
 			if (!tekstOk) {
-				const msg = `${where}: tekst tačke nije doslovno u ${izvori}: "${t.tekst.slice(0, 70)}…"`;
+				const msg = `${where}: tekst tačke nije doslovno u ${izvori} (poklapa se prvih ${prefiks(t.tekst, [data.source_md, PRAVILA])} znakova): "${t.tekst.slice(0, 70)}…"`;
 				if (t.status === 'nacrt') warnings.push(msg);
 				else errors.push(msg);
 			}

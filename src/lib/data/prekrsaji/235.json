@@ -195,7 +195,7 @@
 			"keywords": ["preticanje", "61", "vozilo iza"],
 			"ucinilac": "vozač",
 			"clan_norme": "Član 61. stav (1) tačka 2)",
-			"citat_norme": "Vozač ne smije vozilom početi preticanje ili obilaženje: 2) ako je vozač koji se kreće iza njega počeo preticanje;",
+			"citat_norme": "2) ako je vozač koji se kreće iza njega počeo preticanje;",
 			"tekst": "vozač koji počne preticanje ili obilaženje kad je vozač vozila koje se kreće iza njega počeo preticanje (član 61. stav (1) tačka 2.);",
 			"opis": "Klasična situacija nastanka nezgode pri istovremenom preticanju.",
 			"postupanje": [
@@ -211,7 +211,7 @@
 			"keywords": ["preticanje", "61", "znak", "pokazivač pravca"],
 			"ucinilac": "vozač",
 			"clan_norme": "Član 61. stav (1) tačka 3)",
-			"citat_norme": "Vozač ne smije vozilom početi preticanje ili obilaženje: 3) ako je vozač koji je ispred njega na istoj saobraćajnoj traci dao znak da namjerava da pretekne ili obiđe vozilo koje je ispred njegovog vozila, ili da obiđe drugu prepreku na putu;",
+			"citat_norme": "3) ako je vozač koji je ispred njega na istoj saobraćajnoj traci dao znak da namjerava da pretekne ili obiđe vozilo koje je ispred njegovog vozila, ili da obiđe drugu prepreku na putu;",
 			"tekst": "vozač koji počne preticanje kad je vozač vozila koje se na istoj saobraćajnoj traci kreće ispred njega dao znak da namjerava izvršiti preticanje ili obilaženje (član 61. stav (1) tačka 3.);",
 			"opis": "Zaštita najavljenog preticanja. Znak mora biti dat pokazivačem pravca (čl. 37).",
 			"postupanje": [
@@ -227,7 +227,7 @@
 			"keywords": ["preticanje", "61", "suprotni smjer", "traka", "ugrožavanje"],
 			"ucinilac": "vozač",
 			"clan_norme": "Član 61. stav (1) tačka 4)",
-			"citat_norme": "Vozač ne smije vozilom početi preticanje ili obilaženje: 4) ako saobraćajna traka kojom namjerava izvršiti preticanje nije slobodna na dovoljnom rastojanju tako da bi, vodeći računa o razlici između brzine kretanja svog vozila za vrijeme preticanja i brzine kretanja vozila drugih učesnika u saobraćaju koje namjerava preteći, preticanjem ugrozio sigurnost saobraćaja, ili omeo saobraćaj iz suprotnog smjera;",
+			"citat_norme": "4) ako saobraćajna traka kojom namjerava izvršiti preticanje nije slobodna na dovoljnom rastojanju tako da bi, vodeći računa o razlici između brzine kretanja svog vozila za vrijeme preticanja i brzine kretanja vozila drugih učesnika u saobraćaju koje namjerava preteći, preticanjem ugrozio sigurnost saobraćaja, ili omeo saobraćaj iz suprotnog smjera;",
 			"tekst": "vozač koji počne preticanje kad saobraćajna traka kojom namjerava to učiniti nije slobodna na dovoljnom odstojanju i time ugrozi ili ometa saobraćaj iz suprotnog smjera (član 61. stav (1) tačka 4.);",
 			"opis": "Najčešći uzrok čelnih sudara pri preticanju. Dokazuje se mjerenjem rastojanja i brzina.",
 			"postupanje": [
@@ -243,7 +243,7 @@
 			"keywords": ["preticanje", "61", "prinudno zaustavljanje", "vraćanje u traku"],
 			"ucinilac": "vozač",
 			"clan_norme": "Član 61. stav (1) tač. 5) i 6)",
-			"citat_norme": "Vozač ne smije vozilom početi preticanje ili obilaženje: 5) ako po izvršenom preticanju ili obilaženju ne bi ponovo mogao zauzeti položaj na saobraćajnoj traci kojom se kretao prije preticanja ili obilaženja, i to bez ometanja ili ugrožavanja ostalih učesnika u saobraćaju (...); 6) saobraćajnom trakom koja je namijenjena za prinudno zaustavljanje vozila;",
+			"citat_norme": "5) ako po izvršenom preticanju ili obilaženju ne bi ponovo mogao zauzeti položaj na saobraćajnoj traci kojom se kretao prije preticanja ili obilaženja, i to bez ometanja ili ugrožavanja ostalih učesnika u saobraćaju, osim kad za preticanje ili obilaženje koristi saobraćajnu traku koja je zabranjena za saobraćaj vozila iz suprotnog smjera;",
 			"tekst": "vozač koji počne preticanje ili obilaženje na saobraćajnoj traci koja je namijenjena kretanju vozila iz suprotnog smjera ako po izvršenom preticanju ili obilaženju ne može bez ometanja ili ugrožavanja drugih učesnika u saobraćaju ponovo zauzeti položaj na saobraćajnoj traci kojom se kretao prije počinjanja preticanja ili obilaženja, kao i vozač koji počne preticanje na saobraćajnoj traci koja je namijenjena prinudnom zaustavljanju vozila (član 61. stav (1) tač. 5. i 6.);",
 			"opis": "Obuhvata dvije zabrane: preticanje bez mogućnosti vraćanja u traku i preticanje trakom za prinudno zaustavljanje.",
 			"postupanje": [
@@ -259,7 +259,7 @@
 			"keywords": ["preticanje", "tunel", "61", "jedna traka"],
 			"ucinilac": "vozač",
 			"clan_norme": "Član 61. stav (1) tačka 7)",
-			"citat_norme": "Vozač ne smije vozilom početi preticanje ili obilaženje: 7) neposredno ispred tunela i u tunelu koji po smjeru kretanja ima samo jednu saobraćajnu traku.",
+			"citat_norme": "7) neposredno ispred tunela i u tunelu koji po smjeru kretanja ima samo jednu saobraćajnu traku.",
 			"tekst": "vozač koji počne preticanje neposredno ispred tunela i u tunelu koji po smjeru kretanja ima samo jednu saobraćajnu traku suprotno odredbama člana 61. stav (1) tačka 7) ovog zakona;",
 			"opis": "Zabrana važi samo za tunel s jednom trakom po smjeru.",
 			"postupanje": [

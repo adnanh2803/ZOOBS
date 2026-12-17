@@ -468,7 +468,7 @@
 			"keywords": ["teret", "127", "raspored", "pričvršćenje", "stabilnost"],
 			"ucinilac": "vozač",
 			"clan_norme": "Član 127. stav (2) tač. 2) do 5)",
-			"citat_norme": "Teret na vozilu treba biti tako raspoređen i, prema potrebi, pričvršćen i pokriven da: 2) ne umanjuje u većoj mjeri stabilnost vozila i ne otežava upravljanje vozilom; 3) ne umanjuje vozaču preglednost puta; 4) ne stvara suvišnu buku i ne rasipa se po putu; 5) ne zaklanja svjetlosne i svjetlosno-signalne uređaje na vozilu, registarske tablice i druge propisane oznake na vozilu.",
+			"citat_norme": "Teret na vozilu treba biti tako raspoređen i, prema potrebi, pričvršćen i pokriven da:",
 			"tekst": "vozač koji optereti vozilo kojim upravlja protivno odredbama člana 127. stav (2) tač. od 2. do 5.;",
 			"opis": "Prva tačka stava (2) — ugrožavanje sigurnosti i šteta na putu — kažnjava se po čl. 236 st. 1 tač. 20.",
 			"postupanje": [
@@ -516,7 +516,7 @@
 			"keywords": ["alkohol", "0,0", "0,3", "174", "profesionalni", "mladi vozač", "instruktor"],
 			"ucinilac": "vozač",
 			"clan_norme": "Član 174. stav (3)",
-			"citat_norme": "Smatrat će se da su pod djelovanjem alkohola lica za koja se analizom krvi ili krvi i urina ili drugom metodom mjerenja količine alkohola u organizmu utvrdi da količina alkohola u krvi iznosi više od 0,0 g/kg (...): 1) vozač motornog vozila kategorije C, CE, D i DE i vozači potkategorije C1, C1E i D1 i D1E; 2) vozač vozila kojim se vrši javni prijevoz; 3) vozač vozila kome je upravljanje vozilom osnovno zanimanje; 4) instruktor vožnje; 5) kandidat za vozača; 6) vozač koji ima manje od 21 godine starosti ili manje od tri godine vozačkog iskustva.",
+			"citat_norme": "Smatrat će se da su pod djelovanjem alkohola lica za koja se analizom krvi ili krvi i urina ili drugom metodom mjerenja količine alkohola u organizmu utvrdi da količina alkohola u krvi iznosi više od 0,0 g/kg, ili ako je prisustvo alkohola u organizmu utvrđeno odgovarajućim sredstvima ili aparatima za mjerenje alkoholiziranosti, što odgovara količinama većim od 0,0 g/kg, ili kod kojih se, bez obzira na količinu alkohola u krvi, stručnim pregledom utvrdi da pokazuje znakove poremećenosti izazvane djelovanjem alkohola:",
 			"tekst": "vozač koji upravlja ili počne upravljati vozilom u saobraćaju na putu ili instruktor vožnje dok osposobljava kandidata za vozača u praktičnom upravljanju vozilom kod kojeg se utvrdi da količina alkohola u krvi prelazi 0,0g/kg do 0,3g/kg (član 174. stav (3));",
 			"opseg": { "min": 0, "max": 0.3, "jedinica": "promil" },
 			"opis": "Nulta tolerancija za profesionalne vozače, instruktore, kandidate i vozače mlađe od 21 godine ili s manje od tri godine iskustva.",

@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
-export default defineConfig(({ command }) => ({
+export default defineConfig(({ mode }) => ({
 	plugins: [
 		tailwindcss(),
 		sveltekit({
@@ -13,9 +13,10 @@ export default defineConfig(({ command }) => ({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 			adapter: adapter({ fallback: '404.html' }),
-			// Project site serves under /ZOOBS on GitHub Pages; keep root in dev
-			// so `npm run dev` loop in AGENTS.md keeps working unchanged.
-			paths: { base: command === 'serve' ? '' : '/ZOOBS' }
+			// FreeMilk serves the preview and published site at the domain root, so
+			// `npm run build` uses base ''. GitHub Pages serves a project site under
+			// /ZOOBS, so that publish is built with `vite build --mode github`.
+			paths: { base: mode === 'github' ? '/ZOOBS' : '' }
 		}),
 		// Offline PWA: precache app shell; pages cached on first visit
 		// (StaleWhileRevalidate), so the handbook works roadside without internet.
