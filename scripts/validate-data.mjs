@@ -23,15 +23,20 @@ const norm = (s) => s.replace(/\s+/g, ' ').trim();
 const cache = new Map();
 
 function sourceText(path) {
-	if (!cache.has(path)) {
+	// source_md may carry a '#clan-XXX' anchor; the file is what matters.
+	const file = path.split('#')[0];
+	if (!cache.has(file)) {
 		try {
-			cache.set(path, norm(readFileSync(path, 'utf8')));
+			cache.set(file, norm(readFileSync(file, 'utf8')));
 		} catch {
-			cache.set(path, null);
+			cache.set(file, null);
 		}
 	}
-	return cache.get(path);
+	return cache.get(file);
 }
+
+/** File part of a source_md value ("docs/x.md#clan-5" -> "docs/x.md"). */
+const fileOf = (p) => p.split('#')[0];
 
 /**
  * True when `quote` occurs in any of the given source files. A quote may elide
