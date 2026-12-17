@@ -6,41 +6,43 @@
 	type Veza = { label: string; href: string };
 	type Izmjena = { naslov: string; opis: string; veze: Veza[] };
 
+	// Link straight to the tačka ids: the old curated slugs still resolve at
+	// runtime through id-aliases, but prerender only generates pages for ids.
 	const izmjene: Izmjena[] = [
 		{
 			naslov: 'Obijesna vožnja — novi član 42a i kazna 234b',
 			opis: '2.000–3.000 KM, zabrana 6 mj., 2 boda. Uz nezgodu 3.000–5.000 KM, zabrana 9 mj., 4 boda. Povrat u 2 godine → privremeno oduzimanje vozila na licu mjesta.',
-			veze: [{ label: 'Obijesna vožnja', href: `${base}/prekrsaj/obijesna-voznja` }]
+			veze: [{ label: 'Obijesna vožnja', href: `${base}/prekrsaj/234b-1` }]
 		},
 		{
 			naslov: 'Mobitel, antiradar, pojas — novi član 235a',
 			opis: 'Kazna podignuta sa 100–300 KM na 200–400 KM. Uz nezgodu: 400–2.000 KM + zabrana 1–6 mj. + 2 boda.',
 			veze: [
-				{ label: 'Mobilni telefon', href: `${base}/prekrsaj/mobilni` },
-				{ label: 'Antiradar', href: `${base}/prekrsaj/antiradar` },
-				{ label: 'Pojas', href: `${base}/prekrsaj/pojas` }
+				{ label: 'Mobilni telefon', href: `${base}/prekrsaj/235a-1-1` },
+				{ label: 'Antiradar', href: `${base}/prekrsaj/235a-1-2` },
+				{ label: 'Pojas', href: `${base}/prekrsaj/235a-1-3` }
 			]
 		},
 		{
 			naslov: 'Odbijanje testiranja — obavezan maksimum',
 			opis: 'Fiksno 1.000 KM (čl. 234a st. 5) + zadržavanje do 12 h uz znakove poremećenosti (čl. 224 st. 2).',
-			veze: [{ label: 'Odbijanje alkotestiranja', href: `${base}/prekrsaj/odbijanje-alkotest` }]
+			veze: [{ label: 'Odbijanje alkotestiranja', href: `${base}/prekrsaj/234a-1-10` }]
 		},
 		{
 			naslov: 'Trajno oduzimanje vozila — čl. 234a st. 4',
 			opis: 'Moguće uz kaznu za vožnju bez prava, neregistrovano vozilo, tuđe tablice, odbijanje testiranja i čl. 227 — ako su ispunjeni uslovi iz čl. 42a.',
 			veze: [
-				{ label: 'Bez dozvole', href: `${base}/prekrsaj/bez-dozvole` },
-				{ label: 'Neregistrovano vozilo', href: `${base}/prekrsaj/neregistrovano` },
-				{ label: 'Tuđe tablice', href: `${base}/prekrsaj/pogresne-tablice` }
+				{ label: 'Bez dozvole', href: `${base}/prekrsaj/234a-1-7` },
+				{ label: 'Neregistrovano vozilo', href: `${base}/prekrsaj/234a-1-8` },
+				{ label: 'Tuđe tablice', href: `${base}/prekrsaj/234a-1-9` }
 			]
 		},
 		{
 			naslov: 'Zadržavanje do 12 sati — čl. 224 st. 2',
 			opis: 'Vozač sa preko 1,5 g/kg ili koji odbije testiranje, uz znakove poremećenosti, zadržava se do prestanka djelovanja, najduže 12 h.',
 			veze: [
-				{ label: 'Alkohol preko 1,5', href: `${base}/prekrsaj/alkohol-15-plus` },
-				{ label: 'Odbijanje alkotestiranja', href: `${base}/prekrsaj/odbijanje-alkotest` }
+				{ label: 'Alkohol preko 1,5', href: `${base}/prekrsaj/234a-1-4` },
+				{ label: 'Odbijanje alkotestiranja', href: `${base}/prekrsaj/234a-1-10` }
 			]
 		},
 		{
