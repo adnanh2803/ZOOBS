@@ -273,7 +273,7 @@
 			"ucinilac": "vozač",
 			"clan_norme": "Član 102. stav (1)",
 			"citat_norme": "Vozač mopeda, lakog motocikla, motocikla, tricikla, lakog četvorocikla ili četverocikla, kao i lica koja se prevoze tim vozilima moraju za vrijeme vožnje nositi na glavi zakopčanu zaštitnu kacigu.",
-			"tekst": "vozač mopeda, lakog motocikla, motocikla, tricikla, lakog četvorocikla ili četverocikla, kao i lica koja se prevoze tim vozilima, koji za vrijeme vožnje ne nosi na glavi zakopčanu zaštitnu kacigu (član 102. stav (1));",
+			"tekst": "vozač mopeda, lakog motocikla, motocikla, tricikla, lakog četverocikla ili četverocikla, kao i lica koja se prevoze tim vozilima, koji za vrijeme vožnje ne nosi na glavi zakopčanu zaštitnu kacigu (član 102. stav (1));",
 			"opis": "Fiksna kazna 50 KM, odnosi se i na putnika. Za bicikliste postoji kazna iz čl. 238 st. 1 tač. 24.",
 			"postupanje": [
 				"Konstatuj vožnju bez zakopčane kacige, za vozača i putnika pojedinačno (čl. 102 st. 1).",
@@ -304,8 +304,8 @@
 			"keywords": ["bicikl", "alkohol", "prevoz", "102", "psihoaktivne", "putnik"],
 			"ucinilac": "vozač",
 			"clan_norme": "Član 102. stav (3)",
-			"citat_norme": "Vozač bicikla, mopeda, lakog motocikla, motocikla, tricikla, lakog četvorocikla ili četverocikla ne smije prevoziti lice koje je pod uticajem alkohola, odnosno psihoaktivnih supstanci ili iz drugih razloga nije sposobno da upravlja svojim postupcima.",
-			"tekst": "vozač bicikla, mopeda, lakog motocikla, motocikla, tricikla, lakog četvorocikla ili četverocikla koji prevozi lice koje je pod uticajem alkohola, odnosno psihoaktivnih supstanci ili iz drugih razloga nije sposobno da upravlja svojim postupcima (član 102. stav (3));",
+			"citat_norme": "Vozač bicikla, mopeda, lakog motocikla, motocikla, tricikla, lakog četverocikla ili četverocikla ne smije prevoziti lice koje je pod uticajem alkohola, odnosno psihoaktivnih supstanci ili iz drugih razloga nije sposobno da upravlja svojim postupcima.",
+			"tekst": "vozač bicikla, mopeda, lakog motocikla, motocikla, tricikla, lakog četverocikla ili četverocikla koji prevozi lice koje je pod uticajem alkohola, odnosno psihoaktivnih supstanci ili iz drugih razloga nije sposobno da upravlja svojim postupcima (član 102. stav (3));",
 			"opis": "Isti opis djela postoji i kao čl. 239 st. 1 tač. 21a s kaznom 30 KM — vidi napomenu i status nacrta.",
 			"postupanje": [
 				"Konstatuj stanje prevezenog lica (čl. 102 st. 3).",
