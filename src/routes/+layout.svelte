@@ -44,12 +44,17 @@
 
 <div class="min-h-screen bg-slate-100 text-slate-900">
 	<header class="sticky top-0 z-10 border-b bg-primary text-primary-foreground">
-		<div class="mx-auto flex max-w-4xl items-center justify-between gap-2 px-3 py-2 sm:px-4">
-			<a href="{base}/" class="truncate text-base font-bold sm:text-lg">🚔 Saobraćajni priručnik BiH</a>
-			<nav class="flex shrink-0 gap-1 text-sm">
+		<div
+			class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-x-2 gap-y-1 px-3 py-2 sm:px-4"
+		>
+			<a href="{base}/" class="min-w-0 flex-1 truncate text-base font-bold sm:text-lg"
+				>🚔 Saobraćajni priručnik BiH</a
+			>
+			<nav class="flex w-full justify-between gap-1 text-sm sm:w-auto sm:shrink-0 sm:justify-end">
 				<Button variant="ghost" size="sm" href="{base}/" class="h-11 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground">Pretraga</Button>
 				<Button variant="ghost" size="sm" href="{base}/kategorije" class="h-11 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground">Kategorije</Button>
 				<Button variant="ghost" size="sm" href="{base}/pokrivenost" class="h-11 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground">Pokrivenost</Button>
+				<Button variant="ghost" size="sm" href="{base}/zakon" class="h-11 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground">Zakon</Button>
 			</nav>
 		</div>
 	</header>

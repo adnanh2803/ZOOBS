@@ -7,6 +7,7 @@ Police field handbook for the Law on Road Traffic Safety in BiH (ZOOBS), built w
 - Liable party per record; fines per party where one tačka fines several (čl. 232, 233, 234); points, driving ban, accident escalation and permanent-seizure measures
 - Data pipeline: `docs/source/zobs-2024.pdf` → `docs/zobs-2024.md` → `docs/zobs-2024-02-kaznene.md` → `src/lib/data/prekrsaji/*.json`
 - Coverage is auditable: `scripts/coverage.mjs` recomputes the tačka inventory from the law text and fails while anything is unmapped
+- Law browser (`/zakon`): the whole statute text, every član 1–256 in its section, split from `docs/zobs-2024.md` by `scripts/split-law.mjs` (runs before dev, check and build)
 - Screenshot iteration: `scripts/screenshot.mjs` (390px + 1280px) after every UI change
 
 ## Develop

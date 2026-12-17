@@ -15,6 +15,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Split the law text (docs/zobs-2024.md → src/lib/data/zakon.json)
+        run: node scripts/split-law.mjs
       - name: Coverage (every tačka of čl. 232–239 must be mapped)
         run: node scripts/coverage.mjs
       - name: Validate data (quotes verbatim, ids unique, drafts flagged)
