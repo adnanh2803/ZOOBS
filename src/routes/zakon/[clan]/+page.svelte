@@ -3,11 +3,13 @@
 	import { Badge } from '$lib/components/ui/badge';
 	import { Button } from '$lib/components/ui/button';
 	import * as Card from '$lib/components/ui/card';
+	import { podijeliTekst } from '$lib/zakon';
 
 	let { data } = $props();
 	let clan = $derived(data.clan);
 	let prethodni = $derived(data.prethodni);
 	let sljedeci = $derived(data.sljedeci);
+	let dijelovi = $derived(clan.paragrafi.map((p) => podijeliTekst(p, data.q)));
 </script>
 
 <Button variant="link" href="{base}/zakon" class="h-11 px-0">← Svi članovi zakona</Button>
@@ -31,8 +33,12 @@
 
 	<Card.Root>
 		<Card.Content class="space-y-3 p-5 text-base leading-relaxed">
-			{#each clan.paragrafi as paragraf}
-				<p>{paragraf}</p>
+			{#each dijelovi as paragrafDijelovi, i}
+				<p id={`p-${i}`} class="scroll-mt-28">
+					{#each paragrafDijelovi as dio}{#if dio.pogodak}<mark
+								class="rounded bg-amber-200 px-0.5 text-slate-900">{dio.tekst}</mark
+							>{:else}{dio.tekst}{/if}{/each}
+				</p>
 			{/each}
 		</Card.Content>
 	</Card.Root>

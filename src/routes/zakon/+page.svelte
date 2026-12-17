@@ -1,9 +1,18 @@
 <script lang="ts">
 	import { base } from '$app/paths';
+	import { goto } from '$app/navigation';
 	import { Badge } from '$lib/components/ui/badge';
 	import { Button } from '$lib/components/ui/button';
 	import * as Card from '$lib/components/ui/card';
-	import { zakon } from '$lib/zakon';
+	import { Input } from '$lib/components/ui/input';
+	import { podijeliTekst, pretraziZakon, zakon } from '$lib/zakon';
+
+	let upit = $state('');
+	let pogoci = $derived(pretraziZakon(upit));
+
+	function otvori(broj: string, paragraf: number) {
+		goto(`${base}/zakon/${broj}?q=${encodeURIComponent(upit.trim())}#p-${paragraf}`);
+	}
 </script>
 
 <div class="space-y-4">
@@ -14,55 +23,109 @@
 		</p>
 	</div>
 
-	<Card.Root class="border-dashed">
-		<Card.Content class="space-y-1 p-4 text-xs text-muted-foreground">
-			<p>
-				⚠️ Tekst je preuzet iz neslužbenog prečišćenog teksta i služi kao pomoćno sredstvo.
-				Mjerodavan je tekst objavljen u „Službenom glasniku Bosne i Hercegovine“.
-			</p>
-			<p>
-				<a class="text-primary underline" href={zakon.izvor} target="_blank" rel="noreferrer"
-					>Parlamentarna skupština BiH, lawId=1218</a
-				>
-				·
-				<a class="text-primary underline" href={zakon.preuzimanje} target="_blank" rel="noreferrer"
-					>Preuzimanje teksta (PDF)</a
-				>
-			</p>
-		</Card.Content>
-	</Card.Root>
+	<Input
+		bind:value={upit}
+		type="search"
+		placeholder="Pretraži tekst zakona… npr. saobracaj, sigurnosni pojas"
+		aria-label="Pretraži tekst zakona"
+		class="h-12 text-base"
+	/>
 
-	<nav class="grid gap-2 sm:grid-cols-2">
-		{#each zakon.odsjeci as o}
-			<a href={`#${o.id}`} class="block">
-				<Card.Root class="transition-colors hover:border-primary">
-					<Card.Content class="flex items-center justify-between gap-2 p-3">
-						<span class="text-sm font-semibold">{o.naslov}</span>
-						<Badge variant="secondary" class="shrink-0">{o.clanovi.length}</Badge>
+	{#if upit.trim()}
+		<section class="space-y-2">
+			<h2 class="text-lg font-bold tracking-tight">
+				{pogoci.length} rezultata u tekstu zakona
+			</h2>
+			{#if pogoci.length === 0}
+				<Card.Root class="border-dashed">
+					<Card.Content class="p-4 text-sm">
+						Nema rezultata. Pokušajte sa kraćim pojmom ili drugim oblikom riječi.
 					</Card.Content>
 				</Card.Root>
-			</a>
-		{/each}
-	</nav>
-
-	{#each zakon.odsjeci as o}
-		<section id={o.id} class="space-y-2 pt-2">
-			<h2 class="text-lg font-bold tracking-tight">{o.naslov}</h2>
-			<ul class="grid grid-cols-2 gap-2 sm:grid-cols-4">
-				{#each o.clanovi as broj}
+			{/if}
+			<ul class="grid gap-2">
+				{#each pogoci as p}
 					<li>
-						<a href={`${base}/zakon/${broj}`} class="block">
-							<Card.Root class="transition-colors hover:border-primary">
-								<Card.Content class="flex h-12 items-center p-3 text-sm font-medium">
-									Član {broj}.
-								</Card.Content>
-							</Card.Root>
-						</a>
+						<button
+							type="button"
+							class="block w-full text-left"
+							onclick={() => otvori(p.broj, p.paragraf)}
+						>
+							<span
+								class="block space-y-1 rounded-xl bg-card p-4 text-sm text-card-foreground ring-1 ring-foreground/10 transition-colors hover:ring-primary"
+							>
+								<span class="flex items-center justify-between gap-2">
+									<span class="text-base font-semibold">Član {p.broj}.</span>
+									{#if p.naziv}
+										<span class="truncate text-xs text-muted-foreground">{p.naziv}</span>
+									{/if}
+								</span>
+								<span class="block text-sm text-muted-foreground">
+									{#each podijeliTekst(p.isjecak, upit) as dio}{#if dio.pogodak}<mark
+												class="rounded bg-amber-200 px-0.5 text-slate-900">{dio.tekst}</mark
+											>{:else}{dio.tekst}{/if}{/each}
+								</span>
+							</span>
+						</button>
 					</li>
 				{/each}
 			</ul>
 		</section>
-	{/each}
+	{:else}
+		<Card.Root class="border-dashed">
+			<Card.Content class="space-y-1 p-4 text-xs text-muted-foreground">
+				<p>
+					⚠️ Tekst je preuzet iz neslužbenog prečišćenog teksta i služi kao pomoćno
+					sredstvo. Mjerodavan je tekst objavljen u „Službenom glasniku Bosne i
+					Hercegovine“.
+				</p>
+				<p>
+					<a class="text-primary underline" href={zakon.izvor} target="_blank" rel="noreferrer"
+						>Parlamentarna skupština BiH, lawId=1218</a
+					>
+					·
+					<a
+						class="text-primary underline"
+						href={zakon.preuzimanje}
+						target="_blank"
+						rel="noreferrer">Preuzimanje teksta (PDF)</a
+					>
+				</p>
+			</Card.Content>
+		</Card.Root>
+
+		<nav class="grid gap-2 sm:grid-cols-2">
+			{#each zakon.odsjeci as o}
+				<a href={`#${o.id}`} class="block">
+					<Card.Root class="transition-colors hover:border-primary">
+						<Card.Content class="flex items-center justify-between gap-2 p-3">
+							<span class="text-sm font-semibold">{o.naslov}</span>
+							<Badge variant="secondary" class="shrink-0">{o.clanovi.length}</Badge>
+						</Card.Content>
+					</Card.Root>
+				</a>
+			{/each}
+		</nav>
+
+		{#each zakon.odsjeci as o}
+			<section id={o.id} class="space-y-2 pt-2">
+				<h2 class="text-lg font-bold tracking-tight">{o.naslov}</h2>
+				<ul class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+					{#each o.clanovi as broj}
+						<li>
+							<a href={`${base}/zakon/${broj}`} class="block">
+								<Card.Root class="transition-colors hover:border-primary">
+									<Card.Content class="flex h-12 items-center p-3 text-sm font-medium">
+										Član {broj}.
+									</Card.Content>
+								</Card.Root>
+							</a>
+						</li>
+					{/each}
+				</ul>
+			</section>
+		{/each}
+	{/if}
 
 	<Button variant="link" href="{base}/" class="h-11 px-0">← Nazad na pretragu</Button>
 </div>
