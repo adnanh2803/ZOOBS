@@ -28,7 +28,7 @@ const ARTICLES = ['232', '233', '234', '234a', '235', '236', '237', '238', '239'
  * Number of numbered tačke each article contains, counted from the frozen source
  * with the 35/2026 overlay applied (čl. 235 tač. 1a–1c deleted; čl. 234b and 235a
  * added). The numbering skips values the law itself skips: čl. 232 has no 6 and
- * no 9, čl. 233 has no 20, čl. 236 has no 26, čl. 238 has no 27. 267 in total.
+ * no 9, čl. 233 has no 20, čl. 236 has no 26, čl. 238 has no 27. 266 in total.
  */
 const OCEKIVANO = {
 	'232': 8,
@@ -36,7 +36,7 @@ const OCEKIVANO = {
 	'234': 29,
 	'234a': 12,
 	'234b': 1,
-	'235': 43,
+	'235': 42,
 	'235a': 3,
 	'236': 34,
 	'237': 35,
@@ -142,7 +142,12 @@ for (const clan of [...expected.keys()].sort((a, b) => Number(a.replace(/\D/g, '
 	const ocekivano = OCEKIVANO[clan];
 	if (ocekivano !== undefined && ocekivano !== ids.length) drift++;
 	const napomena = ocekivano !== undefined && ocekivano !== ids.length
-		? `  ⚠ parsirano ${ids.length}, očekivano ${ocekivano}`
+		? `  ⚠ parsirano ${ids.length}, očekivano ${ocekivano}; u podacima a ne u izvoru: ${
+				[...authored]
+					.filter((id) => id.startsWith(`${clan}-`))
+					.filter((id) => !ids.includes(id))
+					.join(', ') || '—'
+			}; u izvoru a ne u podacima: ${absent.join(', ') || '—'}`
 		: '';
 
 	rows.push({ clan, expected: ids.length, mapped: have, absent, napomena });

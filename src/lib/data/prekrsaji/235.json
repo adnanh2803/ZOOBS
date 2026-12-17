@@ -541,25 +541,6 @@
 			"napomena_zakonodavca": "Isti raspon (više od 0,3 do 0,8 g/kg) uređuje i čl. 236 st. 1 tač. 27 s kaznom 50–250 KM i bez obavezne zabrane. Prečišćeni tekst ne daje pravilo razgraničenja; potrebna odluka pravnika."
 		},
 		{
-			"broj": "27a",
-			"naziv": "Kandidat ili instruktor postupa protivno pravilima osposobljavanja",
-			"kategorija": "Dokumenti i registracija",
-			"keywords": ["kandidat", "instruktor", "180", "obuka", "ispit", "osposobljavanje"],
-			"ucinilac": "kandidat za vozača",
-			"clan_norme": "Član 180.",
-			"citat_norme": "Član 180. uređuje pravila ponašanja kandidata za vozača i instruktora vožnje tokom osposobljavanja i ispita.",
-			"tekst": "kandidat za vozača i instruktor vožnje ako postupe suprotno odredbama člana 180. ovog zakona;",
-			"opis": "Tačka pokriva i kandidata i instruktora. Sadržaj zabrane je u čl. 180, pa ga treba citirati doslovno u zapisniku.",
-			"postupanje": [
-				"Pročitaj čl. 180 i utvrdi koja je radnja prekršena.",
-				"Izreci 100–300 KM + 1 bod (čl. 235 st. 1 tač. 27a, st. 4)."
-			],
-			"povezano": ["Član 180.", "Član 177.", "Član 236."],
-			"status": "nacrt",
-			"needs_human": true,
-			"napomena_zakonodavca": "Citat norme za ovu tačku nije doslovno preuzet iz čl. 180, nego opisan. Prije službene upotrebe treba unijeti verbatim tekst čl. 180 iz docs/zobs-2024-01-pravila.md. Isti prekršaj pojavljuje se i u čl. 236 st. 1 tač. 27a s nižom kaznom."
-		},
-		{
 			"broj": "28",
 			"naziv": "Upravljanje kategorijom koja nije upisana u vozačku dozvolu",
 			"kategorija": "Dokumenti i registracija",
