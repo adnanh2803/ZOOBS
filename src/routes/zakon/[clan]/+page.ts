@@ -1,6 +1,6 @@
 import { browser } from '$app/environment';
 import { error } from '@sveltejs/kit';
-import { nadjiClan, nadjiOdsjek, susjedi, zakon } from '$lib/zakon';
+import { nadjiClan, nadjiOdsjek, susjedi, zakon, djelaZaClan } from '$lib/zakon';
 import type { PageLoad } from './$types';
 
 export const load: PageLoad = ({ params, url }) => {
@@ -14,6 +14,7 @@ export const load: PageLoad = ({ params, url }) => {
 		odsjek: nadjiOdsjek(clan.odsjek) ?? null,
 		...susjedi(params.clan),
 		q,
+		djela: djelaZaClan(clan.broj),
 		zakon: {
 			naslov: zakon.naslov,
 			verzija: zakon.verzija,

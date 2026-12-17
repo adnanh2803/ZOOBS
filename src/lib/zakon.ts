@@ -1,4 +1,6 @@
 import podaci from './data/zakon.json';
+import { violations } from './data';
+import type { Violation } from './types';
 
 export interface ZakonClan {
 	broj: string;
@@ -108,6 +110,141 @@ export interface ZakonPogodak {
 	naziv: string;
 	paragraf: number;
 	isjecak: string;
+}
+
+/** One article referenced by a norm citation, with its cited paragraph(s). */
+interface CitiranClan {
+	broj: string;
+	/** Start of the link text: includes "Član" when it precedes the number. */
+	od: number;
+	/** End of the link text: end of the paragraph reference when one follows. */
+	do: number;
+	stavovi: number[];
+}
+
+/**
+ * Reads article references out of a norm citation ("Član 61. stav (1)",
+ * "Čl. 44. i 46. st. (1) i (2)", "Član 207., član 211. stav (1)",
+ * "Čl. 117. st. (1) i (3) i 118. st. (1)"). Article numbers are the "N."
+ * tokens; paragraph numbers are the parenthesised ones after them.
+ */
+function parsirajCitiranje(citat: string): CitiranClan[] {
+	const nadjeni: { broj: string; od: number; do: number }[] = [];
+	for (const m of citat.matchAll(/\b(\d+[a-z]?)\./g)) {
+		nadjeni.push({
+			broj: m[1].toLowerCase(),
+			od: m.index ?? 0,
+			do: (m.index ?? 0) + m[0].length
+		});
+	}
+
+	const izlaz: CitiranClan[] = [];
+	for (let i = 0; i < nadjeni.length; i++) {
+		const n = nadjeni[i];
+		const sljedeci = i + 1 < nadjeni.length ? nadjeni[i + 1].od : citat.length;
+		const rep = citat.slice(n.do, sljedeci);
+
+		const stavovi: number[] = [];
+		let kraj = n.do;
+		for (const pm of rep.matchAll(/\(\s*(\d+)\s*\)(?:\s*do\s*\(\s*(\d+)\s*\))?/g)) {
+			const a = Number(pm[1]);
+			const b = pm[2] ? Number(pm[2]) : a;
+			if (b > a) {
+				for (let k = a; k <= b && k - a <= 20; k++) stavovi.push(k);
+				if (b - a > 20) stavovi.push(b);
+			} else if (!stavovi.includes(a)) {
+				stavovi.push(a);
+			}
+			kraj = n.do + (pm.index ?? 0) + pm[0].length;
+		}
+
+		let od = n.od;
+		const prije = citat.slice(0, n.od);
+		const kljucna = prije.match(/(?:Član|Čl\.|član|čl\.|člana)\s*$/i);
+		if (kljucna?.index !== undefined) od = kljucna.index;
+
+		izlaz.push({ broj: n.broj, od, do: kraj, stavovi });
+	}
+
+	// "Čl. 44. i 46. st. (1) i (2)": a paragraph list after one of two
+	// articles joined by "i" applies to both, so the first can anchor to it too.
+	for (let i = 1; i < izlaz.length; i++) {
+		const izmedju = citat.slice(izlaz[i - 1].do, izlaz[i].od);
+		if (
+			izlaz[i - 1].stavovi.length === 0 &&
+			izlaz[i].stavovi.length > 0 &&
+			/^\s*i\s*$/i.test(izmedju)
+		) {
+			izlaz[i - 1].stavovi = [...izlaz[i].stavovi];
+		}
+	}
+
+	return izlaz;
+}
+
+/** Index of the paragraph "(stav) ..." in the article, or null. */
+function nadjiStavParagraf(clan: ZakonClan, stav: number): number | null {
+	const oznaka = `(${stav})`;
+	for (let i = 0; i < clan.paragrafi.length; i++) {
+		const p = clan.paragrafi[i];
+		if (p === oznaka || p.startsWith(oznaka + ' ') || p.startsWith(oznaka + '.')) return i;
+	}
+	// A single, unnumbered paragraph is the article's stav (1).
+	if (stav === 1) return 0;
+	return null;
+}
+
+export interface CitatDio {
+	tekst: string;
+	/** Target article when the citation resolves to one in the law. */
+	clan?: string;
+	/** Paragraph index in that article, when the cited paragraph resolves. */
+	paragraf?: number | null;
+}
+
+/**
+ * Splits a norm citation into plain text and tappable parts. A reference to an
+ * article that exists in the frozen text becomes a link; any other stays text.
+ */
+export function podijeliCitat(citat: string): CitatDio[] {
+	const dijelovi: CitatDio[] = [];
+	let od = 0;
+	for (const c of parsirajCitiranje(citat)) {
+		if (c.od > od) dijelovi.push({ tekst: citat.slice(od, c.od) });
+		const tekst = citat.slice(c.od, c.do);
+		const clan = nadjiClan(c.broj);
+		if (!clan) {
+			dijelovi.push({ tekst });
+		} else {
+			let paragraf: number | null = null;
+			for (const s of c.stavovi) {
+				paragraf = nadjiStavParagraf(clan, s);
+				if (paragraf !== null) break;
+			}
+			dijelovi.push({ tekst, clan: c.broj, paragraf });
+		}
+		od = c.do;
+	}
+	if (od < citat.length) dijelovi.push({ tekst: citat.slice(od) });
+	return dijelovi;
+}
+
+const djelaPoClanu = new Map<string, Violation[]>();
+for (const v of violations) {
+	const citirani = new Set<string>();
+	for (const c of parsirajCitiranje(v.clan_norme)) {
+		if (nadjiClan(c.broj)) citirani.add(c.broj);
+	}
+	for (const broj of citirani) {
+		const lista = djelaPoClanu.get(broj) ?? [];
+		lista.push(v);
+		djelaPoClanu.set(broj, lista);
+	}
+}
+
+/** Offences whose norm citation references this article. */
+export function djelaZaClan(broj: string): Violation[] {
+	return djelaPoClanu.get(broj) ?? [];
 }
 
 /**

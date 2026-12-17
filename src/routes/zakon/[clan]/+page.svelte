@@ -43,6 +43,39 @@
 		</Card.Content>
 	</Card.Root>
 
+	{#if data.djela.length}
+		<Card.Root>
+			<Card.Header>
+				<Card.Title>Djela koja citiraju ovaj član ({data.djela.length})</Card.Title>
+			</Card.Header>
+			<Card.Content>
+				<ul class="space-y-2">
+					{#each data.djela as d}
+						<li>
+							<a href={`${base}/prekrsaj/${d.id}`} class="block">
+								<span
+									class="block space-y-1 rounded-xl bg-card p-4 text-sm text-card-foreground ring-1 ring-foreground/10 transition-colors hover:ring-primary"
+								>
+									<span class="flex items-center justify-between gap-2">
+										<span class="text-sm font-semibold">{d.naziv}</span>
+										<span class="shrink-0 font-bold whitespace-nowrap"
+											>{d.kazna_min === d.kazna_max
+												? `${d.kazna_min} KM`
+												: `${d.kazna_min}–${d.kazna_max} KM`}</span
+										>
+									</span>
+									<span class="block text-xs text-muted-foreground"
+										>{d.clan_sankcije} · {d.ucinilac}</span
+									>
+								</span>
+							</a>
+						</li>
+					{/each}
+				</ul>
+			</Card.Content>
+		</Card.Root>
+	{/if}
+
 	<nav class="grid grid-cols-2 gap-2">
 		{#if prethodni}
 			<Button variant="outline" href={`${base}/zakon/${prethodni.broj}`} class="h-12 text-base">

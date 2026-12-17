@@ -3,6 +3,7 @@
 	import { Badge } from '$lib/components/ui/badge';
 	import { Button } from '$lib/components/ui/button';
 	import * as Card from '$lib/components/ui/card';
+	import { podijeliCitat } from '$lib/zakon';
 
 	let { data } = $props();
 	let v = $derived(data.v);
@@ -188,7 +189,13 @@
 				<h3 class="text-xs font-bold tracking-wide text-muted-foreground uppercase">
 					Šta je zabranjeno?
 				</h3>
-				<p class="mt-1"><strong>Norma:</strong> {v.clan_norme}</p>
+				<p class="mt-1">
+					<strong>Norma:</strong>
+					{#each podijeliCitat(v.clan_norme) as dio}{#if dio.clan}<a
+								class="text-primary underline"
+								href={`${base}/zakon/${dio.clan}${dio.paragraf != null ? `#p-${dio.paragraf}` : ''}`}>{dio.tekst}</a
+							>{:else}{dio.tekst}{/if}{/each}
+				</p>
 				<p class="text-muted-foreground italic">“{v.citat_norme}”</p>
 			</section>
 			<section>
