@@ -164,13 +164,53 @@ per 234a st.(2) (applied + screenshot-verified at 390/1280px).
 
 ## E. Gap log — DO NOT GUESS, set `status: "nacrt", needs_human: true`
 
-1. `>30 van naselja`: 234a t.5 text covers only `u naselju`. No matching sanction line found in 235/236/237/238/239 reads. Needs human lawyer decision before adding a `brzina-30-plus-van` entry.
-2. `10–20 naselje`: 237 t.3 (50 KM) vs 238 t.7a (40 KM) overlap. Same for `20–30 van naselja`: 235 t.3 (100–300) vs 238 t.7a (40 KM). Likely different legal generations/amendments consolidated in prečišćeni tekst; needs human decision which line the app should cite. Until then keep existing JSON ids but flag `needs_human`.
-3. 236 st.(3) / 237 st.(2) point ranges (`1–2`) have no per-case split in ZOBS — display range, exact by court/nalog.
-4. FBiH `Zakon o prekršajima` article numbers for individualization/half-pay not verified in this pass — only RS numbers are cited. Do not present RS numbers as federation law in UI.
+State after the full map (čl. 232–239, one record per numbered tačka). Every gap
+below is carried in the app as a `nacrt` record whose `napomena_zakonodavca` says
+what a human must decide. Do not resolve any of them by picking an amount.
+
+1. **Speed brackets overlap across three articles.** For `10–20 km/h`: čl. 237
+   st. 1 tač. 3 (50 KM), čl. 238 st. 1 tač. 7a (40 KM, naselje) and čl. 239 st. 1
+   tač. 7 (30 KM, van naselja). For `20–30 km/h`: čl. 235 st. 1 tač. 3
+   (100–300 KM) and čl. 238 st. 1 tač. 7a (40 KM, van naselja). Likely different
+   legal generations consolidated in the prečišćeni tekst. Needs a lawyer's rule
+   for which line applies.
+2. **`>30 van naselja` has no sanction line.** Čl. 234a st. 1 tač. 5 covers only
+   `u naselju`. The map therefore shows the naselje record only; there is no
+   invented record for the out-of-settlement case.
+3. **Refusal to test appears twice.** Čl. 234a st. 1 tač. 10 (400–1.000 KM, with
+   mandatory maximum under st. 5) and čl. 235 st. 1 tač. 33 (100–300 KM) describe
+   nearly the same conduct.
+4. **Alcohol 0,3–0,8 appears twice.** Čl. 235 st. 1 tač. 27 (100–300 KM, 2 points,
+   mandatory ban) and čl. 236 st. 1 tač. 27 (50–250 KM, 1–2 points, no ban).
+5. **Phone, belt and jammer after 35/2026.** The new čl. 235a (200–400 KM) sits
+   beside the untouched čl. 238 st. 1 tač. 4 and čl. 239 st. 1 tač. 2 (40 and 30
+   KM). The amendment did not delete the older lines, so both are mapped.
+6. **Duplicate descriptions elsewhere.** Čl. 235 st. 1 tač. 34a vs čl. 236 st. 1
+   tač. 31 (technical inspection); čl. 235 st. 1 tač. 22 vs 236 st. 1 tač. 22
+   (accident duties); čl. 237 st. 1 tač. 15b vs čl. 239 st. 1 tač. 21a (carrying an
+   incapacitated person); čl. 239 st. 1 tač. 17 vs čl. 236 st. 1 tač. 12 (towing);
+   čl. 238 st. 1 tač. 11 vs čl. 237 st. 1 tač. 5 (moving over for overtaking);
+   čl. 233 st. 1 tač. 18 vs čl. 237 st. 1 tač. 28 (driving time).
+7. **Point ranges without a split.** Čl. 236 st. (3) and čl. 237 st. (2) give
+   `1–2` points with no per-case rule — display the range; the exact number is set
+   by nalog or court.
+8. **FBiH `Zakon o prekršajima`** article numbers for individualization and
+   half-payment are not verified; only RS numbers (`Član 45`, `44`, `60`, `51`) are
+   cited. Do not present RS numbers as federation law in the UI.
 
 ## F. How to use these notes (builder vs tester)
 
-- Builder: when drafting `violations.json`, copy `citat_norme`/`citat_sankcije` verbatim from frozen MD; set `source_md` to `docs/zobs-2024-02-kaznene.md#clan-XXX`; if norm↔sanction link unclear → `status: "nacrt"`.
-- Tester: grep quote in `docs/zobs-2024.md`; run police queries (`0.9 promila`, `brzina 25 preko`, `crveno svjetlo`, `pojas`) expecting single correct hit; check min/max + points + ban triple.
-- UI: fine shown as range or fixed; below it the Bosnian helper line + `Kazneni bodovi: X` + `Zabrana: Y` + disclaimer link. Legal accuracy only against MD, never screenshot (screenshots only check touch targets/contrast/readability per AGENTS.md).
+- Builder: one file per sanction article in `src/lib/data/prekrsaji/<član>.json`.
+  Copy `citat_norme` and the tačka text verbatim from the frozen MD; set
+  `source_md` to `docs/zobs-2024-02-kaznene.md#clan-XXX` (or the 35/2026 notes for
+  amended articles). Points and bans go in the article's `bodovi`/`zabrana` tables,
+  never in per-record fields. If the norm↔sanction link is unclear →
+  `status: "nacrt"` + `needs_human: true` + `napomena_zakonodavca`.
+- Tester: run `node scripts/validate-data.mjs` (quotes present, ids unique, drafts
+  flagged) and `node scripts/coverage.mjs` (every tačka mapped), then
+  `node scripts/tester-queries.mjs` for the police queries, and check the
+  min/max + points + ban triple against the article's tables.
+- UI: fine shown as range or fixed; below it the Bosnian helper line + liable party
+  + `Kazneni bodovi: X` + `Zabrana: Y` + disclaimer link. Legal accuracy only
+  against MD, never screenshot (screenshots only check touch targets/contrast/
+  readability per AGENTS.md).

@@ -1,0 +1,583 @@
+{
+	"clan": "239",
+	"kazna_min": 30,
+	"kazna_max": 30,
+	"uvod_sankcije": "(1) Novčanom kaznom u iznosu od 30,00 KM kaznit će se za prekršaj:",
+	"source_md": "docs/zobs-2024-02-kaznene.md#clan-239",
+	"bodovi": { "fiksno": "0" },
+	"zabrana": { "obavezne": [], "nema": true, "trajanje": "nema" },
+	"posljedica_nesrece": {
+		"kazna_min": 50,
+		"kazna_max": 150,
+		"bodovi": "1",
+		"zabrana": "do 2 mj. (moguće)",
+		"clan": "Član 239. st. (2) i (3)"
+	},
+	"tacke": [
+		{
+			"broj": "1",
+			"naziv": "Putnik ometa vozača u upravljanju vozilom",
+			"kategorija": "Pojas, kaciga i mobilni",
+			"keywords": ["putnik", "ometanje", "32", "vozač", "uticaj"],
+			"ucinilac": "putnik",
+			"clan_norme": "Član 32.",
+			"citat_norme": "Lice koje se prevozi vozilom ne smije ni na koji način ometati vozača u upravljanju vozilom, niti uticati na njega da upravlja vozilom na način kojim se umanjuje sigurnost saobraćaja.",
+			"tekst": "lice koje se prevozi vozilom ako na bilo koji način ometa vozača u upravljanju vozilom, ili ako utiče na njega da upravlja vozilom na način kojim se umanjuje sigurnost saobraćaja (član 32.);",
+			"opis": "Pogađa putnika, ne vozača.",
+			"postupanje": [
+				"Konstatuj ometanje vozača ili uticaj na način upravljanja (čl. 32).",
+				"Izreci 30 KM putniku (čl. 239 st. 1 tač. 1)."
+			],
+			"povezano": ["Član 32.", "Član 34."]
+		},
+		{
+			"broj": "2",
+			"naziv": "Nevezivanje sigurnosnog pojasa (blaži oblik)",
+			"kategorija": "Pojas, kaciga i mobilni",
+			"keywords": ["pojas", "34", "nevezan", "sigurnosni pojas", "blaži"],
+			"ucinilac": "vozač",
+			"clan_norme": "Član 34. stav (1)",
+			"citat_norme": "Vozač motornog vozila i lica koja se prevoze tim vozilom dužni su koristiti sigurnosne pojaseve za vrijeme dok se vozilo kreće u saobraćaju na javnom putu.",
+			"tekst": "vozač ili drugo lice koje se za vrijeme vožnje u motornom vozilu ne veže sigurnosnim pojasevima (član 34. stav (1));",
+			"opis": "Iznos je ostao 30 KM, dok je 35/2026 za isti prekršaj uveo čl. 235a st. 1 tač. 3 s kaznom 200–400 KM — vidi napomenu i status nacrta. Aplikacija prikazuje oba zapisa.",
+			"postupanje": [
+				"Konstatuj nevezivanje (čl. 34 st. 1).",
+				"Utvrdi mjerodavan iznos — 35/2026 uvodi 200–400 KM po čl. 235a st. 1 tač. 3.",
+				"Izreci 30 KM (čl. 239 st. 1 tač. 2)."
+			],
+			"povezano": ["Član 34.", "Član 235a."],
+			"status": "nacrt",
+			"needs_human": true,
+			"napomena_zakonodavca": "Čl. 239 st. 1 tač. 2 nije brisan izmjenama 35/2026, a novi čl. 235a st. 1 tač. 3 propisuje isti prekršaj s kaznom 200–400 KM. Prečišćeni tekst ne daje pravilo koji se iznos primjenjuje; potrebna odluka pravnika."
+		},
+		{
+			"broj": "3",
+			"naziv": "Nenajavljivanje namjere prije radnji vozilom",
+			"kategorija": "Signalizacija i parkiranje",
+			"keywords": ["37", "pokazivač pravca", "znak", "namjera"],
+			"ucinilac": "vozač",
+			"clan_norme": "Član 37.",
+			"citat_norme": "Prije obavljanja radnji vozilom iz člana 36. ovog Zakona vozač je dužan jasno i pravovremeno obavijestiti o svojoj namjeri druge učesnike u saobraćaju, dajući znak pomoću pokazivača pravca ili, ako oni ne postoje, odgovarajućim znakom rukom.",
+			"tekst": "vozač koji prije obavljanja određenih radnji vozilom ne obavijesti o svojoj namjeri druge učesnike u saobraćaju (član 37.);",
+			"opis": "Odnosi se na sve radnje iz čl. 36: promjena trake, skretanje, preticanje, zaustavljanje.",
+			"postupanje": [
+				"Konstatuj izostanak ili nepravovremenost znaka (čl. 37 st. 1 i 2).",
+				"Izreci 30 KM (čl. 239 st. 1 tač. 3)."
+			],
+			"povezano": ["Član 37.", "Član 36."]
+		},
+		{
+			"broj": "4",
+			"naziv": "Korištenje površine koja nije namijenjena toj vrsti vozila",
+			"kategorija": "Signalizacija i parkiranje",
+			"keywords": ["38", "biciklistička staza", "trotoar", "traka", "pogrešna površina"],
+			"ucinilac": "vozač",
+			"clan_norme": "Član 38.",
+			"citat_norme": "Vozač mora za kretanje vozila koristiti isključivo put, odnosno kolovoz ili saobraćajnu traku, odnosno stazu namijenjenu za saobraćaj one vrste vozila kojoj pripada osim u slučaju opasnosti.",
+			"tekst": "vozač koji za kretanje svog vozila koristi put, odnosno kolovoz ili saobraćajnu traku, odnosno stazu koja nije namijenjena za saobraćaj one vrste vozila kojoj to vozilo pripada (član 38.);",
+			"opis": "Tipično kretanje automobila biciklističkom stazom ili trotoarom, bez stanja opasnosti.",
+			"postupanje": [
+				"Konstatuj kretanje površinom namijenjenom drugoj vrsti vozila (čl. 38).",
+				"Izreci 30 KM (čl. 239 st. 1 tač. 4)."
+			],
+			"povezano": ["Član 38.", "Član 39."]
+		},
+		{
+			"broj": "5",
+			"naziv": "Nepropisna vožnja unazad",
+			"kategorija": "Signalizacija i parkiranje",
+			"keywords": ["41", "unazad", "raskrsnica", "pruga", "krivina"],
+			"ucinilac": "vozač",
+			"clan_norme": "Član 41.",
+			"citat_norme": "Vozač koji se namjerava kretati vozilom unazad, može izvršiti tu radnju samo na kratkom dijelu puta pod uvjetom da ne ugrožava ili ne ometa druge učesnike u saobraćaju.",
+			"tekst": "vozač koji prilikom kretanja vozila unazad postupi protivno odredbama člana 41.;",
+			"opis": "Obuhvata i zabranu vožnje unazad u nepreglednu raskrsnicu, na željeznički prijelaz, na prijevoju i u krivini (čl. 41 st. 3).",
+			"postupanje": [
+				"Konstatuj radnju iz čl. 41 st. 1–3.",
+				"Izreci 30 KM (čl. 239 st. 1 tač. 5)."
+			],
+			"povezano": ["Član 41.", "Član 36."]
+		},
+		{
+			"broj": "6",
+			"naziv": "Vožnja toliko sporo da ometa normalan saobraćaj",
+			"kategorija": "Brzina",
+			"keywords": ["43", "spora vožnja", "ometanje", "smetnja"],
+			"ucinilac": "vozač",
+			"clan_norme": "Član 43. stav (2)",
+			"citat_norme": "Vozač ne smije smanjiti brzinu kretanja vozila do te mjere da njegovo vozilo pričinjava smetnju normalnom odvijanju saobraćaja.",
+			"tekst": "vozač koji smanji brzinu kretanja vozila do te mjere da svojim vozilom pričinjava smetnje normalnom odvijanju saobraćaja (član 43. stav (2));",
+			"opis": "Suprotnost prekoračenju brzine — kažnjava se previše spora vožnja koja stvara kolonu.",
+			"postupanje": [
+				"Konstatuj smetnju normalnom odvijanju saobraćaja (čl. 43 st. 2).",
+				"Izreci 30 KM (čl. 239 st. 1 tač. 6)."
+			],
+			"povezano": ["Član 43.", "Član 60."]
+		},
+		{
+			"broj": "7",
+			"naziv": "Prekoračenje brzine 10–20 km/h van naselja",
+			"kategorija": "Brzina",
+			"keywords": ["brzina", "prekoračenje", "10", "20", "van naselja", "44", "46"],
+			"ucinilac": "vozač",
+			"clan_norme": "Član 44. st. (3) i (4) i član 46. st. (1) i (2)",
+			"citat_norme": "Na putu van naselja vozač se ne smije vozilom kretati brzinom većom od: 1) 130 km/h na autoputevima; 2) 100 km/h na putevima rezerviranim za saobraćaj motornih vozila i brzim putevima; 3) 80 km/h na ostalim putevima.",
+			"tekst": "vozač koji se vozilom na putu van naselja kreće brzinom koja je od 10 do 20 km na sat veća od dozvoljene brzine (član 44. st. (3) i (4) i član 46. st. (1) i (2));",
+			"opseg": { "min": 10, "max": 20, "jedinica": "kmh" },
+			"opis": "Preklapa se s čl. 237 st. 1 tač. 3 (50 KM) i čl. 238 st. 1 tač. 7a (40 KM) — vidi napomenu i status nacrta.",
+			"postupanje": [
+				"Izmjeri brzinu van naselja i uporedi s ograničenjem (čl. 44 st. 3 i 4).",
+				"Utvrdi mjerodavan iznos — isti raspon pokrivaju i čl. 237 st. 1 tač. 3 i čl. 238 st. 1 tač. 7a.",
+				"Izreci 30 KM (čl. 239 st. 1 tač. 7)."
+			],
+			"povezano": ["Član 44.", "Član 46.", "Član 237.", "Član 238."],
+			"status": "nacrt",
+			"needs_human": true,
+			"napomena_zakonodavca": "Za prekoračenje 10–20 km/h van naselja postoje tri tačke s različitim kaznama: čl. 239 st. 1 tač. 7 (30 KM), čl. 237 st. 1 tač. 3 (50 KM) i čl. 238 st. 1 tač. 7a (40 KM). Prečišćeni tekst ne daje pravilo razgraničenja; potrebna odluka pravnika."
+		},
+		{
+			"broj": "8",
+			"naziv": "Nedostatak oznake najveće dozvoljene brzine na vozilu",
+			"kategorija": "Svjetla i oprema",
+			"keywords": ["46", "oznaka brzine", "najveća dozvoljena", "autobus", "teretno"],
+			"ucinilac": "vozač",
+			"clan_norme": "Član 46. stav (3)",
+			"citat_norme": "Kad upravljaju motornim vozilima iz stava (1) ovog člana, vozači su dužni pridržavati se brzina propisanih u stavu (1) ovog člana i na putu na kojem je ovim Zakonom ili postavljenim saobraćajnim znakom dozvoljena veća brzina.",
+			"tekst": "vozač koji u saobraćaju na putu upravlja vozilom na kome nema propisanu oznaku najveće dozvoljene brzine za to vozilo (član 46. stav (3));",
+			"opis": "Za pravno lice koje ne stavi oznaku postoji kazna iz čl. 234 st. 1 tač. 8. Oznaka je propisana st. (4) — bijeli krug s crvenim obodom — pa oznaka stava u tački (3) može biti štamparska greška.",
+			"postupanje": [
+				"Provjeri postoji li propisana oznaka najveće dozvoljene brzine (čl. 46 st. 3 i 4).",
+				"Izreci 30 KM (čl. 239 st. 1 tač. 8)."
+			],
+			"povezano": ["Član 46.", "Član 234."],
+			"status": "nacrt",
+			"needs_human": true,
+			"napomena_zakonodavca": "Tačka upućuje na čl. 46 st. (3), ali je sadržaj oznake najveće dozvoljene brzine propisan u čl. 46 st. (4). Provjeri izvorni PDF prije službene upotrebe."
+		},
+		{
+			"broj": "9",
+			"naziv": "Nepropisno skretanje",
+			"kategorija": "Signalizacija i parkiranje",
+			"keywords": ["48", "skretanje", "desno", "lijevo", "traka"],
+			"ucinilac": "vozač",
+			"clan_norme": "Član 48.",
+			"citat_norme": "Vozač vozila koje skreće udesno dužan je obaviti skretanje krećući se krajnjom saobraćajnom trakom koja se proteže uz desnu ivicu kolovoza, osim ako saobraćajnim znakom ili oznakom na kolovozu nije drugačije određeno.",
+			"tekst": "vozač koji prilikom skretanja postupi protivno odredbama člana 48.;",
+			"opis": "Obuhvata traku za skretanje udesno i lijevo te luk središnjih linija.",
+			"postupanje": [
+				"Konstatuj traku i način skretanja (čl. 48).",
+				"Izreci 30 KM (čl. 239 st. 1 tač. 9)."
+			],
+			"povezano": ["Član 48.", "Član 37.", "Član 49."]
+		},
+		{
+			"broj": "10",
+			"naziv": "Nepropuštanje svih učesnika pri napuštanju raskrsnice",
+			"kategorija": "Signalizacija i parkiranje",
+			"keywords": ["53", "raskrsnica", "propuštanje", "napuštanje"],
+			"ucinilac": "vozač",
+			"clan_norme": "Član 53.",
+			"citat_norme": "Vozač koji je vozilom ušao u raskrsnicu na kojoj je saobraćaj reguliran uređajima za davanje svjetlosnih saobraćajnih znakova, može napustiti raskrsnicu ne čekajući da svjetlosnim saobraćajnim znakom saobraćaj bude otvoren u smjeru kojim namjerava produžiti kretanje pod uvjetom da propusti sve učesnike u saobraćaju koji se kreću u smjeru u kojem je saobraćaj dozvoljen.",
+			"tekst": "vozač koji prilikom napuštanja raskrsnice u slučaju iz člana 53., ne propusti sve učesnike u saobraćaju koji se kreću pravcem u kome je saobraćaj otvoren;",
+			"opis": "Situacija zaglavljivanja u raskrsnici poslije promjene svjetla.",
+			"postupanje": [
+				"Konstatuj nepropuštanje učesnika koji imaju otvoren smjer (čl. 53).",
+				"Izreci 30 KM (čl. 239 st. 1 tač. 10)."
+			],
+			"povezano": ["Član 53.", "Član 54."]
+		},
+		{
+			"broj": "11",
+			"naziv": "Ulazak u raskrsnicu koja se ne može napustiti",
+			"kategorija": "Signalizacija i parkiranje",
+			"keywords": ["54", "raskrsnica", "gužva", "blokiranje"],
+			"ucinilac": "vozač",
+			"clan_norme": "Član 54.",
+			"citat_norme": "Vozač kome je svjetlosnim saobraćajnim znakom dozvoljen ulazak u raskrsnicu, ne smije ući vozilom u raskrsnicu ako je gustina saobraćaja takva da on vozilo očigledno mora zaustaviti u raskrsnici i na taj način, pri promjeni svjetlosnog znaka, ometati ili onemogućiti saobraćaj vozila koja dolaze s bočnih kolovoza.",
+			"tekst": "vozač kome je svjetlosnim saobraćajnim znakom dozvoljen ulazak u raskrsnicu ako vozilom uđe u raskrsnicu i ako je gustina saobraćaja takva da se na raskrsnici mora zaustaviti i na taj način ometa ili onemogućava saobraćaj drugih vozila koja dolaze s bočnih kolovoza (član 54.);",
+			"opis": "Zelena strelica ili zeleno svjetlo ne daje pravo blokiranja raskrsnice.",
+			"postupanje": [
+				"Konstatuj ulazak u raskrsnicu u kojoj se vozilo moralo zaustaviti (čl. 54).",
+				"Izreci 30 KM (čl. 239 st. 1 tač. 11)."
+			],
+			"povezano": ["Član 54.", "Član 53.", "Član 50."]
+		},
+		{
+			"broj": "12",
+			"naziv": "Nepropisno mimoilaženje na nagibu",
+			"kategorija": "Preticanje i mimoilaženje",
+			"keywords": ["56", "mimoilaženje", "nagib", "uzbrdo", "nizbrdo"],
+			"ucinilac": "vozač",
+			"clan_norme": "Član 56.",
+			"citat_norme": "Na dijelu puta s velikim uzdužnim nagibom na kome je mimoilaženje vozila nemoguće ili je veoma otežano, vozač vozila koje se kreće niz nagib dužan je zaustaviti svoje vozilo na pogodnom mjestu ako primijeti da mu drugo vozilo ide u susret uz nagib.",
+			"tekst": "vozač koji obavlja mimoilaženje protivno odredbama člana 56.;",
+			"opis": "Utvrđuje i koje vozilo mora kretati unazad (čl. 56 st. 3).",
+			"postupanje": [
+				"Konstatuj ko je bio dužan zaustaviti se ili krenuti unazad (čl. 56).",
+				"Izreci 30 KM (čl. 239 st. 1 tač. 12)."
+			],
+			"povezano": ["Član 56.", "Član 55."]
+		},
+		{
+			"broj": "13",
+			"naziv": "Nepropisno obilaženje",
+			"kategorija": "Preticanje i mimoilaženje",
+			"keywords": ["59", "obilaženje", "pješačko ostrvo", "desna strana"],
+			"ucinilac": "vozač",
+			"clan_norme": "Član 59. stav (1)",
+			"citat_norme": "Ako se na sredini kolovoza nalazi pješačko ostrvo, ili obilježen ili na drugi način označen prostor za parkiranje vozila, ili neka druga površina koja nije namijenjena za saobraćaj vozila ili neki objekat ili uređaj, vozila ih moraju obilaziti s desne strane.",
+			"tekst": "vozač koji obavlja obilaženje protivno odredbama člana 59. stav (1);",
+			"opis": "Na jednosmjernom putu obilaženje je moguće s obje strane, ako znakom nije drugačije određeno (čl. 59 st. 2).",
+			"postupanje": [
+				"Konstatuj obilaženje s lijeve strane prepreke na sredini kolovoza (čl. 59 st. 1).",
+				"Izreci 30 KM (čl. 239 st. 1 tač. 13)."
+			],
+			"povezano": ["Član 59.", "Član 57."]
+		},
+		{
+			"broj": "14",
+			"naziv": "Nepropisna upotreba zvučnih znakova",
+			"kategorija": "Signalizacija i parkiranje",
+			"keywords": ["67", "truba", "zvučni znak", "upozorenje"],
+			"ucinilac": "vozač",
+			"clan_norme": "Član 67.",
+			"citat_norme": "Vozač je dužan davanje zvučnog znaka upozorenja svesti na neophodnu mjeru.",
+			"tekst": "vozač koji prilikom davanja zvučnih znakova upozorenja postupi protivno odredbama člana 67.;",
+			"opis": "Obuhvata i situacije kada je zvučni znak obavezan (čl. 67 st. 1).",
+			"postupanje": [
+				"Konstatuj prekomjernu ili izostalu upotrebu zvučnog znaka (čl. 67).",
+				"Izreci 30 KM (čl. 239 st. 1 tač. 14)."
+			],
+			"povezano": ["Član 67.", "Član 68."]
+		},
+		{
+			"broj": "15",
+			"naziv": "Nepropisno zaustavljanje ili parkiranje uz ivicu kolovoza",
+			"kategorija": "Signalizacija i parkiranje",
+			"keywords": ["71", "parkiranje", "zaustavljanje", "ivica kolovoza", "šine"],
+			"ucinilac": "vozač",
+			"clan_norme": "Član 71.",
+			"citat_norme": "Vozač koji zaustavlja ili parkira vozilo na javnom putu gdje je ta radnja dozvoljena dužan je zaustaviti, odnosno parkirati vozilo neposredno uz desnu ivicu kolovoza, a na javnom putu na kojem se saobraćaj odvija samo u jednom smjeru vozilo može zaustaviti, odnosno parkirati uz desnu ili lijevu ivicu kolovoza.",
+			"tekst": "vozač koji zaustavi ili parkira vozilo protivno odredbama člana 71.;",
+			"opis": "Odnosi se na način zaustavljanja, ne na zabranjena mjesta (čl. 73 i 74).",
+			"postupanje": [
+				"Konstatuj nepravilan položaj vozila pri zaustavljanju ili parkiranju (čl. 71).",
+				"Izreci 30 KM (čl. 239 st. 1 tač. 15)."
+			],
+			"povezano": ["Član 71.", "Član 73.", "Član 238."]
+		},
+		{
+			"broj": "16",
+			"naziv": "Otvaranje vrata parkiranog vozila kojim se ometa saobraćaj",
+			"kategorija": "Signalizacija i parkiranje",
+			"keywords": ["72", "vrata", "parkirano vozilo", "ometanje", "biciklisti"],
+			"ucinilac": "lice",
+			"clan_norme": "Član 72.",
+			"citat_norme": "Na zaustavljenom ili parkiranom vozilu ne smiju se otvarati vrata ako se time ometa kretanje drugih učesnika u saobraćaju ili ako se ugrožava sigurnost saobraćaja.",
+			"tekst": "lice koje na zaustavljenom ili parkiranom vozilu otvara vrata i time ometa kretanje drugih učesnika u saobraćaju ili ugrožava sigurnost saobraćaja (član 72.);",
+			"opis": "Za vrata vozila na kolovozu u kretanju ili mirovanju postoji kazna iz čl. 237 st. 1 tač. 1a.",
+			"postupanje": [
+				"Konstatuj otvaranje vrata kojim je ometen ili ugrožen saobraćaj (čl. 72).",
+				"Izreci 30 KM (čl. 239 st. 1 tač. 16)."
+			],
+			"povezano": ["Član 72.", "Član 237.", "Član 36."]
+		},
+		{
+			"broj": "17",
+			"naziv": "Vuča vozila protivno pravilima o pridodavanju priključnog vozila",
+			"kategorija": "Teret i vuča",
+			"keywords": ["81", "82", "vuča", "priključno vozilo"],
+			"ucinilac": "vozač",
+			"clan_norme": "Čl. 81. i 82.",
+			"citat_norme": "Motornim vozilom smije se vući drugo motorno vozilo samo ako se ono zbog neispravnosti ili nedostataka pojedinih dijelova ne može samo kretati i ako se pritom značajno ne umanjuje stabilnost vučnog vozila.",
+			"tekst": "vozač motornog vozila koji svojim vozilom vuče drugo vozilo protivno odredbama člana 81. i člana 82.;",
+			"opis": "Preklapa se s čl. 236 st. 1 tač. 12 (50–250 KM), koja pokriva vuču priključnog vozila po čl. 81 — vidi napomenu i status nacrta.",
+			"postupanje": [
+				"Konstatuj nepropisnu vuču (čl. 81, 82).",
+				"Utvrdi mjerodavan iznos — srodnu vuču pokriva i čl. 236 st. 1 tač. 12.",
+				"Izreci 30 KM (čl. 239 st. 1 tač. 17)."
+			],
+			"povezano": ["Član 81.", "Član 82.", "Član 236."],
+			"status": "nacrt",
+			"needs_human": true,
+			"napomena_zakonodavca": "Čl. 239 st. 1 tač. 17 (30 KM) i čl. 236 st. 1 tač. 12 (50–250 KM) obje se odnose na vuču protivno čl. 81, s različitim kaznama. Prečišćeni tekst ne daje pravilo razgraničenja; potrebna odluka pravnika."
+		},
+		{
+			"broj": "18",
+			"naziv": "Nepropisno obilježavanje vozila za vrijeme vuče",
+			"kategorija": "Teret i vuča",
+			"keywords": ["84", "vuča", "trokut", "pokazivači pravca"],
+			"ucinilac": "vozač",
+			"clan_norme": "Član 84.",
+			"citat_norme": "Za vrijeme vuče vozila iz člana 82. stav (1), oba vozila moraju imati znak kojim se označava zaustavljeno vozilo na kolovozu (sigurnosni trokut).",
+			"tekst": "vozač koji prilikom vučenja motornog vozila ne postupi na način propisan u članu 84.;",
+			"opis": "Obuhvata i obavezu uključivanja pokazivača pravca na oba vozila (čl. 84 st. 3).",
+			"postupanje": [
+				"Konstatuj nedostatak trokuta ili pokazivača pravca pri vuči (čl. 84).",
+				"Izreci 30 KM (čl. 239 st. 1 tač. 18)."
+			],
+			"povezano": ["Član 84.", "Član 77.", "Član 85."]
+		},
+		{
+			"broj": "19",
+			"naziv": "Upravljanje vučenim vozilom bez odgovarajuće dozvole",
+			"kategorija": "Teret i vuča",
+			"keywords": ["86", "vuča", "dozvola", "kategorija", "vučeno vozilo"],
+			"ucinilac": "lice",
+			"clan_norme": "Član 86.",
+			"citat_norme": "Ako se motorno vozilo vuče pomoću užeta, automatskih vučnih kuka s višestepenovanom regulacijom ili krute veze, vozač koji upravlja vučenim vozilom mora imati odgovarajuću dozvolu za upravljanje vozilom one kategorije kojoj pripada vozilo koje se vuče.",
+			"tekst": "lice koje upravlja neispravnim motornim vozilom koje se vuče pomoću užeta ili krute veze ako nema odgovarajuću dozvolu (član 86.);",
+			"opis": "Zahtijeva kategoriju vozila koje se vuče, ne vučnog vozila.",
+			"postupanje": [
+				"Provjeri kategoriju dozvole lica koje upravlja vučenim vozilom (čl. 86).",
+				"Izreci 30 KM (čl. 239 st. 1 tač. 19)."
+			],
+			"povezano": ["Član 86.", "Član 187.", "Član 235."]
+		},
+		{
+			"broj": "20",
+			"naziv": "Nepropisna vuča neispravnog vozila",
+			"kategorija": "Teret i vuča",
+			"keywords": ["88", "vuča", "odstojanje", "uže", "ruda"],
+			"ucinilac": "vozač",
+			"clan_norme": "Član 88.",
+			"citat_norme": "Odstojanje između vučnog i vučenog motornog vozila, ako se vuče užetom, mora iznositi tri do pet metara, a ako se vuče pomoću kuke ili krute veze (rude), može iznositi i manje od tri metra.",
+			"tekst": "vozač koji neispravno vozilo vuče suprotno odredbama člana 88. ovog zakona;",
+			"opis": "Obuhvata i zahtjev da kuka i ruda budu certificirane (čl. 88 st. 2).",
+			"postupanje": [
+				"Izmjeri odstojanje između vozila (čl. 88 st. 1).",
+				"Provjeri dokaz o certificiranju kuke ili rude (čl. 88 st. 2).",
+				"Izreci 30 KM (čl. 239 st. 1 tač. 20)."
+			],
+			"povezano": ["Član 88.", "Član 85.", "Član 84."]
+		},
+		{
+			"broj": "21",
+			"naziv": "Vožnja bez upaljenih kratkih ili dnevnih svjetala",
+			"kategorija": "Svjetla i oprema",
+			"keywords": ["90", "dnevna svjetla", "kratka svjetla", "traktor", "rotaciono"],
+			"ucinilac": "vozač",
+			"clan_norme": "Član 90. st. (1) i (6)",
+			"citat_norme": "Za vrijeme upravljanja motornim vozilom danju na vozilu moraju biti upaljena kratka ili dnevna svjetla.",
+			"tekst": "vozač koji upravlja motornim vozilom bez upaljenog kratkog ili dnevnog svjetla (član 90. stav 1.) kao i vozač koji upravlja traktorom bez upaljenog žutog rotacionog svjetla (član 90. stav (6));",
+			"opis": "Najčešći tehnički prekršaj danju. Za noćna svjetla postoji kazna iz čl. 237 st. 1 tač. 10.",
+			"postupanje": [
+				"Konstatuj vožnju danju bez kratkih ili dnevnih svjetala, odnosno traktor bez rotacionog svjetla (čl. 90 st. 1 i 6).",
+				"Izreci 30 KM (čl. 239 st. 1 tač. 21)."
+			],
+			"povezano": ["Član 90.", "Član 237.", "Član 124."]
+		},
+		{
+			"broj": "21a",
+			"naziv": "Prevoz lica koje nije sposobno upravljati sobom na biciklu ili mopedu",
+			"kategorija": "Pješaci i bicikli",
+			"keywords": ["prevoz", "alkohol", "bicikl", "moped", "psihoaktivne"],
+			"ucinilac": "vozač",
+			"clan_norme": "Član 102. stav (3)",
+			"citat_norme": "Vozač bicikla, mopeda, lakog motocikla, motocikla, tricikla, lakog četvorocikla ili četverocikla ne smije prevoziti lice koje je pod uticajem alkohola, odnosno psihoaktivnih supstanci ili iz drugih razloga nije sposobno da upravlja svojim postupcima.",
+			"tekst": "vozač bicikla, mopeda, lakog motocikla, motocikla, tricikla, lakog četvorocikla ili četverocikla, koji prevozi lice koje je pod uticajem alkohola, odnosno psihoaktivnih supstanci, ili iz drugih razloga nije sposobno da upravlja svojim postupcima;",
+			"opis": "Isti opis djela nalazi se i u čl. 237 st. 1 tač. 15b s kaznom 50 KM — vidi napomenu i status nacrta.",
+			"postupanje": [
+				"Konstatuj stanje prevezenog lica (čl. 102 st. 3).",
+				"Utvrdi mjerodavan iznos — isti opis djela ima i čl. 237 st. 1 tač. 15b.",
+				"Izreci 30 KM (čl. 239 st. 1 tač. 21a)."
+			],
+			"povezano": ["Član 102.", "Član 237."],
+			"status": "nacrt",
+			"needs_human": true,
+			"napomena_zakonodavca": "Čl. 239 st. 1 tač. 21a i čl. 237 st. 1 tač. 15b imaju istovjetan opis djela s različitim kaznama (30 KM prema 50 KM). Prečišćeni tekst ne daje pravilo razgraničenja; potrebna odluka pravnika."
+		},
+		{
+			"broj": "22",
+			"naziv": "Gonič stoke ne drži stoku propisno",
+			"kategorija": "Pješaci i bicikli",
+			"keywords": ["104", "stoka", "gonič stoke", "desna ivica"],
+			"ucinilac": "gonič stoke",
+			"clan_norme": "Član 104. st. (2) i (4)",
+			"citat_norme": "Stoku koja se kreće javnim putem gonič stoke mora držati što je moguće bliže desnoj ivici puta.",
+			"tekst": "gonič stoke koji stoku ne drži u skladu s odredbama člana 104. st. (2) i (4) ovog zakona;",
+			"opis": "Za teže povrede čl. 104 postoji kazna iz čl. 236 st. 1 tač. 14.",
+			"postupanje": [
+				"Konstatuj držanje stoke protivno čl. 104 st. 2 ili 4.",
+				"Izreci 30 KM (čl. 239 st. 1 tač. 22)."
+			],
+			"povezano": ["Član 104.", "Član 236."]
+		},
+		{
+			"broj": "23",
+			"naziv": "Pješak se kreće po kolovozu protivno pravilima",
+			"kategorija": "Pješaci i bicikli",
+			"keywords": ["106", "107", "pješak", "trotoar", "lijeva ivica", "prsluk"],
+			"ucinilac": "pješak",
+			"clan_norme": "Čl. 106. i 107.",
+			"citat_norme": "Na putu koji ima trotoar ili drugu površinu određenu za kretanje pješaka, odnosno površinu pored kolovoza pogodnu za kretanje pješaka, pješak je dužan kretati se tim površinama.",
+			"tekst": "pješak koji se po kolovozu kreće protivno odredbama čl. 106. i 107.;",
+			"opis": "Obuhvata korištenje trotoara, stranu kolovoza van naselja, prsluk noću i kretanje u koloni jedan iza drugog.",
+			"postupanje": [
+				"Konstatuj koji zahtjev iz čl. 106 ili 107 nije ispunjen.",
+				"Izreci 30 KM (čl. 239 st. 1 tač. 23)."
+			],
+			"povezano": ["Član 106.", "Član 107.", "Član 92."]
+		},
+		{
+			"broj": "24",
+			"naziv": "Nepropisno skretanje na bočni put ili prskanje pješaka",
+			"kategorija": "Pješaci i bicikli",
+			"keywords": ["112", "skretanje", "bočni put", "prskanje", "mokar kolovoz"],
+			"ucinilac": "vozač",
+			"clan_norme": "Član 112.",
+			"citat_norme": "Vozač koji skreće na bočni put na čijem ulazu ne postoji obilježen pješački prijelaz dužan je skretanje izvršiti smanjenom brzinom i ne smije ugroziti pješake koji su već stupili na kolovoz.",
+			"tekst": "vozač koji postupi suprotno članu 112.;",
+			"opis": "Obuhvata i obavezu prilagođavanja brzine na mokrom kolovozu radi izbjegavanja prskanja pješaka (čl. 112 st. 2).",
+			"postupanje": [
+				"Konstatuj ugrožavanje pješaka pri skretanju ili prskanje pješaka (čl. 112).",
+				"Izreci 30 KM (čl. 239 st. 1 tač. 24)."
+			],
+			"povezano": ["Član 112.", "Član 111.", "Član 43."]
+		},
+		{
+			"broj": "25",
+			"naziv": "Pješak se ne zaustavlja pred željezničkim prijelazom",
+			"kategorija": "Pješaci i bicikli",
+			"keywords": ["114", "pješak", "željeznički prijelaz", "branik", "pruga"],
+			"ucinilac": "pješak",
+			"clan_norme": "Član 114.",
+			"citat_norme": "Učesnici u saobraćaju dužni su zaustaviti se pred prijelazom puta preko željezničke pruge u istom nivou ako je uređaj za zatvaranje saobraćaja spušten, ili ako se taj uređaj već počeo spuštati, ili ako se daju svjetlosni ili zvučni znakovi koji upozoravaju da će se taj uređaj početi spuštati, odnosno da se prijelazu puta preko željezničke pruge približava vozilo koje se kreće šinama.",
+			"tekst": "pješak koji se ne zaustavi pred prijelazom puta preko željezničke pruge u istom nivou ako je uređaj za zatvaranje saobraćaja spušten, ili ako se taj uređaj već počeo spuštati, ili ako se daju svjetlosni i zvučni znakovi koji upozoravaju da će se taj uređaj početi spuštati, odnosno da se prijelazu puta preko željezničke pruge približava vozilo koje se kreće po šinama (član 114.);",
+			"opis": "Za vozače i goniče stoke isti prekršaj nosi 100–300 KM (čl. 235 st. 1 tač. 19).",
+			"postupanje": [
+				"Konstatuj da se pješak nije zaustavio (čl. 114).",
+				"Izreci 30 KM (čl. 239 st. 1 tač. 25)."
+			],
+			"povezano": ["Član 114.", "Član 235.", "Član 115."]
+		},
+		{
+			"broj": "26",
+			"naziv": "Pješak prelazi prugu kroz crveno svjetlo",
+			"kategorija": "Pješaci i bicikli",
+			"keywords": ["115", "pješak", "crveno trepćuće", "željeznički prijelaz"],
+			"ucinilac": "pješak",
+			"clan_norme": "Član 115. stav (1)",
+			"citat_norme": "Pred prijelazom puta preko željezničke pruge u istom nivou na kome su postavljeni svjetlosni saobraćajni znakovi, učesnici u saobraćaju dužni su se zaustaviti kad se pojavi crveno trepćuće svjetlo ili crveno neprekidno svjetlo.",
+			"tekst": "pješak koji se ne zaustavi pred prijelazom puta preko željezničke pruge u istom nivou na kome su postavljeni svjetlosni saobraćajni znakovi, kad se pojavi crveno trepćuće svjetlo ili crveno neprekidno svjetlo (član 115. stav (1));",
+			"opis": "Za vozače i goniče stoke isti prekršaj nosi 100–300 KM (čl. 235 st. 1 tač. 20).",
+			"postupanje": [
+				"Konstatuj prelazak kroz crveno svjetlo na prijelazu (čl. 115 st. 1).",
+				"Izreci 30 KM (čl. 239 st. 1 tač. 26)."
+			],
+			"povezano": ["Član 115.", "Član 235.", "Član 114."]
+		},
+		{
+			"broj": "27",
+			"naziv": "Upravljanje vozilom sa isteklom vozačkom dozvolom",
+			"kategorija": "Dokumenti i registracija",
+			"keywords": ["172", "istekla dozvola", "rok važenja", "vozačka dozvola"],
+			"ucinilac": "vozač",
+			"clan_norme": "Član 172. stav (1)",
+			"citat_norme": "Motornim vozilom u saobraćaju na putu može upravljati samo lice koje ima važeću vozačku dozvolu, stranu vozačku dozvolu ili međunarodnu vozačku dozvolu, odgovarajuće kategorije.",
+			"tekst": "vozač koji u saobraćaju na putu upravlja motornim vozilom a njegovoj vozačkoj dozvoli je istekao rok važenja (član 172. stav (1));",
+			"opis": "Dozvola postoji, ali joj je istekao rok. Razlikovati od vožnje bez ikakvog prava (čl. 234a st. 1 tač. 7) i od pogrešne kategorije (čl. 235 st. 1 tač. 28).",
+			"postupanje": [
+				"Provjeri rok važenja u dozvoli i evidenciji (čl. 172 st. 1).",
+				"Izreci 30 KM (čl. 239 st. 1 tač. 27)."
+			],
+			"povezano": ["Član 172.", "Član 186.", "Član 234a."]
+		},
+		{
+			"broj": "28",
+			"naziv": "Vozač nema vozačku dozvolu kod sebe",
+			"kategorija": "Dokumenti i registracija",
+			"keywords": ["172", "dozvola", "nema kod sebe", "pokazati"],
+			"ucinilac": "vozač",
+			"clan_norme": "Član 172. stav (2)",
+			"citat_norme": "Kad upravlja motornim vozilom, vozač mora sa sobom nositi važeću vozačku dozvolu i dužan ju je pokazati na zahtjev ovlaštenog lica.",
+			"tekst": "vozač koji kod sebe nema odgovarajuću važeću vozačku dozvolu ili je ne pokaže na zahtjev ovlaštenog lica (član 172. stav (2);",
+			"opis": "Dozvola postoji u evidenciji, ali nije kod vozača. Provjeri evidenciju prije izricanja.",
+			"postupanje": [
+				"Provjeri u evidenciji da lice ima važeću dozvolu (čl. 172 st. 2, čl. 244).",
+				"Izreci 30 KM (čl. 239 st. 1 tač. 28)."
+			],
+			"povezano": ["Član 172.", "Član 244."]
+		},
+		{
+			"broj": "29",
+			"naziv": "Vozač ne koristi pomagala upisana u vozačku dozvolu",
+			"kategorija": "Dokumenti i registracija",
+			"keywords": ["172", "pomagala", "naočale", "proteza", "dozvola"],
+			"ucinilac": "vozač",
+			"clan_norme": "Član 172. stav (7)",
+			"citat_norme": "Vozač je dužan za vrijeme upravljanja motornim vozilom u saobraćaju koristiti pomagala koja su mu neophodna za sigurno upravljanje vozilom.",
+			"tekst": "ako vozač za vrijeme upravljanja motornim vozilom ne koristi pomagala koja su upisana u obrazac njegove vozačke dozvole (član 172. stav (7));",
+			"opis": "Tipično naočale ili slušni aparat upisani kao obaveza u dozvoli.",
+			"postupanje": [
+				"Provjeri upisana pomagala u dozvoli i da li ih vozač koristi (čl. 172 st. 7).",
+				"Izreci 30 KM (čl. 239 st. 1 tač. 29)."
+			],
+			"povezano": ["Član 172.", "Član 187."]
+		},
+		{
+			"broj": "30",
+			"naziv": "Instruktor osposobljava kandidata na vozilu bez posebnih tablica",
+			"kategorija": "Dokumenti i registracija",
+			"keywords": ["177", "instruktor", "tablice L", "autoškola", "kandidat"],
+			"ucinilac": "instruktor vožnje",
+			"clan_norme": "Član 177. stav (5)",
+			"citat_norme": "Motorno vozilo na kojem se kandidat za vozača motornih vozila osposobljava u praktičnom upravljanju motornim vozilom na putu mora biti označeno posebnim tablicama.",
+			"tekst": "instruktor vožnje koji na putu osposobljava kandidata za vozača na motornom vozilu koje nije označeno posebnim tablicama (član 177. stav (5));",
+			"opis": "Pogađa instruktora. Za pravno lice koje ne obilježi vozilo postoji kazna iz čl. 234 st. 1 tač. 17.",
+			"postupanje": [
+				"Konstatuj nedostatak posebnih tablica na vozilu za obuku (čl. 177 st. 5 i 6).",
+				"Izreci 30 KM instruktoru (čl. 239 st. 1 tač. 30)."
+			],
+			"povezano": ["Član 177.", "Član 234."]
+		},
+		{
+			"broj": "31",
+			"naziv": "Nedostatak ili nečitljivost registarskih tablica",
+			"kategorija": "Dokumenti i registracija",
+			"keywords": ["210", "tablice", "nečitljive", "broj tablica", "postavljanje"],
+			"ucinilac": "vozač",
+			"clan_norme": "Član 210.",
+			"citat_norme": "Motorna vozila, osim motocikala, u saobraćaju na putu moraju imati po dvije registarske tablice, a motocikli, lahki motocikli i priključna vozila po jednu registarsku tablicu.",
+			"tekst": "vozač motornog vozila koje nema propisan broj registarskih tablica ili na kome su te tablice postavljene tako da se dobro ne vide ili nisu čitke (član 210.);",
+			"opis": "Za korištenje tuđih tablica postoji teža kazna iz čl. 234a st. 1 tač. 9.",
+			"postupanje": [
+				"Provjeri broj tablica, njihovo postavljanje i čitljivost (čl. 210).",
+				"Izreci 30 KM (čl. 239 st. 1 tač. 31)."
+			],
+			"povezano": ["Član 210.", "Član 209.", "Član 234a."]
+		},
+		{
+			"broj": "32",
+			"naziv": "Vozač nema potvrdu za korištenje probnih tablica",
+			"kategorija": "Dokumenti i registracija",
+			"keywords": ["211", "probne tablice", "potvrda", "nema kod sebe"],
+			"ucinilac": "vozač",
+			"clan_norme": "Član 211. stav (2)",
+			"citat_norme": "Kad upravlja vozilom koje je označeno probnim tablicama, vozač mora imati kod sebe važeću potvrdu i dužan je pokazati na zahtjev ovlaštenog lica.",
+			"tekst": "vozač koji nema kod sebe važeću potvrdu za korištenje probnih tablica ili je ne pokaže na zahtjev ovlaštenog lica (član 211. stav (2));",
+			"opis": "Ako je potvrda istekla, primjenjuje se čl. 235 st. 1 tač. 32.",
+			"postupanje": [
+				"Provjeri potvrdu za probne tablice i njeno važenje (čl. 211 st. 2).",
+				"Izreci 30 KM (čl. 239 st. 1 tač. 32)."
+			],
+			"povezano": ["Član 211.", "Član 235.", "Član 215a."]
+		},
+		{
+			"broj": "33",
+			"naziv": "Vozač nema policu obaveznog osiguranja",
+			"kategorija": "Dokumenti i registracija",
+			"keywords": ["osiguranje", "polisa", "211", "obavezno osiguranje"],
+			"ucinilac": "vozač",
+			"clan_norme": "Član 211. stav (1)",
+			"citat_norme": "Kad upravlja motornim i priključnim vozilom, vozač mora imati kod sebe važeću potvrdu o registraciji izdatu za to vozilo kao i policu obaveznog osiguranja (...).",
+			"tekst": "vozač koji kod sebe nema polisu obaveznog osiguranja ili je ne pokaže na zahtjev ovlaštenog lica (član 211. stav (1)).",
+			"opis": "Za strano vozilo bez međunarodne isprave o osiguranju postoji kazna iz čl. 235 st. 1 tač. 32a.",
+			"postupanje": [
+				"Konstatuj nedostatak police obaveznog osiguranja (čl. 211 st. 1).",
+				"Izreci 30 KM (čl. 239 st. 1 tač. 33)."
+			],
+			"povezano": ["Član 211.", "Član 235."]
+		}
+	]
+}

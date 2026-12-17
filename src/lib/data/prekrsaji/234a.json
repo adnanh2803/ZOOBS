@@ -1,0 +1,244 @@
+{
+	"clan": "234a",
+	"kazna_min": 400,
+	"kazna_max": 1000,
+	"uvod_sankcije": "(1) Novčanom kaznom u iznosu od 400,00 KM do 1.000,00 KM kaznit će se za prekršaj:",
+	"source_md": "docs/zobs-2024-02-kaznene.md#clan-234a",
+	"bodovi": {
+		"visi": ["4", "5", "8", "9", "10", "11"],
+		"visi_vrijednost": "2",
+		"nizi_vrijednost": "0"
+	},
+	"zabrana": {
+		"obavezne": ["4", "5", "8", "9", "10", "11"],
+		"trajanje": "2–6 mj.",
+		"neobavezne_trajanje": "nema"
+	},
+	"posljedica_nesrece": {
+		"kazna_min": 1000,
+		"kazna_max": 5000,
+		"bodovi": "2",
+		"zabrana": "6 mj. (obavezno)",
+		"clan": "Član 234a. stav (3)"
+	},
+	"trajno_oduzimanje": "Trajno oduzimanje motornog vozila može se izreći uz kaznu, zaštitnu mjeru i bodove ako su ispunjeni uvjeti iz čl. 42a (povrat obijesne vožnje u prethodne dvije godine).",
+	"trajno_oduzimanje_tacke": ["7", "8", "9", "10", "11"],
+	"maksimalna_kazna": {
+		"tacke": ["10"],
+		"osnov": "čl. 234a st. 5, 35/2026: za ovaj prekršaj izriče se maksimalna novčana kazna iz st. (1)"
+	},
+	"tacke": [
+		{
+			"broj": "1",
+			"naziv": "Ometanje saobraćaja, oštećenje puta i opreme",
+			"kategorija": "Signalizacija i parkiranje",
+			"keywords": ["ometanje", "ometa", "blokada", "blokiranje", "oštećenje", "put", "oprema", "3", "3(2)"],
+			"ucinilac": "lice",
+			"clan_norme": "Član 3. stav (2)",
+			"citat_norme": "Učesnici u saobraćaju ne smiju ometati saobraćaj, oštećivati puteve, objekte i opremu na putu.",
+			"tekst": "lice koje ometa saobraćaj, oštećuje puteve, objekte i opremu na putu (član 3. stav (2));",
+			"opis": "Opća klauzula za blokiranje puta i uništavanje saobraćajne signalizacije. Krug učinilaca je širi od vozača — svako lice.",
+			"postupanje": [
+				"Konstatuj ometanje saobraćaja ili oštećenje puta i opreme (čl. 3 st. 2).",
+				"Fotografiši stanje i sačini zapisnik; oštećenje puta prijavi upravljaču puta.",
+				"Izreci 400–1.000 KM prekršajnim nalogom (čl. 234a st. 1 tač. 1, čl. 242)."
+			],
+			"povezano": ["Član 3.", "Član 19.", "Član 26."]
+		},
+		{
+			"broj": "2",
+			"naziv": "Korištenje prostora iznad kolovoza 4,5–7 m",
+			"kategorija": "Signalizacija i parkiranje",
+			"keywords": ["prostor iznad", "kolovoz", "visina", "4,5", "7", "17", "reklama"],
+			"ucinilac": "lice",
+			"clan_norme": "Član 17.",
+			"citat_norme": "Iznad kolovoza javnog puta mora postojati slobodan prostor u visini od najmanje 4,5 m od najviše tačke kolovoza.",
+			"tekst": "lice koje koristi prostor iznad kolovoza, u visini od 4,5m do 7m, suprotno odredbama člana 17. ovog zakona;",
+			"opis": "Zahvat u slobodni profil puta između 4,5 m (najmanja visina iz čl. 17) i 7 m (zračni prostor iz čl. 14).",
+			"postupanje": [
+				"Izmjeri visinu zahvata iznad kolovoza (čl. 17).",
+				"Konstatuj da zahvat nije odobren i dokumentuj ga fotografijom.",
+				"Izreci 400–1.000 KM (čl. 234a st. 1 tač. 2)."
+			],
+			"povezano": ["Član 14.", "Član 17.", "Član 19."]
+		},
+		{
+			"broj": "3",
+			"naziv": "Postupanje protivno zaštiti javnog puta",
+			"kategorija": "Signalizacija i parkiranje",
+			"keywords": ["zaštita puta", "preglednost", "reklame", "spomenici", "19", "postavljanje"],
+			"ucinilac": "lice",
+			"clan_norme": "Član 19.",
+			"citat_norme": "Na javnim putevima zabranjeno je podizati objekte, uređaje ili postrojenja, saditi sadnice ili postavljati predmete kojima se umanjuje preglednost puteva i željezničke pruge s kojom se put ukršta u istom nivou, kao i preglednost na raskrsnici, ili vršiti bilo kakve radnje koje bi mogle ugrožavati ili ometati saobraćaj na javnom putu ili oštećivati javni put i objekte na njemu.",
+			"tekst": "lice koje postupa suprotno odredbama člana 19. ovog zakona;",
+			"opis": "Obuhvata i zabranu spomenika i prodaje na putu (st. 2) te postavljanje reklama u zaštitnom pojasu bez dozvole (st. 3).",
+			"postupanje": [
+				"Konstatuj radnju iz čl. 19 (objekat, sadnica, reklama, predmet koji umanjuje preglednost).",
+				"Dokumentuj lokaciju i uticaj na preglednost.",
+				"Izreci 400–1.000 KM (čl. 234a st. 1 tač. 3); naloži uklanjanje."
+			],
+			"povezano": ["Član 19.", "Član 11.", "Član 133."]
+		},
+		{
+			"broj": "3a",
+			"naziv": "Prevoz djeteta mlađeg od 12 godina na sjedištu suvozača",
+			"kategorija": "Pojas, kaciga i mobilni",
+			"keywords": ["dijete", "12 godina", "suvozač", "prednje sjedište", "naprijed", "34", "34a"],
+			"ucinilac": "vozač",
+			"clan_norme": "Član 34. stav (3)",
+			"citat_norme": "U putničkom automobilu na sjedištu suvozača ne smije se prevoziti dijete mlađe od 12 godina.",
+			"tekst": "vozač koji na sjedištu suvozača prevozi dijete mlađe od 12 godina (član 34. stav (3));",
+			"opis": "Izuzetak je propisan čl. 34a st. (1): dijete mlađe od dvije godine smije naprijed ako vozilo nema suvozački zračni jastuk ili je isključen, uz sjedalicu okrenutu suprotno od smjera kretanja. Tada nema prekršaja.",
+			"postupanje": [
+				"Utvrdi uzrast djeteta i provjeri izuzetak iz čl. 34a st. 1 (zračni jastuk, sjedalica okrenuta unazad).",
+				"Ako izuzetak ne postoji, izreci 400–1.000 KM (čl. 234a st. 1 tač. 3a).",
+				"Naloži prelazak djeteta na zadnje sjedište prije nastavka vožnje."
+			],
+			"povezano": ["Član 34.", "Član 34a.", "Član 129b."]
+		},
+		{
+			"broj": "4",
+			"naziv": "Upravljanje vozilom sa preko 1,5 g/kg alkohola",
+			"kategorija": "Alkohol",
+			"keywords": ["alkohol", "pijan", "promil", "promila", "1,5", "1.5", "g/kg", "174", "alkotest", "instruktor"],
+			"ucinilac": "vozač",
+			"clan_norme": "Član 174. stav (2)",
+			"citat_norme": "Smatrat će se da je pod djelovanjem alkohola lice za koje se analizom krvi ili krvi i urina ili drugom metodom mjerenja količine alkohola u organizmu utvrdi da količina alkohola u krvi iznosi više od 0,3 g/kg.",
+			"tekst": "vozač koji upravlja ili počne upravljati vozilom u saobraćaju na putu ili instruktor vožnje dok osposobljava kandidata za vozača motornog vozila u praktičnom upravljanju vozilom, kod kojeg se utvrdi količina alkohola u krvi preko 1.5 g/kg (član 174. (2));",
+			"opseg": { "min": 1.5, "max": null, "jedinica": "promil" },
+			"opis": "Najteži alkoholni prekršaj. Obavezna zabrana 2–6 mj. i 2 boda (čl. 234a st. 2); uz nezgodu 1.000–5.000 KM i obavezna zabrana 6 mj. (st. 3). Moguće trajno oduzimanje vozila (st. 4). Zadržavanje do 12 h uz znakove poremećenosti (čl. 224 st. 2, izmijenjen 35/2026).",
+			"postupanje": [
+				"Testiraj aparatom; dokumentuj rezultat (čl. 220).",
+				"Izreci 400–1.000 KM; 2 boda + zabrana 2–6 mj. (čl. 234a st. 1 tač. 4, st. 2).",
+				"Zadrži do prestanka djelovanja, najduže 12 h (čl. 224 st. 2).",
+				"Provjeri uslove iz čl. 42a za trajno oduzimanje vozila (čl. 234a st. 4)."
+			],
+			"povezano": ["Član 174.", "Član 220.", "Član 224.", "Član 42a."]
+		},
+		{
+			"broj": "5",
+			"naziv": "Prekoračenje brzine preko 30 km/h u naselju",
+			"kategorija": "Brzina",
+			"keywords": ["brzina", "prekoračenje", "naselje", "30", "44", "46", "divljanje"],
+			"ucinilac": "vozač",
+			"clan_norme": "Čl. 44. i 46. st. (1) i (2)",
+			"citat_norme": "Na putu u naselju vozač se ne smije vozilom kretati brzinom većom od 50 km/h osim ako saobraćajnim znakom nije drugačije određeno.",
+			"tekst": "vozač koji se vozilom na putu u naselju kreće brzinom koja je više od 30 km na sat veća od dozvoljene brzine (čl. 44. i 46. st. (1) i (2)).",
+			"opseg": { "min": 30, "max": null, "jedinica": "kmh" },
+			"opis": "Tekst tačke pokriva samo naselje. Za prekoračenje preko 30 km/h van naselja nema odgovarajuće tačke u kaznenim odredbama — vidi napomenu i status nacrta za taj slučaj. Uz nezgodu 1.000–5.000 KM + obavezna zabrana 6 mj. (st. 3).",
+			"postupanje": [
+				"Izmjeri brzinu ovjerenim uređajem ili videonadzorom (čl. 45, 221).",
+				"Konstatuj da je mjerenje izvršeno u naselju (čl. 9 tač. 32).",
+				"Izreci 400–1.000 KM; 2 boda + zabrana 2–6 mj. (čl. 234a st. 1 tač. 5, st. 2).",
+				"+40 u naselju kvalifikuj kao obijesnu vožnju (čl. 42a st. 2 tač. 2, čl. 234b)."
+			],
+			"povezano": ["Član 42a.", "Član 44.", "Član 46.", "Član 234b."]
+		},
+		{
+			"broj": "6",
+			"naziv": "Postupanje protivno dužnostima učesnika u nezgodi",
+			"kategorija": "Nezgoda i postupanje",
+			"keywords": ["nezgoda", "saobraćajna nezgoda", "napustio", "mjesto nezgode", "154", "prijava"],
+			"ucinilac": "lice",
+			"clan_norme": "Član 154. stav (1)",
+			"citat_norme": "Učesnik u saobraćajnoj nezgodi u kojoj je neko izgubio život ili bio povrijeđen, ili je nastala veća materijalna šteta, dužan je: 1) ostati na mjestu saobraćajne nezgode (...); 2) preduzeti sve što je u njegovoj moći da se otklone nove opasnosti (...); 3) obavijestiti najbližu policijsku stanicu o saobraćajnoj nezgodi i vratiti se na mjesto saobraćajne nezgode i sačekati dolazak službenog lica koje obavlja uviđaj.",
+			"tekst": "lice koje je učestvovalo u saobraćajnoj nesreći ako postupi protivno odredbama člana 154. stav (1);",
+			"opis": "Obuhvata napuštanje mjesta nezgode, nepreduzimanje mjera zaštite i neprijavljivanje policiji. Teži oblici (bijeg sa lica mjesta sa povrijeđenim) idu u krivično djelo.",
+			"postupanje": [
+				"Utvrdi da li je nezgoda sa poginulim, povrijeđenim ili većom materijalnom štetom (čl. 154 st. 1).",
+				"Konstatuj koja od tri dužnosti nije izvršena i dokumentuj to izjavama i tragovima.",
+				"Izreci 400–1.000 KM (čl. 234a st. 1 tač. 6); razmotri krivičnu kvalifikaciju."
+			],
+			"povezano": ["Član 154.", "Član 155.", "Član 156.", "Član 157."]
+		},
+		{
+			"broj": "7",
+			"naziv": "Upravljanje vozilom prije sticanja prava na upravljanje",
+			"kategorija": "Dokumenti i registracija",
+			"keywords": ["bez dozvole", "nema dozvolu", "položen ispit", "184", "pravo upravljanja", "nezakonito"],
+			"ucinilac": "vozač",
+			"clan_norme": "Član 184.",
+			"citat_norme": "Pravo upravljanja motornim vozilom ima lice koje ispunjava sljedeće uvjete: 1. da je duševno i tjelesno sposobno upravljati motornim vozilom; 2. da je navršilo godine života određene ovim članom zavisno od kategorije, odnosno potkategorije vozila; 3. da je položilo vozački ispit za upravljanje motornim vozilom određene kategorije ili potkategorije; 4. da mu odlukom nadležnog organa nije zabranjeno upravljanje motornim vozilom.",
+			"tekst": "vozač koji u saobraćaju na putu upravlja motornim vozilom prije sticanja prava na upravljanje motornim vozilom (član 184.)",
+			"opis": "Vožnja bez ikada stečenog prava. Razlikovati od vožnje s isteklom dozvolom (čl. 239 st. 1 tač. 27) i od pogrešne kategorije (čl. 235 st. 1 tač. 28). Moguće trajno oduzimanje vozila uz uslove iz čl. 42a (čl. 234a st. 4).",
+			"postupanje": [
+				"Provjeri u evidenciji da lice nema pravo upravljanja (čl. 184, čl. 244).",
+				"Izreci 400–1.000 KM (čl. 234a st. 1 tač. 7).",
+				"Spriječi nastavak vožnje; provjeri uslove za trajno oduzimanje vozila (čl. 234a st. 4)."
+			],
+			"povezano": ["Član 184.", "Član 172.", "Član 187.", "Član 42a."]
+		},
+		{
+			"broj": "8",
+			"naziv": "Neregistrirano vozilo ili registracija istekla preko 30 dana",
+			"kategorija": "Dokumenti i registracija",
+			"keywords": ["registracija", "neregistrirano", "istekla", "30 dana", "207", "211", "potvrda"],
+			"ucinilac": "vozač",
+			"clan_norme": "Član 207., član 211. stav (1)",
+			"citat_norme": "Motorna i priključna vozila koja učestvuju u saobraćaju na putu moraju biti registirana, o čemu se vodi evidencija, u skladu s odgovarajućim zakonom o centralnoj evidenciji i razmjeni podataka.",
+			"tekst": "vozač koji učestvuje u saobraćaju vozilom koje je neregistrirano ili čija je potvrda o registraciji vozila istekla za duže od 30 dana (član 207., član 211. stav (1));",
+			"opis": "Granica je 30 dana od isteka potvrde o registraciji. Do 30 dana primjenjuje se čl. 235 st. 1 tač. 30 (nema potvrdu kod sebe). Moguće trajno oduzimanje vozila uz uslove iz čl. 42a (čl. 234a st. 4).",
+			"postupanje": [
+				"Provjeri potvrdu o registraciji i datum isteka (čl. 211 st. 1, čl. 207).",
+				"Izračunaj protek dana od isteka; preko 30 dana ide po čl. 234a.",
+				"Izreci 400–1.000 KM; 2 boda + zabrana 2–6 mj. (čl. 234a st. 1 tač. 8, st. 2).",
+				"Oduzmi tablice i potvrdu; provjeri uslove za trajno oduzimanje (čl. 234a st. 4)."
+			],
+			"povezano": ["Član 207.", "Član 208.", "Član 211.", "Član 42a."]
+		},
+		{
+			"broj": "9",
+			"naziv": "Korištenje registarskih tablica koje nisu izdate za to vozilo",
+			"kategorija": "Dokumenti i registracija",
+			"keywords": ["tablice", "tuđe tablice", "registarske", "209", "zamjena tablica"],
+			"ucinilac": "vozač",
+			"clan_norme": "Član 209. stav (1)",
+			"citat_norme": "Za vozila koja se registriraju u Bosni i Hercegovini izdaje se jedna od sljedećih registarskih tablica: registarske tablice za motorna vozila, registarske tablice za priključna vozila, registarske tablice za motocikle, registarske tablice za motorna i priključna vozila diplomatskih i konzularnih predstavništava i misija stranih država i predstavništava međunarodnih organizacija u Bosni i Hercegovini i njihovog osoblja, registarske tablice za vozila koja se izvoze iz Bosne i Hercegovine i registrirat će se u inozemstvu, tablice za privremeno registrirana vozila i, probne tablice i prenosive tablice.",
+			"tekst": "vozač koji na vozilu koristi registarske tablice koje nisu izdate za to vozilo (član 209. stav (1));",
+			"opis": "Teška zloupotreba identifikacije vozila; provjeri i sumnju na krivično djelo. Uz čl. 210 (broj i čitljivost tablica) čini čestu kombinaciju. Moguće trajno oduzimanje vozila (čl. 234a st. 4).",
+			"postupanje": [
+				"Uporedi tablice sa podacima u evidenciji registriranih vozila (čl. 209, čl. 244).",
+				"Izreci 400–1.000 KM; 2 boda + zabrana 2–6 mj. (čl. 234a st. 1 tač. 9, st. 2).",
+				"Oduzmi tablice; razmotri krivičnu prijavu i trajno oduzimanje (čl. 234a st. 4)."
+			],
+			"povezano": ["Član 209.", "Član 210.", "Član 207.", "Član 42a."]
+		},
+		{
+			"broj": "10",
+			"naziv": "Odbijanje alkotestiranja ili stručnog pregleda",
+			"kategorija": "Alkohol",
+			"keywords": ["odbijanje", "odbio", "odbija", "alkotest", "testiranje", "stručni pregled", "droga", "220", "maksimalna kazna"],
+			"ucinilac": "vozač",
+			"clan_norme": "Član 220. st. (1) i (2)",
+			"citat_norme": "Ovlašteno lice može vozača ili instruktora vožnje podvrgnuti kontroli pomoću odgovarajućih sredstava i aparata, ili ga uputiti na stručni ljekarski pregled radi provjeravanja da li ima alkohola u organizmu ili da li pokazuje znakove poremećenosti izazvane djelovanjem alkohola, odnosno da li je pod djelovanjem opojnih droga ili psihoaktivnih lijekova na kojima je označeno da se ne smiju upotrebljavati prije i za vrijeme vožnje.",
+			"tekst": "vozač ili instruktor vožnje koji odbija da se obavi ispitivanje pomoću odgovarajućih sredstava i aparata ili stručni pregled radi provjeravanja da li ima alkohola u organizmu ili da li pokazuje znake poremećenosti izazvane dejstvom alkohola, odnosno da li je pod dejstvom opojnih droga ili lijekova na kojima je označeno da se ne smiju upotrebljavati prije i za vrijeme vožnje (član 220. st. (1) i (2));",
+			"opis": "Zakon propisuje obaveznu maksimalnu kaznu iz raspona (čl. 234a st. 5, 35/2026), pa je iznos fiksno 1.000 KM. Uz to 2 boda i zabrana 2–6 mj. (st. 2), zadržavanje do 12 h uz znakove poremećenosti (čl. 224 st. 2) i moguće trajno oduzimanje vozila (st. 4).",
+			"postupanje": [
+				"Konstatuj odbijanje i dokumentuj ga u zapisniku (čl. 220 st. 1 i 2).",
+				"Izreci maksimalnu kaznu 1.000 KM; 2 boda + zabrana 2–6 mj. (čl. 234a st. 1 tač. 10, st. 2 i 5).",
+				"Uz znakove poremećenosti zadrži do 12 h (čl. 224 st. 2).",
+				"Provjeri uslove za trajno oduzimanje vozila (čl. 234a st. 4)."
+			],
+			"povezano": ["Član 220.", "Član 221.", "Član 224.", "Član 42a."],
+			"izmjena": "35/2026"
+		},
+		{
+			"broj": "11",
+			"naziv": "Upravljanje vozilom za vrijeme trajanja zabrane",
+			"kategorija": "Dokumenti i registracija",
+			"keywords": ["zabrana", "zabranjeno upravljanje", "oduuzeta dozvola", "227", "vozio pod zabranom"],
+			"ucinilac": "vozač",
+			"clan_norme": "Član 227.",
+			"citat_norme": "Vozač kojem je, odlukom nadležnog organa, zabranjeno upravljanje motornim vozilom na osnovu člana 45. ovog Zakona, vozač kojem je vozačka dozvola oduzeta na osnovu člana 222. stav (1) ovog Zakona, vozač kojem je vozačka dozvola privremeno oduzeta na licu mjesta na osnovu člana 223. ovog Zakona, kao i vozač kojem je vozačka dozvola zadržana na osnovu člana 225. st. (1) i (3) ovog Zakona, ne smije u saobraćaju na putu upravljati motornim vozilom za vrijeme trajanja zabrane, odnosno za vrijeme za koje mu je vozačka dozvola oduzeta ili zadržana.",
+			"tekst": "vozač koji u saobraćaju na putu upravlja motornim vozilom protivno odredbi člana 227.",
+			"opis": "Kršenje izrečene zaštitne mjere. Zabrana 2–6 mj. i 2 boda uz kaznu (čl. 234a st. 2); moguće trajno oduzimanje vozila (st. 4). Provjeri i osnov po kojem je zabrana izrečena.",
+			"postupanje": [
+				"Provjeri u evidenciji postoji li izrečena zabrana i njeno trajanje (čl. 227, čl. 244).",
+				"Izreci 400–1.000 KM; 2 boda + zabrana 2–6 mj. (čl. 234a st. 1 tač. 11, st. 2).",
+				"Mjeru računaj od deponiranja dozvole (čl. 245); razmotri trajno oduzimanje (čl. 234a st. 4)."
+			],
+			"povezano": ["Član 227.", "Član 222.", "Član 245.", "Član 246."],
+			"izmjena": "35/2026"
+		}
+	]
+}

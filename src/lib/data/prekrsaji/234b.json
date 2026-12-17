@@ -1,0 +1,41 @@
+{
+	"clan": "234b",
+	"kazna_min": 2000,
+	"kazna_max": 3000,
+	"uvod_sankcije": "(1) Novčanom kaznom u iznosu od 2.000,00 KM do 3.000,00 KM kaznit će se za prekršaj vozač motornog vozila koji krajnjom nepažnjom ozbiljno narušava sigurnost drugih učesnika u saobraćaju, na način da se njegovo postupanje karakterizira kao obijesna vožnja (član 42a).",
+	"source_md": "docs/zobs-2026-35-26-izmjene.md#clan-5",
+	"izmjena": "35/2026",
+	"bodovi": { "fiksno": "2" },
+	"zabrana": { "obavezne": ["1"], "trajanje": "6 mj.", "neobavezne_trajanje": "6 mj. (obavezno)" },
+	"trajno_oduzimanje": "Trajno oduzimanje motornog vozila može se izreći uz kaznu, zaštitnu mjeru i bodove ako su ispunjeni uvjeti iz čl. 42a (čl. 234b st. 4).",
+	"trajno_oduzimanje_tacke": ["1"],
+	"posljedica_nesrece": {
+		"kazna_min": 3000,
+		"kazna_max": 5000,
+		"bodovi": "4",
+		"zabrana": "9 mj. (obavezno)",
+		"clan": "Član 234b. stav (3)"
+	},
+	"tacke": [
+		{
+			"broj": "1",
+			"naziv": "Obijesna vožnja",
+			"kategorija": "Obijesna vožnja",
+			"keywords": ["obijesna", "obijesno", "bahata", "bahato", "divljanje", "42a", "234b", "kolona", "puna linija", "crveno", "1,5"],
+			"ucinilac": "vozač",
+			"clan_norme": "Član 42a.",
+			"citat_norme": "Obijesna vožnja je postupanje vozača koje je u gruboj suprotnosti s pravilima saobraćaja prilikom koje vozač ne pokazuje obzir prema sigurnosti u saobraćaju, odnosno ozbiljno narušava sigurnost u saobraćaju.",
+			"tekst": "vozač motornog vozila koji krajnjom nepažnjom ozbiljno narušava sigurnost drugih učesnika u saobraćaju, na način da se njegovo postupanje karakterizira kao obijesna vožnja (član 42a).",
+			"sankcija": "Član 234b. stav (1)",
+			"opis": "Pod obijesnu vožnju izričito spadaju (čl. 42a st. 2): dva ili više prolaza kroz crveno u 20 minuta; +40 km/h u naselju ili +60 km/h van naselja; preticanje kolone preko pune uzdužne linije; alkohol preko 1,50 g/kg ili narkotici. Uz nezgodu 3.000–5.000 KM, zabrana 9 mj. i 4 boda (čl. 234b st. 3). Povratnik u 2 godine: privremeno oduzimanje vozila na licu mjesta (čl. 42a st. 3), uz moguće trajno oduzimanje (čl. 234b st. 4).",
+			"postupanje": [
+				"Dokumentuj radnje iz čl. 42a st. 2 (broj prolaza kroz crveno, izmjereno prekoračenje, preticanje, alkohol/droga).",
+				"Izreci 2.000–3.000 KM; zabrana 6 mj. + 2 boda (čl. 234b st. 1 i 2).",
+				"Provjeri povrat u evidenciji za prethodne 2 godine (čl. 42a st. 3, čl. 244): povratniku privremeno oduzmi vozilo na licu mjesta.",
+				"Uz nezgodu: 3.000–5.000 KM + zabrana 9 mj. + 4 boda (čl. 234b st. 3).",
+				"Provjeri uslove za trajno oduzimanje vozila (čl. 234b st. 4)."
+			],
+			"povezano": ["Član 42a.", "Član 44.", "Član 46.", "Član 234a.", "Član 244."]
+		}
+	]
+}

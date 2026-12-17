@@ -1,0 +1,23 @@
+name: data-check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Coverage (every tačka of čl. 232–239 must be mapped)
+        run: node scripts/coverage.mjs
+      - name: Validate data (quotes verbatim, ids unique, drafts flagged)
+        run: node scripts/validate-data.mjs
+      - name: Type check and build
+        run: npm run check && npm run build

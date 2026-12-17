@@ -1,0 +1,74 @@
+{
+	"clan": "235a",
+	"kazna_min": 200,
+	"kazna_max": 400,
+	"uvod_sankcije": "(1) Novčanom kaznom u iznosu od 200,00 KM do 400,00 KM kaznit će se za prekršaj:",
+	"source_md": "docs/zobs-2026-35-26-izmjene.md#clan-7",
+	"izmjena": "35/2026",
+	"bodovi": { "fiksno": "0" },
+	"zabrana": { "obavezne": [], "trajanje": "nema", "nema": true },
+	"posljedica_nesrece": {
+		"kazna_min": 400,
+		"kazna_max": 2000,
+		"bodovi": "2",
+		"zabrana": "1–6 mj. (obavezno)",
+		"clan": "Član 235a. stav (2)"
+	},
+	"tacke": [
+		{
+			"broj": "1",
+			"naziv": "Korištenje mobilnog telefona ili drugog uređaja u vožnji",
+			"kategorija": "Pojas, kaciga i mobilni",
+			"keywords": ["mobilni", "telefon", "mobitel", "sms", "poziv", "hands-free", "33", "uređaj", "slušalice"],
+			"ucinilac": "vozač",
+			"clan_norme": "Član 33. stav (1)",
+			"citat_norme": "Za vrijeme kretanja vozila u saobraćaju na javnom putu vozač ne smije koristiti mobilni telefon odnosno druge uređaje za komuniciranje ako nema odnosno ne koristi opremu koja omogućava komuniciranje bez angažiranja ruku za vrijeme vožnje.",
+			"tekst": "vozač koji prilikom upravljanja vozilom koristi mobilni telefon ili drugi uređaj protivno odredbama člana 33. ovog zakona;",
+			"opis": "Kazna je 35/2026 podignuta sa 100–300 KM (čl. 235) na 200–400 KM i premještena u novi čl. 235a. Telefon u ruci smatra se korištenjem i kad vozilo stoji zbog crvenog svjetla ili propuštanja vozila (čl. 33 st. 2). Uz nezgodu 400–2.000 KM, zabrana 1–6 mj. i 2 boda (čl. 235a st. 2).",
+			"postupanje": [
+				"Konstatuj korištenje telefona ili uređaja na licu mjesta (čl. 33 st. 1).",
+				"Provjeri da lice ne koristi hands-free opremu (čl. 33 st. 1).",
+				"Izreci 200–400 KM prekršajnim nalogom (čl. 235a st. 1 tač. 1, čl. 242).",
+				"Uz nezgodu: 400–2.000 KM + zabrana 1–6 mj. + 2 boda (čl. 235a st. 2)."
+			],
+			"povezano": ["Član 33.", "Član 33a."],
+			"izmjena": "35/2026"
+		},
+		{
+			"broj": "2",
+			"naziv": "Korištenje uređaja za ometanje mjerenja brzine",
+			"kategorija": "Brzina",
+			"keywords": ["antiradar", "radar", "detektor", "33a", "ometanje", "mjerenje", "jammer"],
+			"ucinilac": "vozač",
+			"clan_norme": "Član 33a. stav (1)",
+			"citat_norme": "U vozilu u sabraćaju na putu ne smije se koristiti niti nalaziti uređaj odnosno sredstvo kojim se može ometati rad uređaja za mjerenje brzine kretanja vozila, odnosno drugih uređaja namijenjenih za dokumentiranje prekršaja.",
+			"tekst": "vozač koji u saobraćaju na putu koristi uređaj, odnosno sredstvo kojim se može ometati rad uređaja za mjerenje brzine kretanja vozila, odnosno drugih uređaja namijenjenih za dokumentiranje prekršaja (član 33a. stav (1));",
+			"opis": "Samo držanje uređaja u vozilu je prekršaj po čl. 33a st. 1, ali za to je predviđena niža kazna iz čl. 236 st. 1 tač. 3a. Ova tačka pokriva korištenje. Uz nezgodu 400–2.000 KM + zabrana 1–6 mj. + 2 boda (čl. 235a st. 2).",
+			"postupanje": [
+				"Konstatuj korištenje uređaja i privremeno ga oduzmi kao dokaz (čl. 33a st. 1).",
+				"Izreci 200–400 KM (čl. 235a st. 1 tač. 2).",
+				"Ako je uređaj samo zatečen u vozilu bez korištenja, primijeni čl. 236 st. 1 tač. 3a."
+			],
+			"povezano": ["Član 33a.", "Član 236.", "Član 33."],
+			"izmjena": "35/2026"
+		},
+		{
+			"broj": "3",
+			"naziv": "Nevezivanje sigurnosnog pojasa",
+			"kategorija": "Pojas, kaciga i mobilni",
+			"keywords": ["pojas", "pojasom", "nevezan", "sigurnosni pojas", "34", "vezivanje", "putnik"],
+			"ucinilac": "vozač",
+			"clan_norme": "Član 34. stav (1)",
+			"citat_norme": "Vozač motornog vozila i lica koja se prevoze tim vozilom dužni su koristiti sigurnosne pojaseve za vrijeme dok se vozilo kreće u saobraćaju na javnom putu.",
+			"tekst": "vozač ili drugo lice koje se za vrijeme vožnje u motornom vozilu ne veže sigurnosnim pojasom (član 34. stav (1));",
+			"opis": "Kazna pogađa i vozača i putnika koji se ne veže — tačka izričito navodi „vozač ili drugo lice“. 35/2026 je iznos podigao sa 30 KM (čl. 239) na 200–400 KM. Uz nezgodu 400–2.000 KM + zabrana 1–6 mj. + 2 boda (čl. 235a st. 2).",
+			"postupanje": [
+				"Konstatuj nevezivanje kod vozača i svakog putnika pojedinačno (čl. 34 st. 1).",
+				"Izreci 200–400 KM za svako lice koje nije vezano (čl. 235a st. 1 tač. 3).",
+				"Uz nezgodu: 400–2.000 KM + zabrana 1–6 mj. + 2 boda (čl. 235a st. 2)."
+			],
+			"povezano": ["Član 34.", "Član 34a.", "Član 239."],
+			"izmjena": "35/2026"
+		}
+	]
+}

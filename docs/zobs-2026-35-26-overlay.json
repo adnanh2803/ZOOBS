@@ -1,0 +1,39 @@
+{
+	"$comment": "Machine-readable overlay of Sluzbeni glasnik BiH 35/2026 on the frozen Nov-2024 text. Both the data builder and scripts/coverage.mjs read this, so a deleted tacka is applied once, in data, and never has to be remembered per batch.",
+	"izmjena": "35/2026",
+	"glasnik": "Službeni glasnik BiH, broj 35, 19.5.2026 (str. 762-763)",
+	"na_snazi": "2026-05-27",
+	"izvor_pdf": "docs/source/zobs-2026-35-26.pdf",
+	"izvor_md": "docs/zobs-2026-35-26-izmjene.md",
+	"brise": {
+		"235": {
+			"stav": 1,
+			"tacke": ["1a", "1b", "1c"],
+			"clan_izmjene": "Član 6."
+		}
+	},
+	"dodaje": {
+		"235a": {
+			"stav": [1, 2],
+			"tacke": 3,
+			"clan_izmjene": "Član 7."
+		},
+		"234b": {
+			"stav": [1, 2, 3, 4],
+			"tacke": 1,
+			"clan_izmjene": "Član 5."
+		}
+	},
+	"dopunjuje": {
+		"234a": {
+			"stav": [4, 5],
+			"clan_izmjene": "Član 4."
+		}
+	},
+	"mijenja": {
+		"224": {
+			"stav": [2],
+			"clan_izmjene": "Član 3."
+		}
+	}
+}

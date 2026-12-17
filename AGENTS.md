@@ -9,11 +9,26 @@ After every UI change:
 
 ## Data rules
 - Single source: `docs/zobs-2024.md` (from parlament.ba lawId=1218, Nov 2024). Frozen.
-- App data: `src/lib/data/violations.json` with fields: id, naziv, kategorija, keywords, clan_norme, citat_norme, clan_sankcije, citat_sankcije, kazna_min/max, bodovi, zabrana, zatvor, opis, source_md, status.
-- Never guess links between rule and sanction. If unclear, set `status: "nacrt"` and `needs_human: true`.
+- Index extractions: `docs/zobs-2024-01-pravila.md` (norms), `docs/zobs-2024-02-kaznene.md` (sanctions).
+- Amendments: `docs/zobs-2026-35-26-izmjene.md` (prose) and `docs/zobs-2026-35-26-overlay.json` (machine-readable). Never re-state an amendment inside a record by hand — the overlay is applied by `src/lib/data/index.ts` and by `scripts/coverage.mjs`.
+- App data: one file per sanction article under `src/lib/data/prekrsaji/<član>.json`, expanded by `src/lib/data/index.ts`. Record fields: id, naziv, kategorija, keywords, clan_norme, citat_norme, clan_sankcije, citat_sankcije, uvod_sankcije, kazna_min/max, bodovi, zabrana, zatvor, opis, source_md, status, clan_broj, ucinilac, kazne, posljedica_nesrece, trajno_oduzimanje, maksimalna_kazna, postupanje, povezano, izmjena, needs_human, napomena_zakonodavca.
+- Points and bans come from the per-article tables (`bodovi`, `zabrana`), not from per-record fields, so a tačka list never has to be retyped.
+- Never guess links between rule and sanction. If unclear, set `status: "nacrt"` and `needs_human: true`, and say in `napomena_zakonodavca` exactly what a human must decide.
+- A `nacrt` whose citation is merely descriptive (not verbatim from the source) must say so in `napomena_zakonodavca`.
 - Communication in English. App UI content in Bosnian only.
 - Every violation must show disclaimer link to official source.
 
 ## Builder vs tester
 - Builder drafts JSON from MD with exact quotes.
 - Tester independently verifies quote exists in MD and runs police queries (e.g. "0.9 promila", "brzina 25 preko") expecting single correct hit.
+- Machine gates, run after every batch:
+  - `node scripts/validate-data.mjs` — ids unique, quotes present, nacrt/needs_human consistent, fines numeric.
+  - `node scripts/coverage.mjs` — every tačka of čl. 232–239 present; exits non-zero while anything is unmapped.
+  - `node scripts/tester-queries.mjs` — police queries and article queries hit the right record.
+- The coverage page (`/pokrivenost`) states the same numbers in the app; if it disagrees with the script, the script wins.
+
+## Known gaps (do not "fix" by guessing)
+Listed in `docs/zobs-2024-03-primjena.md` §E and carried as `nacrt` records: the speed-bracket overlaps (10–20 and 20–30 km/h across čl. 237/238/239), refusal-to-test in čl. 235 vs 234a, alcohol 0.3–0.8 in čl. 235 vs 236, phone/belt in čl. 238/239 vs 235a after 35/2026, and čl. 227 coverage. These need a lawyer's decision, not a new guess.
+
+## When there is no shell
+A chat without a shell cannot run the Node scripts or Playwright directly. Then: publish a preview and check the UI with `browse` at 390px and 1280px, and run the data gates through GitHub Actions (`.github/workflows/data-check.yml`) or ask the user to run the three commands above. Never claim a gate passed without its output.

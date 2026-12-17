@@ -5,32 +5,52 @@
 	import { Button } from '$lib/components/ui/button';
 	import * as Card from '$lib/components/ui/card';
 	import { Input } from '$lib/components/ui/input';
-	import { searchViolations } from '$lib/search';
+	import { searchViolations, violations } from '$lib/search';
 	import { KATEGORIJE } from '$lib/types';
+
+	const STRANICA = 25;
 
 	let q = $state('');
 	let kat = $state('');
+	let clan = $state('');
+	let limit = $state(STRANICA);
 	// Deep links: detail "Povezano" chips and kategorije cards navigate to /?q= / ?kat=.
 	// Sync on URL change (same-route client nav reuses the component instance).
 	$effect(() => {
 		const uq = page.url.searchParams.get('q');
-		if (uq !== null && uq !== q) q = uq;
+		if (uq !== null && uq !== q) {
+			q = uq;
+			limit = STRANICA;
+		}
 		const uk = page.url.searchParams.get('kat');
 		if (uk !== null && uk !== kat) kat = uk;
+		const uc = page.url.searchParams.get('clan');
+		if (uc !== null && uc !== clan) clan = uc;
 	});
-	let results = $derived(searchViolations(q, kat));
+	let results = $derived(
+		searchViolations(q, kat).filter((v) => (clan ? v.clan_broj === clan : true))
+	);
+	let shown = $derived(results.slice(0, limit));
+
+	/** Sanction articles present in the data, for the filter row. */
+	const clanovi = [...new Set(violations.map((v) => v.clan_broj))];
 </script>
 
 <div class="space-y-4">
 	<div>
 		<h1 class="text-2xl font-bold tracking-tight">Brza pretraga prekršaja</h1>
 		<p class="text-sm text-muted-foreground">
-			Za policijske službenike. Upišite pojam, član ili situaciju — npr. “brzina”, “alkohol 1.5”,
-			“pojas”, “član 44”.
+			{violations.length} zapisa iz kaznenih odredaba. Upišite pojam, član ili situaciju — npr.
+			“brzina”, “alkohol 1.5”, “pojas”, “235 tačka 6”.
 		</p>
 		<p>
 			<a href="{base}/izmjene">
-				<Badge variant="outline" class="h-9 px-3 text-sm">📚 Važeća verzija: 35/2026 — šta je promijenjeno?</Badge>
+				<Badge variant="outline" class="h-9 px-3 text-sm"
+					>📚 Važeća verzija: 35/2026 — šta je promijenjeno?</Badge
+				>
+			</a>
+			<a href="{base}/pokrivenost" class="ml-2 inline-block">
+				<Badge variant="outline" class="h-9 px-3 text-sm">📊 Pokrivenost zakona</Badge>
 			</a>
 		</p>
 	</div>
@@ -52,6 +72,16 @@
 				<option value={k}>{k}</option>
 			{/each}
 		</select>
+		<select
+			bind:value={clan}
+			aria-label="Filter po članu sankcije"
+			class="h-12 rounded-lg border border-input bg-background px-3 text-base"
+		>
+			<option value="">Svi članovi</option>
+			{#each clanovi as c}
+				<option value={c}>Član {c}.</option>
+			{/each}
+		</select>
 	</div>
 
 	<div class="flex gap-2 overflow-x-auto pb-1">
@@ -69,10 +99,12 @@
 		{/each}
 	</div>
 
-	<p class="text-sm text-muted-foreground">{results.length} rezultata</p>
+	<p class="text-sm text-muted-foreground">
+		{results.length} rezultata{clan ? ` u članu ${clan}.` : ''}
+	</p>
 
 	<ul class="grid gap-3">
-		{#each results as v}
+		{#each shown as v}
 			<li>
 				<a href={`${base}/prekrsaj/${v.id}`} class="block">
 					<Card.Root class="transition-colors hover:border-primary">
@@ -88,7 +120,14 @@
 								>
 							</div>
 							<h2 class="mt-2 text-lg font-semibold">{v.naziv}</h2>
-							<p class="text-sm text-muted-foreground">{v.clan_norme} → {v.clan_sankcije}</p>
+							<p class="text-sm text-muted-foreground">
+								{v.clan_norme} → {v.clan_sankcije} · {v.ucinilac}
+							</p>
+							{#if v.status === 'nacrt'}
+								<Badge variant="outline" class="mt-2 border-amber-500 text-amber-700"
+									>Nacrt</Badge
+								>
+							{/if}
 						</Card.Content>
 					</Card.Root>
 				</a>
@@ -96,10 +135,20 @@
 		{/each}
 	</ul>
 
+	{#if results.length > shown.length}
+		<Button
+			variant="outline"
+			class="h-12 w-full text-base"
+			onclick={() => (limit = results.length)}
+		>
+			Prikaži još ({results.length - shown.length})
+		</Button>
+	{/if}
+
 	{#if results.length === 0}
 		<Card.Root class="border-dashed">
 			<Card.Content class="p-4 text-sm">
-				Nema rezultata. Pokušajte sa kraćim pojmom, npr. “brzina” ili “174”.
+				Nema rezultata. Pokušajte sa kraćim pojmom, npr. “brzina”, “174” ili “235 tačka 6”.
 			</Card.Content>
 		</Card.Root>
 	{/if}

@@ -49,6 +49,7 @@
 			<nav class="flex shrink-0 gap-1 text-sm">
 				<Button variant="ghost" size="sm" href="{base}/" class="h-11 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground">Pretraga</Button>
 				<Button variant="ghost" size="sm" href="{base}/kategorije" class="h-11 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground">Kategorije</Button>
+				<Button variant="ghost" size="sm" href="{base}/pokrivenost" class="h-11 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground">Pokrivenost</Button>
 			</nav>
 		</div>
 	</header>

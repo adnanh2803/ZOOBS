@@ -1,0 +1,594 @@
+{
+	"clan": "234",
+	"kazna_min": 500,
+	"kazna_max": 5000,
+	"uvod_sankcije": "(1) Novčanom kaznom u iznosu od 500,00 KM do 5.000,00 KM kaznit će se za prekršaj preduzeće ili drugo pravno lice ako:",
+	"source_md": "docs/zobs-2024-02-kaznene.md#clan-234",
+	"bodovi": { "fiksno": "0" },
+	"zabrana": { "obavezne": [], "nema": true, "trajanje": "nema" },
+	"tacke": [
+		{
+			"broj": "1",
+			"naziv": "Nepoštovanje obaveza o zdravstvenim uvjetima vozača",
+			"kategorija": "Pravna lica",
+			"keywords": ["7", "zdravstveni uvjeti", "vozila", "preduzeće", "ispravnost"],
+			"ucinilac": "preduzeće ili pravno lice",
+			"clan_norme": "Član 7.",
+			"citat_norme": "Preduzeća, ustanove, pravna ili fizička lica i drugi organi koji posjeduju vlastita vozila dužni su se brinuti o tome da vozači njihovih vozila ispunjavaju propisane zdravstvene i druge uvjeteza sigurno upravljanje vozilima i osigurati da njihova vozila budu ispravna, te da imaju propisane uređaje i opremu.",
+			"tekst": "postupi protivno odredbi člana 7.;",
+			"kazne_dodatno": [
+				{ "ucinilac": "fizičko lice (samostalna djelatnost)", "min": 500, "max": 1000, "osnov": "st. (2)" },
+				{ "ucinilac": "odgovorno lice", "min": 100, "max": 300, "osnov": "st. (3)" }
+			],
+			"opis": "Obuhvata i obavezu da vozila budu ispravna i opremljena. Za dozvolu vožnje bez zdravstvenog pregleda postoji tačka 20 ovog člana.",
+			"postupanje": [
+				"Provjeri zdravstvene uvjete vozača i ispravnost vozila (čl. 7).",
+				"Izreci 500–5.000 KM pravnom licu (čl. 234 st. 1), 500–1.000 KM samostalnoj djelatnosti (st. 2), 100–300 KM odgovornom licu (st. 3)."
+			],
+			"povezano": ["Član 7.", "Član 195.", "Član 197."]
+		},
+		{
+			"broj": "2",
+			"naziv": "Nepostupanje pri izvođenju radova na putu",
+			"kategorija": "Pravna lica",
+			"keywords": ["20", "radovi", "privremena signalizacija", "obezbjeđenje"],
+			"ucinilac": "preduzeće ili pravno lice",
+			"clan_norme": "Član 20.",
+			"citat_norme": "Preduzeća i drugi subjekti koji izvode radove na javnom putu dužni su prije početka izvođenja radova postaviti privremenu saobraćajnu signalizaciju i osigurati mjesto na kojem se radovi izvode, održavati saobraćajnu signalizaciju tokom izvođenja radova, za vrijeme trajanja radova organizirati siguran saobraćaj na mjestu izvođenja radova, te poslije završetka radova ukloniti s javnog puta ostatke materijala, sredstva za rad, privremenu saobraćajnu signalizaciju i druge predmete koje su postavili za vrijeme izvođenja radova.",
+			"tekst": "ne postupi prema odredbama člana 20.;",
+			"kazne_dodatno": [
+				{ "ucinilac": "fizičko lice (samostalna djelatnost)", "min": 500, "max": 1000, "osnov": "st. (2)" },
+				{ "ucinilac": "odgovorno lice", "min": 100, "max": 300, "osnov": "st. (3)" }
+			],
+			"opis": "Neobilježeni radovi su čest uzrok nezgoda. Za neobilježavanje prepreka postoji i čl. 233 st. 1 tač. 13.",
+			"postupanje": [
+				"Konstatuj nedostatak privremene signalizacije ili neuklonjen materijal (čl. 20 st. 1).",
+				"Izreci 500–5.000 KM (čl. 234 st. 1), 500–1.000 KM samostalnoj djelatnosti (st. 2), 100–300 KM odgovornom licu (st. 3)."
+			],
+			"povezano": ["Član 20.", "Član 151.", "Član 233."]
+		},
+		{
+			"broj": "3",
+			"naziv": "Nepreduzimanje mjera na lokacijama s učestalim nezgodama",
+			"kategorija": "Pravna lica",
+			"keywords": ["21", "crne točke", "nezgode", "mjere", "upravljač puta"],
+			"ucinilac": "preduzeće ili pravno lice",
+			"clan_norme": "Član 21. stav (1)",
+			"citat_norme": "Nadležni organi koji upravljaju putevima dužni su, u skladu s važećim propisima, analizirati i preduzimati mjere radi otklanjanja određenih nedostataka na putu na lokacijama na kojima se učestalo događaju saobraćajne nesreće.",
+			"tekst": "ne preduzima praktične mjere radi otklanjanja određenih nedostataka na putu na lokacijama na kojima se učestalo događaju saobraćajne nesreće (član 21. stav (1));",
+			"kazne_dodatno": [
+				{ "ucinilac": "fizičko lice (samostalna djelatnost)", "min": 500, "max": 1000, "osnov": "st. (2)" },
+				{ "ucinilac": "odgovorno lice", "min": 100, "max": 300, "osnov": "st. (3)" }
+			],
+			"opis": "Odgovornost upravljača puta za crne točke. Policija je dužna omogućiti pristup podacima o nezgodama (čl. 21 st. 2).",
+			"postupanje": [
+				"Provjeri evidenciju nezgoda na lokaciji i izostanak mjera (čl. 21 st. 1).",
+				"Izreci 500–5.000 KM (čl. 234 st. 1), 100–300 KM odgovornom licu (st. 3)."
+			],
+			"povezano": ["Član 21.", "Član 4.", "Član 11."]
+		},
+		{
+			"broj": "4",
+			"naziv": "Nepostupanje pri prekidu ili ugrožavanju saobraćaja",
+			"kategorija": "Pravna lica",
+			"keywords": ["22", "prekid saobraćaja", "odron", "privremena signalizacija"],
+			"ucinilac": "preduzeće ili pravno lice",
+			"clan_norme": "Član 22.",
+			"citat_norme": "U slučaju prekida ili ugrožavanja saobraćaja na javnom putu zbog nanosa, odrona ili klizanja terena ili drugih uzroka, kao i u slučaju oštećenja kolovoza koja u većoj mjeri ugrožavaju sigurnost saobraćaja, nadležna institucija koja upravlja putevima odmah po saznanju na uočenoj lokaciji organizira postavljanje privremene saobraćajne signalizacije, te preduzima mjere za otklanjanje smetnji i uspostavljanje sigurnog saobraćaja.",
+			"tekst": "ne postupi prema odredbama člana 22.;",
+			"kazne_dodatno": [
+				{ "ucinilac": "fizičko lice (samostalna djelatnost)", "min": 500, "max": 1000, "osnov": "st. (2)" },
+				{ "ucinilac": "odgovorno lice", "min": 100, "max": 300, "osnov": "st. (3)" }
+			],
+			"opis": "Obuhvata odrone, nanose, klizanje terena i veća oštećenja kolovoza.",
+			"postupanje": [
+				"Konstatuj izostanak privremene signalizacije i mjera (čl. 22 st. 1).",
+				"Izreci 500–5.000 KM (čl. 234 st. 1), 100–300 KM odgovornom licu (st. 3)."
+			],
+			"povezano": ["Član 22.", "Član 151.", "Član 23."]
+		},
+		{
+			"broj": "5",
+			"naziv": "Neobavještavanje javnosti o ograničenjima i stanju puteva",
+			"kategorija": "Pravna lica",
+			"keywords": ["23", "obavještavanje", "zimski period", "prohodnost", "AMK"],
+			"ucinilac": "preduzeće ili pravno lice",
+			"clan_norme": "Član 23.",
+			"citat_norme": "Nadležne institucije koje održavaju i upravljaju putevima dužne su pravovremeno i tačno obavještavati javnost o ograničenju i zabrani saobraćaja na javnim putevima i o vanrednim uvjetima i posebnim mjerama za saobraćaj na njima, kao i o prohodnosti javnih puteva u zimskom periodu i u slučaju elementarnih nepogoda ili vanrednih događaja zbog kojih je nastao prekid saobraćaja, odnosno zbog čega su znatno otežani uvjeti za odvijanje saobraćaja.",
+			"tekst": "ne postupi u skladu s članom 23.;",
+			"kazne_dodatno": [
+				{ "ucinilac": "fizičko lice (samostalna djelatnost)", "min": 500, "max": 1000, "osnov": "st. (2)" },
+				{ "ucinilac": "odgovorno lice", "min": 100, "max": 300, "osnov": "st. (3)" }
+			],
+			"opis": "Obuhvata i obavezu dostavljanja podataka auto-moto klubovima (čl. 23 st. 2).",
+			"postupanje": [
+				"Konstatuj izostanak ili netačnost obavještenja javnosti (čl. 23 st. 1).",
+				"Izreci 500–5.000 KM (čl. 234 st. 1), 100–300 KM odgovornom licu (st. 3)."
+			],
+			"povezano": ["Član 23.", "Član 22.", "Član 170."]
+		},
+		{
+			"broj": "6",
+			"naziv": "Nepoštovanje obaveza iz člana 26 o predmetima na putu",
+			"kategorija": "Pravna lica",
+			"keywords": ["26", "otpad", "materije", "poslodavac", "blato"],
+			"ucinilac": "preduzeće ili pravno lice",
+			"clan_norme": "Član 26. stav (1)",
+			"citat_norme": "Zabranjeno je na putu, parking-prostoru, trotoaru i drugim saobraćajnim površinama ostavljati oštećena, dotrajala ili neregistrirana vozila, nanositi blato na put sa savremenim kolovozom ili ostavljati ili bacati otpatke ili predmete i materije koji mogu ometati ili ugroziti saobraćaj ili zagađivati okolinu.",
+			"tekst": "postupa suprotno odredbama člana 26. stav (1) ovog zakona;",
+			"kazne_dodatno": [
+				{ "ucinilac": "fizičko lice (samostalna djelatnost)", "min": 500, "max": 1000, "osnov": "st. (2)" },
+				{ "ucinilac": "odgovorno lice", "min": 100, "max": 300, "osnov": "st. (3)" }
+			],
+			"opis": "Za fizičko lice koje ostavi vozilo ili predmete postoji kazna iz čl. 236 st. 1 tač. 1.",
+			"postupanje": [
+				"Konstatuj materije ili predmete koji potiču od pravnog lica (čl. 26 st. 1).",
+				"Izreci 500–5.000 KM (čl. 234 st. 1), 100–300 KM odgovornom licu (st. 3)."
+			],
+			"povezano": ["Član 26.", "Član 236.", "Član 4."]
+		},
+		{
+			"broj": "7",
+			"naziv": "Neobilježavanje vozila za organizirani prijevoz djece",
+			"kategorija": "Pravna lica",
+			"keywords": ["30", "djeca", "posebni znak", "preduzeće", "prijevoz djece"],
+			"ucinilac": "preduzeće ili pravno lice",
+			"clan_norme": "Član 30. stav (5)",
+			"citat_norme": "Ako se vozilom obavlja organiziran prijevoz djece, vozilo mora biti obilježeno posebnim znakom.",
+			"tekst": "naredi ili dozvoli da u saobraćaju na putu učestvuje vozilo za prijevoz djece koje nije obilježeno posebnim znakom (član 30. stav (5));",
+			"kazne_dodatno": [
+				{ "ucinilac": "fizičko lice (samostalna djelatnost)", "min": 500, "max": 1000, "osnov": "st. (2)" },
+				{ "ucinilac": "odgovorno lice", "min": 100, "max": 300, "osnov": "st. (3)" }
+			],
+			"opis": "Za vozača postoji kazna iz čl. 238 st. 1 tač. 1.",
+			"postupanje": [
+				"Konstatuj organiziran prijevoz djece bez posebnog znaka (čl. 30 st. 5).",
+				"Izreci 500–5.000 KM (čl. 234 st. 1), 100–300 KM odgovornom licu (st. 3)."
+			],
+			"povezano": ["Član 30.", "Član 238."]
+		},
+		{
+			"broj": "7a",
+			"naziv": "Stavljanje u promet uređaja za ometanje rada radara",
+			"kategorija": "Pravna lica",
+			"keywords": ["33a", "antiradar", "tržište", "reklamiranje", "prodaja"],
+			"ucinilac": "preduzeće ili pravno lice",
+			"clan_norme": "Član 33a. stav (2)",
+			"citat_norme": "Zabranjeno je stavljati na tržište i reklamirati uređaje i sredstva iz stava (1) ovog člana.",
+			"tekst": "postupi suprotno odredbama člana 33a. stav (2);",
+			"kazne_dodatno": [
+				{ "ucinilac": "fizičko lice (samostalna djelatnost)", "min": 500, "max": 1000, "osnov": "st. (2)" },
+				{ "ucinilac": "odgovorno lice", "min": 100, "max": 300, "osnov": "st. (3)" }
+			],
+			"opis": "Prodaja i reklamiranje antiradara. Za vozača koji ga koristi ili drži u vozilu postoje kazne iz čl. 235a st. 1 tač. 2 i čl. 236 st. 1 tač. 3a.",
+			"postupanje": [
+				"Konstatuj stavljanje na tržište ili reklamiranje uređaja (čl. 33a st. 2).",
+				"Izreci 500–5.000 KM (čl. 234 st. 1), 100–300 KM odgovornom licu (st. 3)."
+			],
+			"povezano": ["Član 33a.", "Član 235a.", "Član 236."]
+		},
+		{
+			"broj": "8",
+			"naziv": "Nedostatak oznake najveće dozvoljene brzine na vozilu",
+			"kategorija": "Pravna lica",
+			"keywords": ["46", "oznaka brzine", "autobus", "teretno", "preduzeće"],
+			"ucinilac": "preduzeće ili pravno lice",
+			"clan_norme": "Član 46. stav (4)",
+			"citat_norme": "Motorna vozila iz tač. 1), 3) i 4) i priključna vozila iz tač. 3) i 4) stava (1) ovog člana koja su registrirana u Bosni i Hercegovini, osim vojnih vozila, na lijevoj polovini zadnje strane na vidnom mjestu moraju imati oznaku u obliku kruga bijele boje, oivičenog crvenom bojom, u kome je crnom bojom ispisan broj koji označava najveću dozvoljenu brzinu kretanja tih vozila.",
+			"tekst": "na svoja motorna ili priključna vozila ne stavi propisanu oznaku o najvećoj dozvoljenoj brzini kretanja za ta vozila (član 46. stav (4));",
+			"kazne_dodatno": [
+				{ "ucinilac": "fizičko lice (samostalna djelatnost)", "min": 500, "max": 1000, "osnov": "st. (2)" },
+				{ "ucinilac": "odgovorno lice", "min": 100, "max": 300, "osnov": "st. (3)" }
+			],
+			"opis": "Oznaka je bijeli krug s crvenim obodom i crnim brojem na lijevoj polovini zadnje strane. Za vozača postoji kazna iz čl. 239 st. 1 tač. 8.",
+			"postupanje": [
+				"Provjeri postoji li propisana oznaka na vozilu (čl. 46 st. 4).",
+				"Izreci 500–5.000 KM (čl. 234 st. 1), 100–300 KM odgovornom licu (st. 3)."
+			],
+			"povezano": ["Član 46.", "Član 239."]
+		},
+		{
+			"broj": "9",
+			"naziv": "Vuča neispravnog vozila protivno zabrani",
+			"kategorija": "Pravna lica",
+			"keywords": ["85", "vuča", "neispravno vozilo", "preduzeće"],
+			"ucinilac": "preduzeće ili pravno lice",
+			"clan_norme": "Član 85. stav (2)",
+			"citat_norme": "Pomoću užeta ne smije se vući motorno vozilo na kojem su neispravni uređaji za upravljanje ili uređaji za zaustavljanje, niti teretno motorno vozilo i autobus.",
+			"tekst": "naredi ili dozvoli da se neispravno motorno vozilo vuče protivno odredbama člana 85. stav (2);",
+			"kazne_dodatno": [
+				{ "ucinilac": "fizičko lice (samostalna djelatnost)", "min": 500, "max": 1000, "osnov": "st. (2)" },
+				{ "ucinilac": "odgovorno lice", "min": 100, "max": 300, "osnov": "st. (3)" }
+			],
+			"opis": "Za vozača postoji kazna iz čl. 238 st. 1 tač. 17.",
+			"postupanje": [
+				"Konstatuj naredbu ili dozvolu za nepropisnu vuču (čl. 85 st. 2).",
+				"Izreci 500–5.000 KM (čl. 234 st. 1), 100–300 KM odgovornom licu (st. 3)."
+			],
+			"povezano": ["Član 85.", "Član 238."]
+		},
+		{
+			"broj": "9a",
+			"naziv": "Nepropisan smještaj ili označavanje tereta po nalogu poslodavca",
+			"kategorija": "Pravna lica",
+			"keywords": ["128", "teret", "smještaj", "označavanje", "preduzeće"],
+			"ucinilac": "preduzeće ili pravno lice",
+			"clan_norme": "Član 128.",
+			"citat_norme": "Teret na vozilu ne smije preći najudaljeniju tačku na prednjoj strani vozila više od jednog metra.",
+			"tekst": "naredi ili dozvoli, u pogledu smještaja tereta na vozilu ili u pogledu označavanja tereta, postupanje suprotno odredbama člana 128. ovog zakona;",
+			"kazne_dodatno": [
+				{ "ucinilac": "fizičko lice (samostalna djelatnost)", "min": 500, "max": 1000, "osnov": "st. (2)" },
+				{ "ucinilac": "odgovorno lice", "min": 100, "max": 300, "osnov": "st. (3)" }
+			],
+			"opis": "Za vozača postoji kazna iz čl. 237 st. 1 tač. 25.",
+			"postupanje": [
+				"Konstatuj nedozvoljeni smještaj ili neoznačeni teret (čl. 128).",
+				"Izreci 500–5.000 KM (čl. 234 st. 1), 100–300 KM odgovornom licu (st. 3)."
+			],
+			"povezano": ["Član 128.", "Član 237."]
+		},
+		{
+			"broj": "10",
+			"naziv": "Prevoz tereta protivno propisima",
+			"kategorija": "Pravna lica",
+			"keywords": ["129", "teret", "prevoz", "preduzeće"],
+			"ucinilac": "preduzeće ili pravno lice",
+			"clan_norme": "Član 129.",
+			"citat_norme": "Noću, kao i danju u slučaju smanjene vidljivosti, najisturenija tačka na teretu koji se prevozi vozilom mora biti označena (...).",
+			"tekst": "naredi ili dozvoli da se njegovim vozilom prevozi teret protivno odredbama člana 129.;",
+			"kazne_dodatno": [
+				{ "ucinilac": "fizičko lice (samostalna djelatnost)", "min": 500, "max": 1000, "osnov": "st. (2)" },
+				{ "ucinilac": "odgovorno lice", "min": 100, "max": 300, "osnov": "st. (3)" }
+			],
+			"opis": "Za vozača koji teret ne označi postoji kazna iz čl. 237 st. 1 tač. 26.",
+			"postupanje": [
+				"Konstatuj prevoz tereta bez propisanog označavanja (čl. 129).",
+				"Izreci 500–5.000 KM (čl. 234 st. 1), 100–300 KM odgovornom licu (st. 3)."
+			],
+			"povezano": ["Član 129.", "Član 237.", "Član 128."]
+		},
+		{
+			"broj": "11",
+			"naziv": "Neoznačavanje tereta noću ili pri smanjenoj vidljivosti",
+			"kategorija": "Pravna lica",
+			"keywords": ["129", "teret", "noć", "označavanje", "preduzeće"],
+			"ucinilac": "preduzeće ili pravno lice",
+			"clan_norme": "Član 129.",
+			"citat_norme": "Noću, kao i danju u slučaju smanjene vidljivosti, najisturenija tačka na teretu koji se prevozi vozilom mora biti označena (...).",
+			"tekst": "ne osigura da teret na vozilu noću, kao i danju u slučaju smanjene vidljivosti, bude označen na način utvrđen u članu 129.;",
+			"kazne_dodatno": [
+				{ "ucinilac": "fizičko lice (samostalna djelatnost)", "min": 500, "max": 1000, "osnov": "st. (2)" },
+				{ "ucinilac": "odgovorno lice", "min": 100, "max": 300, "osnov": "st. (3)" }
+			],
+			"opis": "Isti član kao tačka 10, ali ovdje je propust u osiguranju označavanja, ne u nalogu za prevoz.",
+			"postupanje": [
+				"Konstatuj neoznačeni teret noću ili pri smanjenoj vidljivosti (čl. 129).",
+				"Izreci 500–5.000 KM (čl. 234 st. 1), 100–300 KM odgovornom licu (st. 3)."
+			],
+			"povezano": ["Član 129.", "Član 237."]
+		},
+		{
+			"broj": "12",
+			"naziv": "Uklanjanje ili oštećenje saobraćajne signalizacije i opreme puta",
+			"kategorija": "Pravna lica",
+			"keywords": ["132", "signalizacija", "oštećenje", "uklanjanje", "oprema"],
+			"ucinilac": "preduzeće ili pravno lice",
+			"clan_norme": "Član 132. stav (2)",
+			"citat_norme": "Zabranjeno je neovlašteno postavljanje, uklanjanje, oštećivanje i izmjena značenja saobraćajne signalizacije kao i opreme puta.",
+			"tekst": "ako ukloni ili ošteti saobraćajnu signalizaciju ili opremu puta ili izmijeni značenje saobraćajnog znaka ili opreme puta (član 132. stav (2));",
+			"kazne_dodatno": [
+				{ "ucinilac": "fizičko lice (samostalna djelatnost)", "min": 500, "max": 1000, "osnov": "st. (2)" },
+				{ "ucinilac": "odgovorno lice", "min": 100, "max": 300, "osnov": "st. (3)" }
+			],
+			"opis": "Za fizičko lice postoji kazna iz čl. 235 st. 1 tač. 22, uz poseban iznos za prefarbane natpise (čl. 235 st. 5).",
+			"postupanje": [
+				"Konstatuj oštećenje ili izmjenu značenja signalizacije (čl. 132 st. 2).",
+				"Izreci 500–5.000 KM (čl. 234 st. 1), 100–300 KM odgovornom licu (st. 3)."
+			],
+			"povezano": ["Član 132.", "Član 235.", "Član 19."]
+		},
+		{
+			"broj": "13",
+			"naziv": "Nepresvlačenje znakova reflektujućim materijama",
+			"kategorija": "Pravna lica",
+			"keywords": ["135", "reflektujuće", "osvjetljenje", "znakovi opasnosti", "izričite naredbe"],
+			"ucinilac": "preduzeće ili pravno lice",
+			"clan_norme": "Član 135.",
+			"citat_norme": "Znakovi opasnosti i znakovi izričitih naredbi na autoputu, putu rezerviranom za saobraćaj motornih vozila, magistralnom i regionalnom putu i u naselju moraju biti presvučeni reflektujućim materijama ili osvijetljeni vlastitim izvorom svjetlosti.",
+			"tekst": "na autoputu, putu rezerviranom za saobraćaj motornih vozila, magistralnom, regionalnom i lokalnom putu znakove opasnosti i znakove izričitih naredbi ne presvuče reflektujućim materijama, ili ih ne osvijetli vlastitim izvorom svjetlosti (član 135.);",
+			"kazne_dodatno": [
+				{ "ucinilac": "fizičko lice (samostalna djelatnost)", "min": 500, "max": 1000, "osnov": "st. (2)" },
+				{ "ucinilac": "odgovorno lice", "min": 100, "max": 300, "osnov": "st. (3)" }
+			],
+			"opis": "Povezano s obavezom održavanja znakova (čl. 131 st. 5).",
+			"postupanje": [
+				"Provjeri noćnu uočljivost znakova opasnosti i izričitih naredbi (čl. 135).",
+				"Izreci 500–5.000 KM (čl. 234 st. 1), 100–300 KM odgovornom licu (st. 3)."
+			],
+			"povezano": ["Član 135.", "Član 131.", "Član 233."]
+		},
+		{
+			"broj": "14",
+			"naziv": "Neobilježavanje ivica kolovoza u tunelu i objekata na kolovozu",
+			"kategorija": "Pravna lica",
+			"keywords": ["141", "tunel", "pješačko ostrvo", "ivice kolovoza", "obilježavanje"],
+			"ucinilac": "preduzeće ili pravno lice",
+			"clan_norme": "Član 141. st. (2) i (3)",
+			"citat_norme": "Ivice kolovoza na dijelu puta kroz tunel moraju biti obilježene oznakama iz stava (1) ovog člana. Ako vrhovi pješačkih ostrva, ostrva za usmjeravanje saobraćaja i drugi objekti na kolovozu noću nisu osvijetljeni, moraju se obilježiti svjetlima, refleksnim staklima ili reflektujućim materijama žute boje.",
+			"tekst": "ivice kolovoza na dijelu puta kroz tunel, kao i vrhove pješačkih ostrva, ostrva za usmjeravanje saobraćaja i druge objekte na kolovozu koji noću nisu dovoljno osvijetljeni ne obilježi na način propisan u članu 141. st. (2) i (3);",
+			"kazne_dodatno": [
+				{ "ucinilac": "fizičko lice (samostalna djelatnost)", "min": 500, "max": 1000, "osnov": "st. (2)" },
+				{ "ucinilac": "odgovorno lice", "min": 100, "max": 300, "osnov": "st. (3)" }
+			],
+			"opis": "Obilježavanje je crveno s desne i bijelo s lijeve strane kolovoza (čl. 141 st. 1).",
+			"postupanje": [
+				"Konstatuj neobilježene ivice kolovoza u tunelu ili neosvijetljene objekte na kolovozu (čl. 141 st. 2 i 3).",
+				"Izreci 500–5.000 KM (čl. 234 st. 1), 100–300 KM odgovornom licu (st. 3)."
+			],
+			"povezano": ["Član 141.", "Član 131.", "Član 143."]
+		},
+		{
+			"broj": "15",
+			"naziv": "Nepostupanje organizatora priredbe na putu",
+			"kategorija": "Pravna lica",
+			"keywords": ["162", "166", "167", "169", "priredba", "organizator", "trka"],
+			"ucinilac": "preduzeće ili pravno lice",
+			"clan_norme": "Čl. 162., 166. st. (3), 167. st. (1) i 169. st. (1)",
+			"citat_norme": "Sportske i druge priredbe ili slične aktivnosti na putu ne smiju se održavati bez odobrenja.",
+			"tekst": "ako postupi suprotno odredbama člana 162. stav (1), 166. stav (3), 167. stav (1) i 169. stav (1) ovog zakona;",
+			"kazne_dodatno": [
+				{ "ucinilac": "fizičko lice (samostalna djelatnost)", "min": 500, "max": 1000, "osnov": "st. (2)" },
+				{ "ucinilac": "odgovorno lice", "min": 100, "max": 300, "osnov": "st. (3)" }
+			],
+			"opis": "Obuhvata održavanje priredbe bez odobrenja, početak bez mjera osiguranja, neprekidanje priredbe i neuklanjanje znakova poslije priredbe.",
+			"postupanje": [
+				"Utvrdi postoji li odobrenje i da li su mjere osiguranja izvršene (čl. 162 st. 1, čl. 166 st. 3).",
+				"Provjeri da li je organizator prekinuo priredbu kad je bio dužan (čl. 167 st. 1).",
+				"Provjeri uklanjanje znakova i vraćanje puta u prvobitno stanje (čl. 169 st. 1).",
+				"Izreci 500–5.000 KM (čl. 234 st. 1), 100–300 KM odgovornom licu (st. 3)."
+			],
+			"povezano": ["Član 162.", "Član 166.", "Član 167.", "Član 169."]
+		},
+		{
+			"broj": "16",
+			"naziv": "Upravljanje vozilom bez prava upravljanja po nalogu poslodavca",
+			"kategorija": "Pravna lica",
+			"keywords": ["172", "bez dozvole", "kategorija", "preduzeće", "dao vozilo"],
+			"ucinilac": "preduzeće ili pravno lice",
+			"clan_norme": "Član 172. stav (3)",
+			"citat_norme": "Kandidat za vozača motornih vozila može i prije položenog ispita za vozača upravljati motornim vozilom one kategorije za koju priprema ispit ako vozilom upravlja uz prisustvo instruktora vožnje.",
+			"tekst": "upravlja vozilom, ili dozvoli, ili naredi da njegovim vozilom upravlja lice koje nema pravo upravljati motornim vozilom, ili nema pravo upravljati vozilom one kategorije u koju se ubraja vozilo (član 172. stav (3));",
+			"kazne_dodatno": [
+				{ "ucinilac": "fizičko lice (samostalna djelatnost)", "min": 500, "max": 1000, "osnov": "st. (2)" },
+				{ "ucinilac": "odgovorno lice", "min": 100, "max": 300, "osnov": "st. (3)" }
+			],
+			"opis": "Za vozača bez prava postoji kazna iz čl. 234a st. 1 tač. 7. Ova tačka pogađa i samo pravno lice koje upravlja vozilom bez prava.",
+			"postupanje": [
+				"Provjeri pravo upravljanja i kategoriju (čl. 172 st. 1 i 3).",
+				"Izreci 500–5.000 KM (čl. 234 st. 1), 100–300 KM odgovornom licu (st. 3)."
+			],
+			"povezano": ["Član 172.", "Član 234a.", "Član 233."]
+		},
+		{
+			"broj": "16a",
+			"naziv": "Nepodnošenje podataka o identitetu lica koje je upravljalo vozilom",
+			"kategorija": "Pravna lica",
+			"keywords": ["172", "identitet", "podaci", "preduzeće", "vlasnik"],
+			"ucinilac": "preduzeće ili pravno lice",
+			"clan_norme": "Član 172. stav (6)",
+			"citat_norme": "Vlasnik, odnosno nosilac prava raspolaganja vozilom dužan je, na zahtjev ovlaštenog lica, dati podatke o identitetu lica kome je dao vozilo na upravljanje.",
+			"tekst": "ne podnese podatke o identitetu lica kojem je dao vozilo na upravljanje;",
+			"kazne_dodatno": [
+				{ "ucinilac": "fizičko lice (samostalna djelatnost)", "min": 500, "max": 1000, "osnov": "st. (2)" },
+				{ "ucinilac": "odgovorno lice", "min": 100, "max": 300, "osnov": "st. (3)" }
+			],
+			"opis": "Ključno za prekršaje snimljene radarom kad je vozilo u vlasništvu pravnog lica. Za fizičkog vlasnika postoji kazna iz čl. 235 st. 1 tač. 24a.",
+			"postupanje": [
+				"Upiti pravno lice i zabilježi da podaci nisu dati (čl. 172 st. 6).",
+				"Izreci 500–5.000 KM (čl. 234 st. 1), 100–300 KM odgovornom licu (st. 3)."
+			],
+			"povezano": ["Član 172.", "Član 235.", "Član 79."]
+		},
+		{
+			"broj": "17",
+			"naziv": "Neobilježavanje vozila za obuku kandidata posebnim tablicama",
+			"kategorija": "Pravna lica",
+			"keywords": ["177", "autoškola", "tablice L", "kandidat", "obuka"],
+			"ucinilac": "preduzeće ili pravno lice",
+			"clan_norme": "Član 177.",
+			"citat_norme": "Motorno vozilo na kojem se kandidat za vozača motornih vozila osposobljava u praktičnom upravljanju motornim vozilom na putu mora biti označeno posebnim tablicama.",
+			"tekst": "motorno vozilo na kojem se kandidat za vozača osposobljava za praktično upravljanje vozilom ne obilježi posebnim tablicama (član 177.);",
+			"kazne_dodatno": [
+				{ "ucinilac": "fizičko lice (samostalna djelatnost)", "min": 500, "max": 1000, "osnov": "st. (2)" },
+				{ "ucinilac": "odgovorno lice", "min": 100, "max": 300, "osnov": "st. (3)" }
+			],
+			"opis": "Za instruktora postoji kazna iz čl. 239 st. 1 tač. 30.",
+			"postupanje": [
+				"Konstatuj nedostatak posebnih tablica na vozilu za obuku (čl. 177 st. 5).",
+				"Izreci 500–5.000 KM (čl. 234 st. 1), 100–300 KM odgovornom licu (st. 3)."
+			],
+			"povezano": ["Član 177.", "Član 239."]
+		},
+		{
+			"broj": "18",
+			"naziv": "Izdavanje međunarodne vozačke dozvole protivno zabrani",
+			"kategorija": "Pravna lica",
+			"keywords": ["192", "međunarodna dozvola", "zabrana", "AMK"],
+			"ucinilac": "preduzeće ili pravno lice",
+			"clan_norme": "Član 192. stav (3)",
+			"citat_norme": "Međunarodna vozačka dozvola ne može se izdati vozaču kojem je odlukom nadležnog organa izrečena mjera sigurnosti ili zaštitna mjera zabrane upravljanja motornim vozilom dok ta zabrana traje.",
+			"tekst": "izda međunarodnu vozačku dozvolu protivno odredbi člana 192. stav (3);",
+			"kazne_dodatno": [
+				{ "ucinilac": "fizičko lice (samostalna djelatnost)", "min": 500, "max": 1000, "osnov": "st. (2)" },
+				{ "ucinilac": "odgovorno lice", "min": 100, "max": 300, "osnov": "st. (3)" }
+			],
+			"opis": "Međunarodne dozvole izdaju auto-moto klubovi i savezi (čl. 192 st. 2).",
+			"postupanje": [
+				"Provjeri postoji li izrečena zabrana u evidenciji (čl. 192 st. 3, čl. 244).",
+				"Izreci 500–5.000 KM (čl. 234 st. 1), 100–300 KM odgovornom licu (st. 3)."
+			],
+			"povezano": ["Član 192.", "Član 227.", "Član 244."]
+		},
+		{
+			"broj": "19",
+			"naziv": "Obuka kandidata bez ljekarskog uvjerenja",
+			"kategorija": "Pravna lica",
+			"keywords": ["193", "ljekarsko uvjerenje", "autoškola", "kandidat", "zdravstveni"],
+			"ucinilac": "preduzeće ili pravno lice",
+			"clan_norme": "Član 193. stav (1)",
+			"citat_norme": "Kandidat za vozača motornog vozila dužan je, prije početka osposobljavanja za vozača motornog vozila, izvršiti zdravstveni pregled u ovlaštenoj zdravstvenoj instituciji i na osnovu toga dobiti ljekarsko uvjerenje.",
+			"tekst": "dozvoli da se kandidat za vozača motornog vozila obučava iz praktičnog dijela obuke bez ljekarskog uvjerenja (član 193. stav (1));",
+			"kazne_dodatno": [
+				{ "ucinilac": "fizičko lice (samostalna djelatnost)", "min": 500, "max": 1000, "osnov": "st. (2)" },
+				{ "ucinilac": "odgovorno lice", "min": 100, "max": 300, "osnov": "st. (3)" }
+			],
+			"opis": "Ljekarsko uvjerenje važi 12 mjeseci (čl. 193 st. 2).",
+			"postupanje": [
+				"Provjeri ljekarsko uvjerenje kandidata i njegovo važenje (čl. 193 st. 1 i 2).",
+				"Izreci 500–5.000 KM (čl. 234 st. 1), 100–300 KM odgovornom licu (st. 3)."
+			],
+			"povezano": ["Član 193.", "Član 195.", "Član 197."]
+		},
+		{
+			"broj": "20",
+			"naziv": "Dozvola vožnje bez kontrolno-zdravstvenog pregleda",
+			"kategorija": "Pravna lica",
+			"keywords": ["195", "196", "197", "kontrolni pregled", "zdravstveni"],
+			"ucinilac": "preduzeće ili pravno lice",
+			"clan_norme": "Čl. 195., 196. i 197.",
+			"citat_norme": "Pravna i fizička lica koja zapošljavaju vozače ne smiju dozvoliti da njihovim motornim vozilima upravlja vozač koji nije izvršio redovan i vanredan zdravstveni pregled na koji je upućen.",
+			"tekst": "dozvoli da njegovim vozilom upravlja lice koje nije izvršilo kontrolno-zdravstveni pregled, odnosno upravlja vozilom a nije izvršilo kontrolno-zdravstveni pregled (čl. 195.,196. i 197.);",
+			"kazne_dodatno": [
+				{ "ucinilac": "fizičko lice (samostalna djelatnost)", "min": 500, "max": 1000, "osnov": "st. (2)" },
+				{ "ucinilac": "odgovorno lice", "min": 100, "max": 300, "osnov": "st. (3)" }
+			],
+			"opis": "Pogađa i poslodavca i samog vozača. Za zaposlene vozače redovni pregledi su propisani čl. 195.",
+			"postupanje": [
+				"Provjeri datum posljednjeg redovnog ili vanrednog pregleda (čl. 195, 196, 197).",
+				"Izreci 500–5.000 KM (čl. 234 st. 1), 100–300 KM odgovornom licu (st. 3)."
+			],
+			"povezano": ["Član 195.", "Član 196.", "Član 197."]
+		},
+		{
+			"broj": "21",
+			"naziv": "Dozvola vožnje protivno pravilima o trajanju upravljanja",
+			"kategorija": "Pravna lica",
+			"keywords": ["200", "odmor", "trajanje", "preduzeće", "poslodavac"],
+			"ucinilac": "preduzeće ili pravno lice",
+			"clan_norme": "Član 200.",
+			"citat_norme": "Vozač koji upravlja vozilom iz člana 199. stav (1) ovog Zakona, prije početka svog radnog dana, mora imati neprekidan odmor od najmanje 11 sati.",
+			"tekst": "naredi ili dozvoli da njegovim motornim i priključnim vozilom u saobraćaju upravlja vozač protivno odredbama člana 200.;",
+			"kazne_dodatno": [
+				{ "ucinilac": "fizičko lice (samostalna djelatnost)", "min": 500, "max": 1000, "osnov": "st. (2)" },
+				{ "ucinilac": "odgovorno lice", "min": 100, "max": 300, "osnov": "st. (3)" }
+			],
+			"opis": "Za neosiguranje odmora od 11 sati postoji i tačka 5 ovog člana.",
+			"postupanje": [
+				"Očitaj tahograf i utvrdi prekršaj iz čl. 200.",
+				"Izreci 500–5.000 KM (čl. 234 st. 1), 100–300 KM odgovornom licu (st. 3)."
+			],
+			"povezano": ["Član 199.", "Član 200.", "Član 232."]
+		},
+		{
+			"broj": "22",
+			"naziv": "Upotreba vozila bez propisane opreme",
+			"kategorija": "Pravna lica",
+			"keywords": ["203", "oprema", "uređaji", "preduzeće", "ispravnost"],
+			"ucinilac": "preduzeće ili pravno lice",
+			"clan_norme": "Član 203.",
+			"citat_norme": "Vozila u saobraćaju na putu moraju ispunjavati propisane uvjete u pogledu dimenzija, ukupne mase i osovinskog opterećenja, zaštite čovjekove okoline te imati ispravne propisane uređaje i opremu.",
+			"tekst": "naredi ili dozvoli da se u saobraćaju na putu upotrebljava vozilo koje nema propisanu opremu ili ispravne propisane uređaje, osim uređaja za upravljanje, uređaja za zaustavljanje, uređaja za spajanje vučnog ili priključnog vozila, tahograf i pneumatike (član 203.);",
+			"kazne_dodatno": [
+				{ "ucinilac": "fizičko lice (samostalna djelatnost)", "min": 500, "max": 1000, "osnov": "st. (2)" },
+				{ "ucinilac": "odgovorno lice", "min": 100, "max": 300, "osnov": "st. (3)" }
+			],
+			"opis": "Pokriva ostalu opremu; za ključne uređaje postoji čl. 233 st. 1 tač. 19. Za vozača čl. 238 st. 1 tač. 38.",
+			"postupanje": [
+				"Konstatuj nedostatak propisane opreme koja nije izuzeta (čl. 203).",
+				"Izreci 500–5.000 KM (čl. 234 st. 1), 100–300 KM odgovornom licu (st. 3)."
+			],
+			"povezano": ["Član 203.", "Član 233.", "Član 238."]
+		},
+		{
+			"broj": "23",
+			"naziv": "Naređena ili dozvoljena vožnja neregistriranog vozila",
+			"kategorija": "Pravna lica",
+			"keywords": ["207", "neregistrirano", "preduzeće", "registracija"],
+			"ucinilac": "preduzeće ili pravno lice",
+			"clan_norme": "Član 207. stav (1)",
+			"citat_norme": "Motorna i priključna vozila koja učestvuju u saobraćaju na putu moraju biti registirana, o čemu se vodi evidencija, u skladu s odgovarajućim zakonom o centralnoj evidenciji i razmjeni podataka.",
+			"tekst": "naredi ili dozvoli da njegova neregistrirana motorna ili priključna vozila učestvuju u saobraćaju na putu (član 207. stav 1.);",
+			"kazne_dodatno": [
+				{ "ucinilac": "fizičko lice (samostalna djelatnost)", "min": 500, "max": 1000, "osnov": "st. (2)" },
+				{ "ucinilac": "odgovorno lice", "min": 100, "max": 300, "osnov": "st. (3)" }
+			],
+			"opis": "Za vozača postoji kazna iz čl. 234a st. 1 tač. 8 kad je registracija istekla preko 30 dana.",
+			"postupanje": [
+				"Provjeri registraciju vozila u evidenciji (čl. 207 st. 1, čl. 244).",
+				"Izreci 500–5.000 KM (čl. 234 st. 1), 100–300 KM odgovornom licu (st. 3)."
+			],
+			"povezano": ["Član 207.", "Član 234a.", "Član 211."]
+		},
+		{
+			"broj": "24",
+			"naziv": "Vožnja bez probnih tablica ili poslije isteka njihovog važenja",
+			"kategorija": "Pravna lica",
+			"keywords": ["207", "probne tablice", "istek", "preduzeće"],
+			"ucinilac": "preduzeće ili pravno lice",
+			"clan_norme": "Član 207. st. (2) i (3)",
+			"citat_norme": "Izuzetno od odredbe stava (1) ovog člana, ne moraju biti registrirana motorna i priključna vozila koja su prepravljena ili popravljena i kojima se obavlja probna vožnja radi ispitivanja i prikazivanja njihovih karakteristika (...), pod uvjetom da su označena probnim tablicama.",
+			"tekst": "naredi ili dozvoli da njegova motorna ili priključna vozila učestvuju u saobraćaju na putu bez probnih tablica, ili poslije isteka važenja probnih tablica (član 207. st. (2) i (3));",
+			"kazne_dodatno": [
+				{ "ucinilac": "fizičko lice (samostalna djelatnost)", "min": 500, "max": 1000, "osnov": "st. (2)" },
+				{ "ucinilac": "odgovorno lice", "min": 100, "max": 300, "osnov": "st. (3)" }
+			],
+			"opis": "Za vozača vozila s isteklom potvrdom o probnim tablicama postoji kazna iz čl. 235 st. 1 tač. 32.",
+			"postupanje": [
+				"Provjeri probne tablice i potvrdu o korištenju (čl. 207 st. 2 i 3).",
+				"Izreci 500–5.000 KM (čl. 234 st. 1), 100–300 KM odgovornom licu (st. 3)."
+			],
+			"povezano": ["Član 207.", "Član 235.", "Član 215a."]
+		},
+		{
+			"broj": "25",
+			"naziv": "Upotreba vozila poslije isteka potvrde o registraciji",
+			"kategorija": "Pravna lica",
+			"keywords": ["211", "potvrda o registraciji", "istek", "preduzeće"],
+			"ucinilac": "preduzeće ili pravno lice",
+			"clan_norme": "Član 211.",
+			"citat_norme": "Kad upravlja motornim i priključnim vozilom, vozač mora imati kod sebe važeću potvrdu o registraciji izdatu za to vozilo kao i policu obaveznog osiguranja (...).",
+			"tekst": "naredi ili dozvoli da u saobraćaju na putu učestvuje njegovo motorno ili priključno vozilo poslije isteka važenja potvrde o registraciji ili potvrde o korištenju probnih tablica (član 211.);",
+			"kazne_dodatno": [
+				{ "ucinilac": "fizičko lice (samostalna djelatnost)", "min": 500, "max": 1000, "osnov": "st. (2)" },
+				{ "ucinilac": "odgovorno lice", "min": 100, "max": 300, "osnov": "st. (3)" }
+			],
+			"opis": "Za vozača postoji kazna iz čl. 234a st. 1 tač. 8 kad je registracija istekla preko 30 dana, odnosno čl. 235 st. 1 tač. 30 i 32 u blažim slučajevima.",
+			"postupanje": [
+				"Provjeri datum isteka potvrde o registraciji (čl. 211).",
+				"Izreci 500–5.000 KM (čl. 234 st. 1), 100–300 KM odgovornom licu (st. 3)."
+			],
+			"povezano": ["Član 211.", "Član 234a.", "Član 235."]
+		},
+		{
+			"broj": "26",
+			"naziv": "Tehnički pregled obavljen protivno propisima",
+			"kategorija": "Pravna lica",
+			"keywords": ["217", "219", "tehnički pregled", "stanica", "preduzeće"],
+			"ucinilac": "preduzeće ili pravno lice",
+			"clan_norme": "Čl. 217. i 219.",
+			"citat_norme": "Radi provjeravanja tehničke ispravnosti motornih i priključnih vozila vrše se tehnički pregledi tih vozila.",
+			"tekst": "ako vrši tehnički pregled suprotno odredbama čl. 217. i 219.",
+			"kazne_dodatno": [
+				{ "ucinilac": "fizičko lice (samostalna djelatnost)", "min": 500, "max": 1000, "osnov": "st. (2)" },
+				{ "ucinilac": "odgovorno lice", "min": 100, "max": 300, "osnov": "st. (3)" }
+			],
+			"opis": "Odnosi se na stanicu tehničkog pregleda. Za zabranu rada stanice postoji rješenje iz čl. 239a.",
+			"postupanje": [
+				"Provjeri da li je pregled obavljen po propisanom postupku i opremom (čl. 217, 219).",
+				"Izreci 500–5.000 KM (čl. 234 st. 1), 100–300 KM odgovornom licu (st. 3).",
+				"Za neispravnu stanicu razmotri mjere iz čl. 239a."
+			],
+			"povezano": ["Član 217.", "Član 219.", "Član 239a."]
+		}
+	]
+}

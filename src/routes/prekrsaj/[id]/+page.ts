@@ -1,9 +1,11 @@
-import { violations } from '$lib/search';
+import { findViolation, violations } from '$lib/data';
 import { error } from '@sveltejs/kit';
 import type { PageLoad } from './$types';
 
 export const load: PageLoad = ({ params }) => {
-	const v = violations.find((x) => x.id === params.id);
+	// findViolation resolves the pre-map curated slugs too, so shared links and
+	// PWA-cached URLs from before the full map keep working.
+	const v = findViolation(params.id);
 	if (!v) throw error(404, 'Nije pronađeno');
 	return { v };
 };
