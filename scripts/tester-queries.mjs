@@ -9,7 +9,7 @@ import { chromium } from 'playwright';
 const cases = [
 	// [query, expectedFirstId|null, minCount, maxCount]
 	['mobitel', '235a-1-1', 1, 6],
-	['obijesna', '234b-1', 1, 6],
+	['obijesna', '234b-1-1', 1, 6],
 	['odbijanje', '234a-1-10', 1, 6],
 	['1.6 promila', '234a-1-4', 1, 1],
 	['0.9 promila', '235-1-26', 1, 1],

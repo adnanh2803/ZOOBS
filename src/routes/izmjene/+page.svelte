@@ -12,7 +12,7 @@
 		{
 			naslov: 'Obijesna vožnja — novi član 42a i kazna 234b',
 			opis: '2.000–3.000 KM, zabrana 6 mj., 2 boda. Uz nezgodu 3.000–5.000 KM, zabrana 9 mj., 4 boda. Povrat u 2 godine → privremeno oduzimanje vozila na licu mjesta.',
-			veze: [{ label: 'Obijesna vožnja', href: `${base}/prekrsaj/234b-1` }]
+			veze: [{ label: 'Obijesna vožnja', href: `${base}/prekrsaj/234b-1-1` }]
 		},
 		{
 			naslov: 'Mobitel, antiradar, pojas — novi član 235a',
