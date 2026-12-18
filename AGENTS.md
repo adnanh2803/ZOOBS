@@ -10,7 +10,7 @@ After every UI change:
 ## Data rules
 - Single source: `docs/zobs-2024.md` (from parlament.ba lawId=1218, Nov 2024). Frozen.
 - Index extractions: `docs/zobs-2024-01-pravila.md` (norms), `docs/zobs-2024-02-kaznene.md` (sanctions).
-- Amendments: `docs/zobs-2026-35-26-izmjene.md` (prose) and `docs/zobs-2026-35-26-overlay.json` (machine-readable). Never re-state an amendment inside a record by hand — the overlay is applied by `src/lib/data/index.ts` and by `scripts/coverage.mjs`.
+- Amendments: `docs/zobs-2026-35-26-izmjene.md` (prose) and `docs/zobs-2026-35-26-overlay.json` (machine-readable). Never re-state an amendment inside a record or a law article by hand — the overlay is applied by `src/lib/zakon.ts` (law text and badges) and by `scripts/coverage.mjs`.
 - App data: one file per sanction article under `src/lib/data/prekrsaji/<član>.json`, expanded by `src/lib/data/index.ts`. Record fields: id, naziv, kategorija, keywords, clan_norme, citat_norme, clan_sankcije, citat_sankcije, uvod_sankcije, kazna_min/max, bodovi, zabrana, zatvor, opis, source_md, status, clan_broj, ucinilac, kazne, posljedica_nesrece, trajno_oduzimanje, maksimalna_kazna, postupanje, povezano, izmjena, needs_human, napomena_zakonodavca.
 - Points and bans come from the per-article tables (`bodovi`, `zabrana`), not from per-record fields, so a tačka list never has to be retyped.
 - Never guess links between rule and sanction. If unclear, set `status: "nacrt"` and `needs_human: true`, and say in `napomena_zakonodavca` exactly what a human must decide.
