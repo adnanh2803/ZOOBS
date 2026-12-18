@@ -10,6 +10,10 @@
 	let prethodni = $derived(data.prethodni);
 	let sljedeci = $derived(data.sljedeci);
 	let dijelovi = $derived(clan.paragrafi.map((p) => podijeliTekst(p, data.q)));
+	let izmjena = $derived(clan.izmjena);
+	let stavkePoIndeksu = $derived(
+		new Map((izmjena?.stavke ?? []).map((s) => [s.indeks, s]))
+	);
 </script>
 
 <Button variant="link" href="{base}/zakon" class="h-11 px-0">← Svi članovi zakona</Button>
@@ -17,28 +21,80 @@
 <article class="mt-1 space-y-4">
 	<Card.Root class="border-0 bg-primary text-primary-foreground">
 		<Card.Content class="p-5">
-			{#if data.odsjek || clan.podnaslov}
-				<div class="flex flex-wrap items-center gap-2">
-					{#if data.odsjek}
-						<Badge variant="secondary">{data.odsjek.naslov}</Badge>
-					{/if}
-				</div>
-				{#if clan.podnaslov}
-					<p class="mt-2 text-sm opacity-80">{clan.podnaslov}</p>
+			<div class="flex flex-wrap items-center gap-2">
+				{#if data.odsjek}
+					<Badge variant="secondary">{data.odsjek.naslov}</Badge>
 				{/if}
+				{#if izmjena}
+					<Badge variant="secondary">Izmijenjeno 35/2026</Badge>
+				{/if}
+			</div>
+			{#if clan.podnaslov}
+				<p class="mt-2 text-sm opacity-80">{clan.podnaslov}</p>
 			{/if}
 			<h1 class="mt-1 text-2xl font-bold tracking-tight">Član {clan.broj}.</h1>
+			{#if izmjena}
+				<p class="mt-1 text-sm opacity-80">
+					{#if izmjena.nov}
+						Novi član — {izmjena.clanIzmjene} Zakona o izmjenama i dopunama (Službeni glasnik
+						BiH 35/2026, na snazi 27.5.2026).
+					{:else}
+						{izmjena.clanIzmjene} Zakona o izmjenama i dopunama (Službeni glasnik BiH 35/2026,
+						na snazi 27.5.2026).
+					{/if}
+				</p>
+			{/if}
 		</Card.Content>
 	</Card.Root>
 
 	<Card.Root>
-		<Card.Content class="space-y-3 p-5 text-base leading-relaxed">
+		<Card.Content class="space-y-4 p-5 text-base leading-relaxed">
 			{#each dijelovi as paragrafDijelovi, i}
-				<p id={`p-${i}`} class="scroll-mt-28">
-					{#each paragrafDijelovi as dio}{#if dio.pogodak}<mark
-								class="rounded bg-amber-200 px-0.5 text-slate-900">{dio.tekst}</mark
-							>{:else}{dio.tekst}{/if}{/each}
-				</p>
+				{@const stavka = stavkePoIndeksu.get(i)}
+				{#if stavka?.vrsta === 'obrisano'}
+					<div class="space-y-1">
+						<p id={`p-${i}`} class="scroll-mt-28 text-muted-foreground line-through">
+							{clan.paragrafi[i]}
+						</p>
+						<p class="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+							<Badge variant="outline" class="border-red-400 text-red-700"
+								>Brisano 35/2026</Badge
+							>
+							<span>{izmjena?.clanIzmjene} Zakona o izmjenama i dopunama.</span>
+							{#if izmjena?.zamjena?.length}
+								<span>Novi tekst:</span>
+								{#each izmjena.zamjena as z, j}
+									{#if j > 0}
+										<span>·</span>
+									{/if}
+									<a class="text-primary underline" href={`${base}/zakon/${z}`}
+										>član {z}.</a
+									>
+								{/each}
+							{/if}
+						</p>
+					</div>
+				{:else}
+					<div class="space-y-1">
+						{#if stavka}
+							<p>
+								<Badge variant="outline" class="border-amber-500 text-amber-700"
+									>{stavka.vrsta === 'dodano' ? 'Dodano 35/2026' : 'Izmijenjeno 35/2026'}</Badge
+								>
+							</p>
+						{/if}
+						<p id={`p-${i}`} class="scroll-mt-28">
+							{#each paragrafDijelovi as dio}{#if dio.pogodak}<mark
+										class="rounded bg-amber-200 px-0.5 text-slate-900">{dio.tekst}</mark
+									>{:else}{dio.tekst}{/if}{/each}
+						</p>
+						{#if stavka?.vrsta === 'zamjena' && stavka.stari}
+							<p class="text-sm text-muted-foreground">
+								<span class="font-semibold">Prije 35/2026:</span> {stavka.stari}
+							</p>
+						{/if}
+					</div>
+				{/if}
 			{/each}
 		</Card.Content>
 	</Card.Root>

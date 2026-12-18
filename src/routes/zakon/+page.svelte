@@ -5,7 +5,7 @@
 	import { Button } from '$lib/components/ui/button';
 	import * as Card from '$lib/components/ui/card';
 	import { Input } from '$lib/components/ui/input';
-	import { podijeliTekst, pretraziZakon, zakon } from '$lib/zakon';
+	import { podijeliTekst, pretraziZakon, zakon, nadjiClan } from '$lib/zakon';
 
 	let upit = $state('');
 	let pogoci = $derived(pretraziZakon(upit));
@@ -115,8 +115,16 @@
 						<li>
 							<a href={`${base}/zakon/${broj}`} class="block">
 								<Card.Root class="transition-colors hover:border-primary">
-									<Card.Content class="flex h-12 items-center p-3 text-sm font-medium">
-										Član {broj}.
+									<Card.Content
+										class="flex h-12 items-center justify-between gap-1 p-3 text-sm font-medium"
+									>
+										<span>Član {broj}.</span>
+										{#if nadjiClan(broj)?.izmjena}
+											<span
+												class="shrink-0 rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-bold text-amber-800"
+												aria-label="Izmijenjeno 35/2026">35/26</span
+											>
+										{/if}
 									</Card.Content>
 								</Card.Root>
 							</a>

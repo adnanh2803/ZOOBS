@@ -1,12 +1,33 @@
 import podaci from './data/zakon.json';
+import overlayJson from '../../docs/zobs-2026-35-26-overlay.json';
 import { violations } from './data';
 import type { Violation } from './types';
+
+export interface ZakonIzmjenaStavka {
+	/** Index in `paragrafi`. */
+	indeks: number;
+	vrsta: 'zamjena' | 'dodano' | 'obrisano';
+	/** Wording before 35/2026, for a replaced or deleted paragraph. */
+	stari?: string;
+}
+
+export interface ZakonIzmjena {
+	/** The article of the 35/2026 amending law ("Član 2."). */
+	clanIzmjene: string;
+	/** True when the article itself was added by 35/2026. */
+	nov: boolean;
+	stavke: ZakonIzmjenaStavka[];
+	/** Articles that carry the replacement for removed parts. */
+	zamjena?: string[];
+}
 
 export interface ZakonClan {
 	broj: string;
 	odsjek: string | null;
 	podnaslov: string | null;
 	paragrafi: string[];
+	/** Set when the 35/2026 amendment changed this article. */
+	izmjena?: ZakonIzmjena;
 }
 
 export interface ZakonOdsjek {
@@ -25,11 +46,184 @@ export interface Zakon {
 	clanovi: ZakonClan[];
 }
 
+/** Shape of docs/zobs-2026-35-26-overlay.json. */
+interface OverlayStavka {
+	tacka: string;
+	zamjena?: string;
+	iza_rijeci?: string;
+	dodaju_se?: string;
+	dodaje_iza?: string;
+	paragraf?: string;
+}
+
+interface Overlay {
+	izmjena: string;
+	brise?: Record<
+		string,
+		{ stav: number; tacke: string[]; clan_izmjene: string; zamjena?: string[] }
+	>;
+	dodaje?: Record<string, { iza: string; clan_izmjene: string; paragrafi: string[] }>;
+	dopunjuje?: Record<string, { stav: number[]; clan_izmjene: string; paragrafi: string[] }>;
+	mijenja?: Record<
+		string,
+		{
+			stav?: number[];
+			clan_izmjene: string;
+			paragrafi?: string[];
+			stavke?: OverlayStavka[];
+		}
+	>;
+}
+
+const overlay = overlayJson as unknown as Overlay;
+
+/** Index of the paragraph starting "oznaka) " (a numbered item of an article). */
+function indeksPoOznaci(paragrafi: string[], oznaka: string): number {
+	const prefiks = `${oznaka}) `;
+	return paragrafi.findIndex((p) => p.startsWith(prefiks));
+}
+
+/** Index of the paragraph starting "(stav) " (a paragraph of an article). */
+function indeksPoStavu(paragrafi: string[], stav: number): number {
+	const prefiks = `(${stav})`;
+	return paragrafi.findIndex((p) => p === prefiks || p.startsWith(`${prefiks} `));
+}
+
+/**
+ * Applies the 35/2026 overlay (docs/zobs-2026-35-26-overlay.json) to the
+ * frozen statute text: replaced paragraphs get the new wording, added ones are
+ * inserted where the amending law adds them, deleted ones keep their text
+ * marked as removed, and every change is listed in the article's `izmjena`.
+ */
+function sastaviZakon(): Zakon {
+	const osnova = podaci as unknown as Zakon;
+	const clanovi: ZakonClan[] = osnova.clanovi.map((c) => ({
+		...c,
+		paragrafi: [...c.paragrafi]
+	}));
+	const odsjeci: ZakonOdsjek[] = osnova.odsjeci.map((o) => ({
+		...o,
+		clanovi: [...o.clanovi]
+	}));
+	const poBroju = new Map(clanovi.map((c) => [c.broj, c]));
+
+	const izmjena = (clan: ZakonClan, clanIzmjene: string): ZakonIzmjena => {
+		clan.izmjena ??= { clanIzmjene, nov: false, stavke: [] };
+		return clan.izmjena;
+	};
+
+	const umetni = (clan: ZakonClan, indeks: number, tekst: string, clanIzmjene: string) => {
+		clan.paragrafi.splice(indeks, 0, tekst);
+		const i = izmjena(clan, clanIzmjene);
+		for (const s of i.stavke) if (s.indeks >= indeks) s.indeks += 1;
+		i.stavke.push({ indeks, vrsta: 'dodano' });
+	};
+
+	// 1. Replaced paragraphs and patched items (mijenja).
+	for (const [broj, m] of Object.entries(overlay.mijenja ?? {})) {
+		const clan = poBroju.get(broj);
+		if (!clan) continue;
+
+		for (const p of m.paragrafi ?? []) {
+			const stav = p.match(/^\((\d+)\)/);
+			if (!stav) continue;
+			const i = indeksPoStavu(clan.paragrafi, Number(stav[1]));
+			if (i === -1) continue;
+			izmjena(clan, m.clan_izmjene).stavke.push({
+				indeks: i,
+				vrsta: 'zamjena',
+				stari: clan.paragrafi[i]
+			});
+			clan.paragrafi[i] = p;
+		}
+
+		for (const s of m.stavke ?? []) {
+			if (s.zamjena !== undefined) {
+				const i = indeksPoOznaci(clan.paragrafi, s.tacka);
+				if (i === -1) continue;
+				izmjena(clan, m.clan_izmjene).stavke.push({
+					indeks: i,
+					vrsta: 'zamjena',
+					stari: clan.paragrafi[i]
+				});
+				clan.paragrafi[i] = s.zamjena;
+			} else if (s.iza_rijeci !== undefined && s.dodaju_se !== undefined) {
+				const i = indeksPoOznaci(clan.paragrafi, s.tacka);
+				if (i === -1) continue;
+				const stari = clan.paragrafi[i];
+				const at = stari.indexOf(s.iza_rijeci);
+				if (at === -1) continue;
+				izmjena(clan, m.clan_izmjene).stavke.push({ indeks: i, vrsta: 'zamjena', stari });
+				const kraj = at + s.iza_rijeci.length;
+				clan.paragrafi[i] = `${stari.slice(0, kraj)} ${s.dodaju_se}${stari.slice(kraj)}`;
+			} else if (s.dodaje_iza !== undefined && s.paragraf !== undefined) {
+				const i = indeksPoOznaci(clan.paragrafi, s.dodaje_iza);
+				if (i === -1) continue;
+				umetni(clan, i + 1, s.paragraf, m.clan_izmjene);
+			}
+		}
+	}
+
+	// 2. Added paragraphs (dopunjuje), placed right after the paragraph before them.
+	for (const [broj, d] of Object.entries(overlay.dopunjuje ?? {})) {
+		const clan = poBroju.get(broj);
+		if (!clan) continue;
+		for (const p of d.paragrafi) {
+			const stav = p.match(/^\((\d+)\)/);
+			let indeks = clan.paragrafi.length;
+			if (stav) {
+				const prethodni = indeksPoStavu(clan.paragrafi, Number(stav[1]) - 1);
+				if (prethodni !== -1) indeks = prethodni + 1;
+			}
+			umetni(clan, indeks, p, d.clan_izmjene);
+		}
+	}
+
+	// 3. Deleted paragraphs (brise): the wording stays, marked as removed.
+	for (const [broj, b] of Object.entries(overlay.brise ?? {})) {
+		const clan = poBroju.get(broj);
+		if (!clan) continue;
+		const i = izmjena(clan, b.clan_izmjene);
+		for (const tacka of b.tacke) {
+			const k = indeksPoOznaci(clan.paragrafi, tacka);
+			if (k === -1) continue;
+			i.stavke.push({ indeks: k, vrsta: 'obrisano', stari: clan.paragrafi[k] });
+		}
+		if (b.zamjena?.length) i.zamjena = b.zamjena;
+	}
+
+	// 4. New articles (dodaje), placed after the article they follow.
+	for (const [broj, d] of Object.entries(overlay.dodaje ?? {})) {
+		const iza = poBroju.get(d.iza);
+		if (!iza) continue;
+		const clan: ZakonClan = {
+			broj,
+			odsjek: iza.odsjek,
+			podnaslov: null,
+			paragrafi: [...d.paragrafi],
+			izmjena: { clanIzmjene: d.clan_izmjene, nov: true, stavke: [] }
+		};
+		const i = clanovi.findIndex((c) => c.broj === d.iza);
+		if (i === -1) continue;
+		clanovi.splice(i + 1, 0, clan);
+		poBroju.set(clan.broj, clan);
+		const odsjek = odsjeci.find((o) => o.id === clan.odsjek);
+		if (odsjek) {
+			const j = odsjek.clanovi.indexOf(d.iza);
+			if (j === -1) odsjek.clanovi.push(clan.broj);
+			else odsjek.clanovi.splice(j + 1, 0, clan.broj);
+		}
+	}
+
+	return { ...osnova, odsjeci, clanovi };
+}
+
 /**
  * The frozen statute text, split per article by `scripts/split-law.mjs`
- * (predev/precheck/prebuild) — never typed by hand.
+ * (predev/precheck/prebuild) — never typed by hand — with the 35/2026
+ * amendment from the overlay applied.
  */
-export const zakon = podaci as unknown as Zakon;
+export const zakon = sastaviZakon();
 
 const poBroju = new Map(zakon.clanovi.map((c) => [c.broj, c]));
 

@@ -4,15 +4,17 @@
 	import * as Card from '$lib/components/ui/card';
 
 	type Veza = { label: string; href: string };
-	type Izmjena = { naslov: string; opis: string; veze: Veza[] };
+	type Izmjena = { naslov: string; opis: string; veze: Veza[]; clanovi: string[] };
 
 	// Link straight to the tačka ids: the old curated slugs still resolve at
 	// runtime through id-aliases, but prerender only generates pages for ids.
+	// `clanovi` lists the law articles the amendment changed, for /zakon.
 	const izmjene: Izmjena[] = [
 		{
 			naslov: 'Obijesna vožnja — novi član 42a i kazna 234b',
 			opis: '2.000–3.000 KM, zabrana 6 mj., 2 boda. Uz nezgodu 3.000–5.000 KM, zabrana 9 mj., 4 boda. Povrat u 2 godine → privremeno oduzimanje vozila na licu mjesta.',
-			veze: [{ label: 'Obijesna vožnja', href: `${base}/prekrsaj/234b-1-1` }]
+			veze: [{ label: 'Obijesna vožnja', href: `${base}/prekrsaj/234b-1-1` }],
+			clanovi: ['42a', '234b']
 		},
 		{
 			naslov: 'Mobitel, antiradar, pojas — novi član 235a',
@@ -21,12 +23,14 @@
 				{ label: 'Mobilni telefon', href: `${base}/prekrsaj/235a-1-1` },
 				{ label: 'Antiradar', href: `${base}/prekrsaj/235a-1-2` },
 				{ label: 'Pojas', href: `${base}/prekrsaj/235a-1-3` }
-			]
+			],
+			clanovi: ['235a', '235']
 		},
 		{
 			naslov: 'Odbijanje testiranja — obavezan maksimum',
 			opis: 'Fiksno 1.000 KM (čl. 234a st. 5) + zadržavanje do 12 h uz znakove poremećenosti (čl. 224 st. 2).',
-			veze: [{ label: 'Odbijanje alkotestiranja', href: `${base}/prekrsaj/234a-1-10` }]
+			veze: [{ label: 'Odbijanje alkotestiranja', href: `${base}/prekrsaj/234a-1-10` }],
+			clanovi: ['234a']
 		},
 		{
 			naslov: 'Trajno oduzimanje vozila — čl. 234a st. 4',
@@ -35,7 +39,8 @@
 				{ label: 'Bez dozvole', href: `${base}/prekrsaj/234a-1-7` },
 				{ label: 'Neregistrovano vozilo', href: `${base}/prekrsaj/234a-1-8` },
 				{ label: 'Tuđe tablice', href: `${base}/prekrsaj/234a-1-9` }
-			]
+			],
+			clanovi: ['234a']
 		},
 		{
 			naslov: 'Zadržavanje do 12 sati — čl. 224 st. 2',
@@ -43,12 +48,14 @@
 			veze: [
 				{ label: 'Alkohol preko 1,5', href: `${base}/prekrsaj/234a-1-4` },
 				{ label: 'Odbijanje alkotestiranja', href: `${base}/prekrsaj/234a-1-10` }
-			]
+			],
+			clanovi: ['224']
 		},
 		{
 			naslov: 'Nove definicije — čl. 9',
 			opis: 'Naselje (32), ometanje saobraćaja (36c), učesnik (76), učesnik u nezgodi (76a), ugrožavanje saobraćaja (76b). Bez promjene kazni.',
-			veze: []
+			veze: [],
+			clanovi: ['9']
 		}
 	];
 </script>
@@ -101,6 +108,16 @@
 								{#each z.veze as v}
 									<a href={v.href}>
 										<Badge variant="outline" class="h-9 px-3 text-sm">{v.label} →</Badge>
+									</a>
+								{/each}
+							</div>
+						{/if}
+						{#if z.clanovi.length}
+							<div class="mt-3 flex flex-wrap items-center gap-2">
+								<span class="text-xs text-muted-foreground">Zakon:</span>
+								{#each z.clanovi as broj}
+									<a href={`${base}/zakon/${broj}`}>
+										<Badge variant="secondary" class="h-9 px-3 text-sm">Član {broj}. →</Badge>
 									</a>
 								{/each}
 							</div>

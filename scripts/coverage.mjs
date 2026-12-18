@@ -109,10 +109,13 @@ for (const [clan, del] of Object.entries(overlay.brise ?? {})) {
 	expected.set(clan, list.filter((b) => !remove.has(b)));
 }
 // Articles added wholesale by the amendment are enumerated from the overlay's
-// own tačka count (their text lives in the 35/2026 PDF, not in the frozen MD).
+// own tačka count for the penalty articles (their text lives in the 35/2026
+// PDF, not in the frozen MD). Articles added outside čl. 232–239 (čl. 42a) are
+// not part of this tačka inventory.
 for (const [clan, add] of Object.entries(overlay.dodaje ?? {})) {
+	if (!add.tacke) continue;
 	const list = [];
-	for (let i = 1; i <= (add.tacke ?? 0); i++) list.push(String(i));
+	for (let i = 1; i <= add.tacke; i++) list.push(String(i));
 	expected.set(clan, list);
 }
 

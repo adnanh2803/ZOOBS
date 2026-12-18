@@ -1,5 +1,5 @@
 {
-	"$comment": "Machine-readable overlay of Sluzbeni glasnik BiH 35/2026 on the frozen Nov-2024 text. Both the data builder and scripts/coverage.mjs read this, so a deleted tacka is applied once, in data, and never has to be remembered per batch.",
+	"$comment": "Machine-readable overlay of Sluzbeni glasnik BiH 35/2026 on the frozen Nov-2024 text. Both the law data builder (src/lib/zakon.ts) and scripts/coverage.mjs read this, so what the amendment changed is stated once, here, and applied to the text. Texts are the 35/2026 wording (the amendment was published in Croatian) in the Bosnian terminology of the statute text.",
 	"izmjena": "35/2026",
 	"glasnik": "Službeni glasnik BiH, broj 35, 19.5.2026 (str. 762-763)",
 	"na_snazi": "2026-05-27",
@@ -9,31 +9,95 @@
 		"235": {
 			"stav": 1,
 			"tacke": ["1a", "1b", "1c"],
-			"clan_izmjene": "Član 6."
+			"clan_izmjene": "Član 6.",
+			"zamjena": ["235a"]
 		}
 	},
 	"dodaje": {
-		"235a": {
-			"stav": [1, 2],
-			"tacke": 3,
-			"clan_izmjene": "Član 7."
+		"42a": {
+			"iza": "42",
+			"clan_izmjene": "Član 2.",
+			"paragrafi": [
+				"(1) Obijesna vožnja je postupanje vozača koje je u gruboj suprotnosti s pravilima saobraćaja prilikom koje vozač ne pokazuje obzir prema sigurnosti u saobraćaju, odnosno ozbiljno narušava sigurnost u saobraćaju.",
+				"(2) Pod obijesnom vožnjom smatra se i: 1) kada vozač u razmaku od 20 minuta dva ili više puta prođe svjetlosni saobraćajni znak kojim mu je znakom zabranjen prolaz; 2) kretanje vozilom na putu u naselju brzinom većom za 40 km/h iznad najveće dozvoljene brzine u naseljenom mjestu ili najveće dozvoljene brzine određene saobraćajnim znakom ili općim ograničenjem brzine, odnosno izvan naselja brzinom većom za 60 km/h iznad najveće dozvoljene brzine; 3) kada vozač izvrši preticanje kolone vozila, pri čemu svojim vozilom prelazi ili se kreće po punoj uzdužnoj liniji koja razdvaja saobraćajne trake puta; 4) kada vozač upravlja vozilom sa koncentracijom alkohola većom od 1,50 g/kg ili pod uticajem narkotika ili drugih psihoaktivnih tvari.",
+				"(3) Ovlašteno lice privremeno će oduzeti motorno vozilo od vozača na licu mjesta na kojem je zatečen u činjenju obijesne vožnje iz stavka (2) ovoga člana ako se uvidom u evidenciju propisanu članom 244. ovoga zakona utvrdi da je riječ o vozaču koji je u prethodne dvije godine već jednom konačnim i izvršnim prekršajnim nalogom odnosno pravomoćnim sudskim rješenjem kažnjen za obijesnu vožnju propisanu članom 42a. ovoga zakona.",
+				"(4) Do donošenja pravomoćnog sudskog rješenja privremeno oduzeto motorno vozilo čuva se na prostoru koji odredi organ nadležan za unutrašnje poslove čije je ovlašteno lice privremeno oduzelo motorno vozilo.",
+				"(5) Organ nadležan za unutrašnje poslove kod kojeg se nalazi privremeno oduzeto motorno vozilo nije odgovoran za štetu koja nastane na vozilu kao posljedica atmosferskih utjecaja ili više sile."
+			]
 		},
 		"234b": {
+			"iza": "234a",
 			"stav": [1, 2, 3, 4],
 			"tacke": 1,
-			"clan_izmjene": "Član 5."
+			"clan_izmjene": "Član 5.",
+			"paragrafi": [
+				"(1) Novčanom kaznom u iznosu od 2.000,00 KM do 3.000,00 KM kaznit će se za prekršaj vozač motornog vozila koji krajnjom nepažnjom ozbiljno narušava sigurnost drugih učesnika u saobraćaju, na način da se njegovo postupanje karakterizira kao obijesna vožnja (član 42a).",
+				"(2) Za prekršaj iz stavka (1) ovoga člana vozaču će se, uz novčanu kaznu, izreći zaštitna mjera zabrane upravljanja motornim vozilom u trajanju od šest mjeseci i dva kaznena boda.",
+				"(3) Za prekršaj iz stavka (1) ovoga člana kojim je izazvana saobraćajna nezgoda počinilac će se kazniti novčanom kaznom u iznosu od 3.000,00 KM do 5.000,00 KM, a vozaču će se, uz novčanu kaznu, izreći zaštitna mjera zabrane upravljanja motornim vozilom u trajanju od devet mjeseci i četiri kaznena boda.",
+				"(4) Za prekršaje iz st. (1) i (3) ovoga člana vozaču se može, uz propisanu novčanu kaznu, zaštitnu mjeru i kaznene bodove, izreći i zaštitna mjera trajnog oduzimanja motornog vozila ako su ispunjeni uvjeti propisani članom 42a. ovoga zakona."
+			]
+		},
+		"235a": {
+			"iza": "235",
+			"stav": [1, 2],
+			"tacke": 3,
+			"clan_izmjene": "Član 7.",
+			"paragrafi": [
+				"(1) Novčanom kaznom u iznosu od 200,00 KM do 400,00 KM kaznit će se za prekršaj: 1) vozač koji prilikom upravljanja vozilom koristi mobilni telefon ili drugi uređaj protivno odredbama člana 33. ovog zakona; 2) vozač koji u saobraćaju na putu koristi uređaj, odnosno sredstvo kojim se može ometati rad uređaja za mjerenje brzine kretanja vozila, odnosno drugih uređaja namijenjenih za dokumentiranje prekršaja (član 33a. stav (1)); 3) vozač ili drugo lice koje se za vrijeme vožnje u motornom vozilu ne veže sigurnosnim pojasom (član 34. stav (1));",
+				"(2) Za prekršaje iz stavka (1) ovoga člana kojima je izazvana saobraćajna nezgoda počinilac će se kazniti novčanom kaznom u iznosu od 400,00 KM do 2.000,00 KM, a vozaču će se, uz novčanu kaznu, izreći zaštitna mjera zabrane upravljanja motornim vozilom u trajanju od jednog mjeseca do šest mjeseci i dva kaznena boda."
+			]
 		}
 	},
 	"dopunjuje": {
 		"234a": {
 			"stav": [4, 5],
-			"clan_izmjene": "Član 4."
+			"clan_izmjene": "Član 4.",
+			"paragrafi": [
+				"(4) Za prekršaje iz stavka (1) tač. 7), 8), 9), 10) i 11) ovoga člana vozaču se može, uz propisanu novčanu kaznu, zaštitnu mjeru i kaznene bodove, izreći i zaštitna mjera trajnog oduzimanja motornog vozila ako su ispunjeni uvjeti propisani članom 42a. ovoga zakona.",
+				"(5) Za prekršaj iz stavka (1) tačke 10) ovoga člana vozaču ili instruktoru vožnje izreći će se maksimalna novčana kazna utvrđena stavkom (1) ovoga člana."
+			]
 		}
 	},
 	"mijenja": {
+		"9": {
+			"clan_izmjene": "Član 1.",
+			"stavke": [
+				{
+					"tacka": "32",
+					"zamjena": "32) naselje je prostor na kojem se redovi ili skupine zgrada nalaze s jedne ili s obiju strana puta dajući mu izgled ulice i čije su granice označene saobraćajnim znakovima za obilježavanje naseljenih mjesta;"
+				},
+				{
+					"tacka": "36c",
+					"dodaje_iza": "36b",
+					"paragraf": "36c) ometanje saobraćaja je radnja u saobraćaju kojom se nekoga, suprotno saobraćajnim propisima, prisiljava na promjenu dotadašnjeg načina učestvovanja u saobraćaju;"
+				},
+				{
+					"tacka": "42",
+					"iza_rijeci": "čovječijeg hoda",
+					"dodaju_se": "ili se na bilo koji drugi način nalazi na kolovozu;"
+				},
+				{
+					"tacka": "76",
+					"zamjena": "76) učesnik u saobraćaju je osoba koja na bilo koji način učestvuje u saobraćaju;"
+				},
+				{
+					"tacka": "76a",
+					"dodaje_iza": "76",
+					"paragraf": "76a) učesnik u saobraćajnoj nezgodi je svaki učesnik u drumskom saobraćaju koji je na bilo koji način učestvovao u saobraćajnoj nezgodi;"
+				},
+				{
+					"tacka": "76b",
+					"dodaje_iza": "76a",
+					"paragraf": "76b) ugrožavanje saobraćaja je takav način učestvovanja u saobraćaju usljed kojeg je nastupila neposredna opasnost nastanka saobraćajne nezgode;"
+				}
+			]
+		},
 		"224": {
 			"stav": [2],
-			"clan_izmjene": "Član 3."
+			"clan_izmjene": "Član 3.",
+			"paragrafi": [
+				"(2) Ovlašteno lice postupit će na način iz stavka (1) ovoga člana prema vozaču iz člana 173. i člana 174. stavka (2) ovoga zakona za kojeg utvrdi da u organizmu ima prisutnost alkohola ili opojnih droga ili da pokazuje znake poremećenosti izazvane djelovanjem alkohola ili opojnih droga, kao i prema vozaču za kojeg utvrdi da je pod djelovanjem alkohola u skladu sa članom 174. stavkom (3) ovoga zakona, a vozača kod kojeg se utvrdi količina alkohola u krvi veća od 1,50 g/kg ili koji odbije testiranje na alkohol ili opojne droge, a pokazuje znake poremećenosti izazvane djelovanjem alkohola ili opojnih droga, zadržati do prestanka djelovanja alkohola ili opojnih droga, a najduže 12 sati."
+			]
 		}
 	}
 }
