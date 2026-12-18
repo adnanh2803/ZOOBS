@@ -4,6 +4,7 @@
 	import { Button } from '$lib/components/ui/button';
 	import * as Card from '$lib/components/ui/card';
 	import { podijeliTekst } from '$lib/zakon';
+	import { sacuvajZakonStranicu } from '$lib/offline';
 
 	let { data } = $props();
 	let clan = $derived(data.clan);
@@ -14,6 +15,24 @@
 	let stavkePoIndeksu = $derived(
 		new Map((izmjena?.stavke ?? []).map((s) => [s.indeks, s]))
 	);
+
+	let online = $state(true);
+	$effect(() => {
+		online = navigator.onLine;
+		const naVezi = () => (online = true);
+		const bezVeze = () => (online = false);
+		window.addEventListener('online', naVezi);
+		window.addEventListener('offline', bezVeze);
+		return () => {
+			window.removeEventListener('online', naVezi);
+			window.removeEventListener('offline', bezVeze);
+		};
+	});
+
+	// Cache this article on its first visit so it opens offline later.
+	$effect(() => {
+		sacuvajZakonStranicu(`/zakon/${clan.broj}`);
+	});
 </script>
 
 <Button variant="link" href="{base}/zakon" class="h-11 px-0">← Svi članovi zakona</Button>
@@ -28,7 +47,15 @@
 				{#if izmjena}
 					<Badge variant="secondary">Izmijenjeno 35/2026</Badge>
 				{/if}
+				{#if !online}
+					<Badge variant="secondary">📴 Offline</Badge>
+				{/if}
 			</div>
+			{#if !online}
+				<p class="mt-2 text-sm opacity-80">
+					Nema internet veze — prikazan je sačuvani tekst ovog člana.
+				</p>
+			{/if}
 			{#if clan.podnaslov}
 				<p class="mt-2 text-sm opacity-80">{clan.podnaslov}</p>
 			{/if}

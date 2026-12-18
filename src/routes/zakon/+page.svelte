@@ -6,9 +6,28 @@
 	import * as Card from '$lib/components/ui/card';
 	import { Input } from '$lib/components/ui/input';
 	import { podijeliTekst, pretraziZakon, zakon, nadjiClan } from '$lib/zakon';
+	import { sacuvajZakonStranicu } from '$lib/offline';
 
 	let upit = $state('');
 	let pogoci = $derived(pretraziZakon(upit));
+
+	let online = $state(true);
+	$effect(() => {
+		online = navigator.onLine;
+		const naVezi = () => (online = true);
+		const bezVeze = () => (online = false);
+		window.addEventListener('online', naVezi);
+		window.addEventListener('offline', bezVeze);
+		return () => {
+			window.removeEventListener('online', naVezi);
+			window.removeEventListener('offline', bezVeze);
+		};
+	});
+
+	// Cache the section index on its first visit so it opens offline.
+	$effect(() => {
+		sacuvajZakonStranicu('/zakon');
+	});
 
 	function otvori(broj: string, paragraf: number) {
 		goto(`${base}/zakon/${broj}?q=${encodeURIComponent(upit.trim())}#p-${paragraf}`);
@@ -22,6 +41,18 @@
 			{zakon.verzija} · {zakon.clanovi.length} članova u {zakon.odsjeci.length} odsjeka
 		</p>
 	</div>
+
+	{#if !online}
+		<Card.Root class="border-amber-500 bg-amber-50">
+			<Card.Content class="p-4 text-sm text-amber-950">
+				<p class="font-bold">📴 Offline</p>
+				<p class="mt-1">
+					Nema internet veze. Članovi koje ste već otvorili ostaju čitljivi iz sačuvanog
+					teksta; članovi koje još niste otvorili dostupni su kad se veza vrati.
+				</p>
+			</Card.Content>
+		</Card.Root>
+	{/if}
 
 	<Input
 		bind:value={upit}

@@ -36,6 +36,18 @@ export default defineConfig(({ mode }) => ({
 				// for every navigation instead of the precached/cached page.
 				navigateFallbackDenylist: [/.*/],
 				runtimeCaching: [
+					// Law pages (/zakon, /zakon/N): cached on first visit so a
+					// visited article and the section index open offline. The law
+					// pages warm this cache with a fetch of their own URL
+					// (src/lib/offline.ts); the route also covers navigations.
+					{
+						urlPattern: ({ url }) => url.pathname.includes('/zakon'),
+						handler: 'StaleWhileRevalidate',
+						options: {
+							cacheName: 'zakon',
+							cacheableResponse: { statuses: [0, 200] }
+						}
+					},
 					{
 						urlPattern: ({ request }) => request.mode === 'navigate',
 						handler: 'StaleWhileRevalidate',
