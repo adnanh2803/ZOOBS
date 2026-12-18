@@ -3,7 +3,17 @@
 	import { Badge } from '$lib/components/ui/badge';
 	import { Button } from '$lib/components/ui/button';
 	import * as Card from '$lib/components/ui/card';
+	import StatTile from '$lib/components/StatTile.svelte';
+	import Disclaimer from '$lib/components/Disclaimer.svelte';
 	import { podijeliCitat } from '$lib/zakon';
+	import {
+		ArrowLeft,
+		Check,
+		CircleCheck,
+		Copy,
+		Scale,
+		TriangleAlert
+	} from '@lucide/svelte';
 
 	let { data } = $props();
 	let v = $derived(data.v);
@@ -39,69 +49,76 @@
 	}
 </script>
 
-<Button variant="link" href="{base}/" class="h-11 px-0">← Nazad na pretragu</Button>
+<Button variant="ghost" href="{base}/" class="-ml-4">
+	<ArrowLeft aria-hidden="true" />
+	Pretraga
+</Button>
 
-<article class="mt-1 space-y-4">
-	<Card.Root class="border-0 bg-primary text-primary-foreground">
-		<Card.Content class="p-5">
-			<div class="flex flex-wrap items-center gap-2">
-				<Badge variant="secondary">{v.kategorija}</Badge>
-				<Badge variant="outline" class="border-primary-foreground/40 text-primary-foreground"
-					>Učinilac: {v.ucinilac}</Badge
-				>
-				{#if v.izmjena}
-					<Badge variant="outline" class="border-primary-foreground/40 text-primary-foreground"
-						>🟢 Važeće · Izmijenjeno: {v.izmjena}</Badge
-					>
-				{/if}
-			</div>
-			<h1 class="mt-2 text-2xl font-bold tracking-tight">{v.naziv}</h1>
-			<p class="mt-1 text-sm opacity-80">{v.clan_sankcije}</p>
-			<p class="mt-2 text-4xl font-extrabold tracking-tight">{iznos(v.kazna_min, v.kazna_max)}</p>
-			{#if v.kazna_min !== v.kazna_max}
-				<p class="mt-2 text-sm opacity-80">
-					Tačan iznos u rasponu određuje policijski službenik prekršajnim nalogom ili sud za
-					prekršaje.
-				</p>
+<article class="mt-2 space-y-4">
+	<div>
+		<div class="flex flex-wrap items-center gap-2">
+			<Badge variant="secondary">{v.kategorija}</Badge>
+			<Badge variant="outline">Učinilac: {v.ucinilac}</Badge>
+			{#if v.izmjena}
+				<Badge variant="warning">
+					<CircleCheck size={14} aria-hidden="true" />
+					Važeće · Izmijenjeno: {v.izmjena}
+				</Badge>
 			{/if}
-			{#if v.maksimalna_kazna}
-				<p class="mt-2 text-sm font-semibold">⚠️ {v.maksimalna_kazna}</p>
+		</div>
+		<h1 class="mt-3 text-xl font-bold tracking-tight sm:text-2xl">{v.naziv}</h1>
+		<p class="mt-1 text-sm text-muted-foreground">{v.clan_sankcije}</p>
+		<p class="mt-4 text-4xl font-extrabold tracking-tight tabular-nums">
+			{iznos(v.kazna_min, v.kazna_max)}
+		</p>
+		{#if v.kazna_min !== v.kazna_max}
+			<p class="mt-1 text-sm text-muted-foreground">
+				Tačan iznos u rasponu određuje policijski službenik prekršajnim nalogom ili sud za
+				prekršaje.
+			</p>
+		{/if}
+		{#if v.maksimalna_kazna}
+			<p class="mt-2 flex items-start gap-1.5 text-sm font-semibold text-warning">
+				<TriangleAlert size={16} class="mt-0.5 shrink-0" aria-hidden="true" />
+				<span>{v.maksimalna_kazna}</span>
+			</p>
+		{/if}
+	</div>
+
+	<div class="grid grid-cols-3 gap-2">
+		<StatTile label="Bodovi" value={v.bodovi} />
+		<StatTile label="Zabrana" value={v.zabrana} />
+		<StatTile label="Zatvor" value={v.zatvor} />
+	</div>
+
+	<div class="grid gap-2 sm:grid-cols-2">
+		<Button size="lg" onclick={copyReport} class="w-full">
+			{#if copied}
+				<Check aria-hidden="true" />
+				Kopirano
+			{:else}
+				<Copy aria-hidden="true" />
+				Kopiraj za zapisnik
 			{/if}
-			<div class="mt-4 grid grid-cols-3 gap-2 text-center">
-				<div class="rounded-lg bg-primary-foreground/10 p-3">
-					<p class="text-xs opacity-70">Bodovi</p>
-					<p class="text-lg font-bold">{v.bodovi}</p>
-				</div>
-				<div class="rounded-lg bg-primary-foreground/10 p-3">
-					<p class="text-xs opacity-70">Zabrana</p>
-					<p class="text-lg font-bold">{v.zabrana}</p>
-				</div>
-				<div class="rounded-lg bg-primary-foreground/10 p-3">
-					<p class="text-xs opacity-70">Zatvor</p>
-					<p class="text-lg font-bold">{v.zatvor}</p>
-				</div>
-			</div>
-			<Button
-				variant="secondary"
-				onclick={copyReport}
-				class="mt-4 h-12 w-full text-base font-semibold"
-			>
-				{copied ? 'Kopirano ✓' : 'Kopiraj za zapisnik'}
-			</Button>
-			<Button
-				variant="outline"
-				onclick={copyOsnov}
-				class="mt-2 h-12 w-full border-primary-foreground/30 bg-transparent text-base text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
-			>
-				{copiedOsnov ? 'Kopirano ✓' : '📋 Kopiraj pravni osnov'}
-			</Button>
-		</Card.Content>
-	</Card.Root>
+		</Button>
+		<Button variant="outline" size="lg" onclick={copyOsnov} class="w-full">
+			{#if copiedOsnov}
+				<Check aria-hidden="true" />
+				Kopirano
+			{:else}
+				<Scale aria-hidden="true" />
+				Kopiraj pravni osnov
+			{/if}
+		</Button>
+	</div>
 
 	{#if v.status === 'nacrt'}
-		<Card.Root class="border-amber-500 bg-amber-50 dark:border-amber-400 dark:bg-amber-950/40">
-			<Card.Content class="p-4 text-sm text-amber-950 dark:text-amber-100">
-				<p class="font-bold">⚠️ Nacrt — provjeri prije primjene</p>
+		<Card.Root class="border border-warning-border bg-warning-bg">
+			<Card.Content class="p-4 text-sm text-warning">
+				<p class="flex items-center gap-1.5 font-bold">
+					<TriangleAlert size={16} aria-hidden="true" />
+					Nacrt — provjeri prije primjene
+				</p>
 				<p class="mt-1">{v.napomena_zakonodavca}</p>
 			</Card.Content>
 		</Card.Root>
@@ -119,16 +136,18 @@
 				<table class="w-full text-sm">
 					<thead>
 						<tr class="border-b text-left text-xs tracking-wide text-muted-foreground uppercase">
-							<th class="py-2 pr-2">Učinilac</th>
-							<th class="py-2 pr-2">Kazna</th>
-							<th class="py-2">Osnov</th>
+							<th class="py-2 pr-2 font-semibold">Učinilac</th>
+							<th class="py-2 pr-2 font-semibold">Kazna</th>
+							<th class="py-2 font-semibold">Osnov</th>
 						</tr>
 					</thead>
 					<tbody>
 						{#each v.kazne as k}
 							<tr class="border-b last:border-0">
 								<td class="py-2 pr-2">{k.ucinilac}</td>
-								<td class="py-2 pr-2 font-semibold whitespace-nowrap">{iznos(k.min, k.max)}</td>
+								<td class="py-2 pr-2 font-semibold whitespace-nowrap tabular-nums"
+									>{iznos(k.min, k.max)}</td
+								>
 								<td class="py-2 text-muted-foreground">{k.osnov}</td>
 							</tr>
 						{/each}
@@ -145,7 +164,9 @@
 				<Card.Description>{v.posljedica_nesrece.clan}</Card.Description>
 			</Card.Header>
 			<Card.Content class="text-sm">
-				<p class="text-2xl font-bold">{iznos(v.posljedica_nesrece.kazna_min, v.posljedica_nesrece.kazna_max)}</p>
+				<p class="text-2xl font-bold tabular-nums">
+					{iznos(v.posljedica_nesrece.kazna_min, v.posljedica_nesrece.kazna_max)}
+				</p>
 				<p class="mt-1 text-muted-foreground">
 					Bodovi: {v.posljedica_nesrece.bodovi} · Zabrana: {v.posljedica_nesrece.zabrana}
 				</p>
@@ -221,22 +242,21 @@
 					</h3>
 					<div class="mt-2 flex flex-wrap gap-2">
 						{#each v.povezano as p}
-							<a href={`${base}/?q=${encodeURIComponent(p)}`}>
-								<Badge variant="outline" class="h-9 px-3 text-sm">{p}</Badge>
-							</a>
+							<Button
+								variant="outline"
+								href={`${base}/?q=${encodeURIComponent(p)}`}
+								class="rounded-full"
+							>
+								{p}
+							</Button>
 						{/each}
 					</div>
 				</section>
 			{/if}
-			<p class="text-xs text-muted-foreground">
-				Status: {v.status} · Izvor: {v.source_md} ·
-				<a
-					class="text-primary underline"
-					href="https://www.parlament.ba/law/LawDetails?lawId=1218"
-					target="_blank"
-					rel="noreferrer">parlament.ba lawId=1218</a
-				>
-			</p>
+			<div class="space-y-1 border-t border-border pt-4 text-xs text-muted-foreground">
+				<p>Status: {v.status} · Izvor: {v.source_md}</p>
+				<Disclaimer />
+			</div>
 		</Card.Content>
 	</Card.Root>
 </article>

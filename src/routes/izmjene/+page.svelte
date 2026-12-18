@@ -2,6 +2,8 @@
 	import { base } from '$app/paths';
 	import { Badge } from '$lib/components/ui/badge';
 	import * as Card from '$lib/components/ui/card';
+	import PageHeader from '$lib/components/PageHeader.svelte';
+	import { ArrowRight } from '@lucide/svelte';
 
 	type Veza = { label: string; href: string };
 	type Izmjena = { naslov: string; opis: string; veze: Veza[]; clanovi: string[] };
@@ -61,13 +63,11 @@
 </script>
 
 <div class="space-y-4">
-	<div>
-		<h1 class="text-2xl font-bold tracking-tight">Šta je promijenjeno?</h1>
-		<p class="mt-1 text-sm text-muted-foreground">
-			Važeća verzija: <strong>35/2026</strong> — Službeni glasnik BiH od 19.5.2026, na snazi od
-			27.5.2026.
-		</p>
-	</div>
+	<PageHeader
+		title="Šta je promijenjeno?"
+		subtitle="Važeća verzija: 35/2026 — Službeni glasnik BiH od 19.5.2026, na snazi od 27.5.2026."
+		back={{ href: `${base}/`, label: 'Pretraga' }}
+	/>
 
 	<Card.Root>
 		<Card.Content class="space-y-1 p-4 text-sm">
@@ -98,8 +98,8 @@
 			<li>
 				<Card.Root>
 					<Card.Content class="p-4">
-						<div class="flex items-center gap-2">
-							<Badge variant="secondary">35/2026</Badge>
+						<div class="flex items-start gap-2">
+							<Badge variant="warning" class="mt-0.5 shrink-0">35/2026</Badge>
 							<h2 class="font-semibold">{z.naslov}</h2>
 						</div>
 						<p class="mt-2 text-sm text-muted-foreground">{z.opis}</p>
@@ -107,7 +107,10 @@
 							<div class="mt-3 flex flex-wrap gap-2">
 								{#each z.veze as v}
 									<a href={v.href}>
-										<Badge variant="outline" class="h-9 px-3 text-sm">{v.label} →</Badge>
+										<Badge variant="outline" class="h-11 rounded-full px-4 text-sm"
+											>{v.label}
+											<ArrowRight aria-hidden="true" /></Badge
+										>
 									</a>
 								{/each}
 							</div>
@@ -117,7 +120,10 @@
 								<span class="text-xs text-muted-foreground">Zakon:</span>
 								{#each z.clanovi as broj}
 									<a href={`${base}/zakon/${broj}`}>
-										<Badge variant="secondary" class="h-9 px-3 text-sm">Član {broj}. →</Badge>
+										<Badge variant="secondary" class="h-11 rounded-full px-4 text-sm"
+											>Član {broj}.
+											<ArrowRight aria-hidden="true" /></Badge
+										>
 									</a>
 								{/each}
 							</div>

@@ -5,6 +5,9 @@
 	import { Button } from '$lib/components/ui/button';
 	import * as Card from '$lib/components/ui/card';
 	import { Input } from '$lib/components/ui/input';
+	import PageHeader from '$lib/components/PageHeader.svelte';
+	import EmptyState from '$lib/components/EmptyState.svelte';
+	import { History, Search, SearchX } from '@lucide/svelte';
 	import { searchViolations, violations } from '$lib/search';
 	import { KATEGORIJE } from '$lib/types';
 
@@ -37,35 +40,37 @@
 </script>
 
 <div class="space-y-4">
-	<div>
-		<h1 class="text-2xl font-bold tracking-tight">Brza pretraga prekršaja</h1>
-		<p class="text-sm text-muted-foreground">
-			{violations.length} zapisa iz kaznenih odredaba. Upišite pojam, član ili situaciju — npr.
-			“brzina”, “alkohol 1.5”, “pojas”, “235 tačka 6”.
-		</p>
-		<p>
-			<a href="{base}/izmjene">
-				<Badge variant="outline" class="h-9 px-3 text-sm"
-					>📚 Važeća verzija: 35/2026 — šta je promijenjeno?</Badge
-				>
-			</a>
-			<a href="{base}/pokrivenost" class="ml-2 inline-block">
-				<Badge variant="outline" class="h-9 px-3 text-sm">📊 Pokrivenost zakona</Badge>
-			</a>
-		</p>
-	</div>
+	<PageHeader
+		title="Brza pretraga prekršaja"
+		subtitle={`${violations.length} zapisa iz kaznenih odredaba. Upišite pojam, član ili situaciju — npr. „brzina“, „alkohol 1.5“, „pojas“, „235 tačka 6“.`}
+	>
+		<div class="mt-2">
+			<Button variant="outline" href="{base}/izmjene" class="h-11 rounded-full">
+				<History size={16} aria-hidden="true" />
+				Važeća verzija: 35/2026 — šta je promijenjeno?
+			</Button>
+		</div>
+	</PageHeader>
 
-	<div class="flex flex-col gap-3 sm:flex-row">
+	<div class="relative">
+		<Search
+			size={20}
+			class="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground"
+			aria-hidden="true"
+		/>
 		<Input
 			bind:value={q}
 			placeholder="Pretraga… npr. brzina, alkohol, pojas"
 			aria-label="Pretraga prekršaja"
-			class="h-12 text-base"
+			class="h-12 pl-10"
 		/>
+	</div>
+
+	<div class="grid gap-3 sm:grid-cols-2">
 		<select
 			bind:value={kat}
 			aria-label="Filter po kategoriji"
-			class="h-12 rounded-lg border border-input bg-background px-3 text-base"
+			class="h-12 w-full rounded-xl border border-input bg-card px-3 text-base text-foreground"
 		>
 			<option value="">Sve kategorije</option>
 			{#each KATEGORIJE as k}
@@ -75,7 +80,7 @@
 		<select
 			bind:value={clan}
 			aria-label="Filter po članu sankcije"
-			class="h-12 rounded-lg border border-input bg-background px-3 text-base"
+			class="h-12 w-full rounded-xl border border-input bg-card px-3 text-base text-foreground"
 		>
 			<option value="">Svi članovi</option>
 			{#each clanovi as c}
@@ -84,14 +89,20 @@
 		</select>
 	</div>
 
-	<div class="flex gap-2 overflow-x-auto pb-1">
-		<Button size="sm" variant={kat === '' ? 'default' : 'outline'} onclick={() => (kat = '')}>
+	<div class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+		<Button
+			size="sm"
+			variant={kat === '' ? 'default' : 'outline'}
+			class="h-11 shrink-0 rounded-full"
+			onclick={() => (kat = '')}
+		>
 			Sve
 		</Button>
 		{#each KATEGORIJE as k}
 			<Button
 				size="sm"
 				variant={kat === k ? 'default' : 'outline'}
+				class="h-11 shrink-0 rounded-full"
 				onclick={() => (kat = kat === k ? '' : k)}
 			>
 				{k}
@@ -103,42 +114,43 @@
 		{results.length} rezultata{clan ? ` u članu ${clan}.` : ''}
 	</p>
 
-	<ul class="grid gap-3">
-		{#each shown as v}
-			<li>
-				<a href={`${base}/prekrsaj/${v.id}`} class="block">
-					<Card.Root class="transition-colors hover:border-primary">
-						<Card.Content class="p-4">
-							<div class="flex items-center justify-between gap-2">
-								<Badge variant="secondary" class="min-w-0 max-w-[60%] truncate"
-									>{v.kategorija}</Badge
-								>
-								<span class="shrink-0 text-lg font-bold whitespace-nowrap"
-									>{v.kazna_min === v.kazna_max
-										? `${v.kazna_min} KM`
-										: `${v.kazna_min}–${v.kazna_max} KM`}</span
-								>
-							</div>
-							<h2 class="mt-2 text-lg font-semibold">{v.naziv}</h2>
-							<p class="text-sm text-muted-foreground">
-								{v.clan_norme} → {v.clan_sankcije} · {v.ucinilac}
-							</p>
-							{#if v.status === 'nacrt'}
-								<Badge variant="outline" class="mt-2 border-amber-500 text-amber-700 dark:border-amber-400 dark:text-amber-300"
-									>Nacrt</Badge
-								>
-							{/if}
-						</Card.Content>
-					</Card.Root>
-				</a>
-			</li>
-		{/each}
-	</ul>
+	{#if shown.length}
+		<ul class="grid gap-3">
+			{#each shown as v}
+				<li>
+					<a href={`${base}/prekrsaj/${v.id}`} class="block">
+						<Card.Root class="transition-colors hover:ring-primary">
+							<Card.Content class="p-4">
+								<div class="flex items-center justify-between gap-2">
+									<Badge variant="secondary" class="min-w-0 max-w-[60%] truncate"
+										>{v.kategorija}</Badge
+									>
+									<span class="shrink-0 text-xl font-bold whitespace-nowrap tabular-nums"
+										>{v.kazna_min === v.kazna_max
+											? `${v.kazna_min} KM`
+											: `${v.kazna_min}–${v.kazna_max} KM`}</span
+									>
+								</div>
+								<h2 class="mt-2 text-base font-semibold sm:text-lg">{v.naziv}</h2>
+								<p class="mt-0.5 text-sm text-muted-foreground">
+									{v.clan_norme} → {v.clan_sankcije} · {v.ucinilac}
+								</p>
+								{#if v.status === 'nacrt'}
+									<Badge variant="warning" class="mt-2">Nacrt</Badge>
+								{/if}
+							</Card.Content>
+						</Card.Root>
+					</a>
+				</li>
+			{/each}
+		</ul>
+	{/if}
 
 	{#if results.length > shown.length}
 		<Button
 			variant="outline"
-			class="h-12 w-full text-base"
+			size="lg"
+			class="w-full"
 			onclick={() => (limit = results.length)}
 		>
 			Prikaži još ({results.length - shown.length})
@@ -146,10 +158,10 @@
 	{/if}
 
 	{#if results.length === 0}
-		<Card.Root class="border-dashed">
-			<Card.Content class="p-4 text-sm">
-				Nema rezultata. Pokušajte sa kraćim pojmom, npr. “brzina”, “174” ili “235 tačka 6”.
-			</Card.Content>
-		</Card.Root>
+		<EmptyState
+			icon={SearchX}
+			title="Nema rezultata"
+			text="Pokušajte sa kraćim pojmom, npr. „brzina“, „174“ ili „235 tačka 6“."
+		/>
 	{/if}
 </div>

@@ -3,8 +3,10 @@
 	import { Badge } from '$lib/components/ui/badge';
 	import { Button } from '$lib/components/ui/button';
 	import * as Card from '$lib/components/ui/card';
+	import Disclaimer from '$lib/components/Disclaimer.svelte';
 	import { podijeliTekst } from '$lib/zakon';
 	import { sacuvajZakonStranicu } from '$lib/offline';
+	import { ArrowLeft, ArrowRight, WifiOff } from '@lucide/svelte';
 
 	let { data } = $props();
 	let clan = $derived(data.clan);
@@ -35,44 +37,48 @@
 	});
 </script>
 
-<Button variant="link" href="{base}/zakon" class="h-11 px-0">← Svi članovi zakona</Button>
+<Button variant="ghost" href="{base}/zakon" class="-ml-4">
+	<ArrowLeft aria-hidden="true" />
+	Svi članovi zakona
+</Button>
 
-<article class="mt-1 space-y-4">
-	<Card.Root class="border-0 bg-primary text-primary-foreground">
-		<Card.Content class="p-5">
-			<div class="flex flex-wrap items-center gap-2">
-				{#if data.odsjek}
-					<Badge variant="secondary">{data.odsjek.naslov}</Badge>
-				{/if}
-				{#if izmjena}
-					<Badge variant="secondary">Izmijenjeno 35/2026</Badge>
-				{/if}
-				{#if !online}
-					<Badge variant="secondary">📴 Offline</Badge>
-				{/if}
-			</div>
-			{#if !online}
-				<p class="mt-2 text-sm opacity-80">
-					Nema internet veze — prikazan je sačuvani tekst ovog člana.
-				</p>
+<article class="mt-2 space-y-4">
+	<div>
+		<div class="flex flex-wrap items-center gap-2">
+			{#if data.odsjek}
+				<Badge variant="secondary">{data.odsjek.naslov}</Badge>
 			{/if}
-			{#if clan.podnaslov}
-				<p class="mt-2 text-sm opacity-80">{clan.podnaslov}</p>
-			{/if}
-			<h1 class="mt-1 text-2xl font-bold tracking-tight">Član {clan.broj}.</h1>
 			{#if izmjena}
-				<p class="mt-1 text-sm opacity-80">
-					{#if izmjena.nov}
-						Novi član — {izmjena.clanIzmjene} Zakona o izmjenama i dopunama (Službeni glasnik
-						BiH 35/2026, na snazi 27.5.2026).
-					{:else}
-						{izmjena.clanIzmjene} Zakona o izmjenama i dopunama (Službeni glasnik BiH 35/2026,
-						na snazi 27.5.2026).
-					{/if}
-				</p>
+				<Badge variant="warning">Izmijenjeno 35/2026</Badge>
 			{/if}
-		</Card.Content>
-	</Card.Root>
+			{#if !online}
+				<Badge variant="warning">
+					<WifiOff size={14} aria-hidden="true" />
+					Offline
+				</Badge>
+			{/if}
+		</div>
+		{#if !online}
+			<p class="mt-2 text-sm text-muted-foreground">
+				Nema internet veze — prikazan je sačuvani tekst ovog člana.
+			</p>
+		{/if}
+		{#if clan.podnaslov}
+			<p class="mt-2 text-sm text-muted-foreground">{clan.podnaslov}</p>
+		{/if}
+		<h1 class="mt-1 text-2xl font-bold tracking-tight">Član {clan.broj}.</h1>
+		{#if izmjena}
+			<p class="mt-1 text-sm text-muted-foreground">
+				{#if izmjena.nov}
+					Novi član — {izmjena.clanIzmjene} Zakona o izmjenama i dopunama (Službeni glasnik BiH
+					35/2026, na snazi 27.5.2026).
+				{:else}
+					{izmjena.clanIzmjene} Zakona o izmjenama i dopunama (Službeni glasnik BiH 35/2026, na
+					snazi 27.5.2026).
+				{/if}
+			</p>
+		{/if}
+	</div>
 
 	<Card.Root>
 		<Card.Content class="space-y-4 p-5 text-base leading-relaxed">
@@ -80,13 +86,11 @@
 				{@const stavka = stavkePoIndeksu.get(i)}
 				{#if stavka?.vrsta === 'obrisano'}
 					<div class="space-y-1">
-						<p id={`p-${i}`} class="scroll-mt-28 text-muted-foreground line-through">
+						<p id={`p-${i}`} class="scroll-mt-24 text-muted-foreground line-through">
 							{clan.paragrafi[i]}
 						</p>
 						<p class="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-							<Badge variant="outline" class="border-red-400 text-red-700 dark:border-red-400 dark:text-red-300"
-								>Brisano 35/2026</Badge
-							>
+							<Badge variant="danger">Brisano 35/2026</Badge>
 							<span>{izmjena?.clanIzmjene} Zakona o izmjenama i dopunama.</span>
 							{#if izmjena?.zamjena?.length}
 								<span>Novi tekst:</span>
@@ -105,14 +109,13 @@
 					<div class="space-y-1">
 						{#if stavka}
 							<p>
-								<Badge variant="outline" class="border-amber-500 text-amber-700 dark:border-amber-400 dark:text-amber-300"
-									>{stavka.vrsta === 'dodano' ? 'Dodano 35/2026' : 'Izmijenjeno 35/2026'}</Badge
-								>
+								<Badge variant="warning">
+									{stavka.vrsta === 'dodano' ? 'Dodano 35/2026' : 'Izmijenjeno 35/2026'}
+								</Badge>
 							</p>
 						{/if}
-						<p id={`p-${i}`} class="scroll-mt-28">
-							{#each paragrafDijelovi as dio}{#if dio.pogodak}<mark
-										class="rounded bg-amber-200 px-0.5 text-slate-900 dark:bg-amber-300 dark:text-slate-950">{dio.tekst}</mark
+						<p id={`p-${i}`} class="scroll-mt-24">
+							{#each paragrafDijelovi as dio}{#if dio.pogodak}<mark>{dio.tekst}</mark
 									>{:else}{dio.tekst}{/if}{/each}
 						</p>
 						{#if stavka?.vrsta === 'zamjena' && stavka.stari}
@@ -137,11 +140,11 @@
 						<li>
 							<a href={`${base}/prekrsaj/${d.id}`} class="block">
 								<span
-									class="block space-y-1 rounded-xl bg-card p-4 text-sm text-card-foreground ring-1 ring-foreground/10 transition-colors hover:ring-primary"
+									class="block space-y-1 rounded-2xl bg-card p-4 text-sm text-card-foreground ring-1 ring-border transition-colors hover:ring-primary"
 								>
 									<span class="flex items-center justify-between gap-2">
 										<span class="text-sm font-semibold">{d.naziv}</span>
-										<span class="shrink-0 font-bold whitespace-nowrap"
+										<span class="shrink-0 font-bold whitespace-nowrap tabular-nums"
 											>{d.kazna_min === d.kazna_max
 												? `${d.kazna_min} KM`
 												: `${d.kazna_min}–${d.kazna_max} KM`}</span
@@ -161,31 +164,25 @@
 
 	<nav class="grid grid-cols-2 gap-2">
 		{#if prethodni}
-			<Button variant="outline" href={`${base}/zakon/${prethodni.broj}`} class="h-12 text-base">
-				← Član {prethodni.broj}.
+			<Button variant="outline" href={`${base}/zakon/${prethodni.broj}`} class="w-full">
+				<ArrowLeft aria-hidden="true" />
+				Član {prethodni.broj}.
 			</Button>
 		{:else}
 			<span></span>
 		{/if}
 		{#if sljedeci}
-			<Button variant="outline" href={`${base}/zakon/${sljedeci.broj}`} class="h-12 text-base">
-				Član {sljedeci.broj}. →
+			<Button variant="outline" href={`${base}/zakon/${sljedeci.broj}`} class="w-full">
+				Član {sljedeci.broj}.
+				<ArrowRight aria-hidden="true" />
 			</Button>
 		{/if}
 	</nav>
 
 	<Card.Root class="border-dashed">
 		<Card.Content class="space-y-1 p-4 text-xs text-muted-foreground">
+			<Disclaimer />
 			<p>
-				⚠️ Pravna napomena: aplikacija služi kao pomoćno sredstvo za brzo pronalaženje propisa.
-				U slučaju neslaganja, mjerodavan je tekst objavljen u „Službenom glasniku Bosne i
-				Hercegovine“.
-			</p>
-			<p>
-				<a class="text-primary underline" href={data.zakon.izvor} target="_blank" rel="noreferrer"
-					>Izvor: Parlamentarna skupština BiH, lawId=1218</a
-				>
-				·
 				<a
 					class="text-primary underline"
 					href={data.zakon.preuzimanje}

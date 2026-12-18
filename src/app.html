@@ -4,10 +4,13 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="text-scale" content="scale" />
+		<meta name="theme-color" content="#f8fafc" />
 		<script>
 			try {
 				if (localStorage.getItem('zoobs-tema') === 'tamna') {
 					document.documentElement.classList.add('dark');
+					var meta = document.querySelector('meta[name="theme-color"]');
+					if (meta) meta.setAttribute('content', '#0b1220');
 				}
 			} catch (e) {}
 		</script>

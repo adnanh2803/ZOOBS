@@ -1,13 +1,53 @@
 <script lang="ts">
 	import '../app.css';
 	import { base } from '$app/paths';
+	import { page } from '$app/state';
 	import { Button } from '$lib/components/ui/button';
 	import favicon from '$lib/assets/favicon.svg';
 	import { onMount } from 'svelte';
+	import {
+		BookOpen,
+		ChartColumn,
+		Download,
+		LayoutGrid,
+		Moon,
+		Search,
+		Siren,
+		Sun
+	} from '@lucide/svelte';
 	import { tamnaTema, primijeniTemu, ucitajTemu } from '$lib/tema';
 
 	let { children } = $props();
 	let installEvt = $state<(Event & { prompt: () => Promise<void> }) | null>(null);
+
+	const kartice = [
+		{
+			href: `${base}/`,
+			naziv: 'Pretraga',
+			ikona: Search,
+			poklapa: (p: string) => p === '/' || p.startsWith('/prekrsaj')
+		},
+		{
+			href: `${base}/kategorije`,
+			naziv: 'Kategorije',
+			ikona: LayoutGrid,
+			poklapa: (p: string) => p.startsWith('/kategorije')
+		},
+		{
+			href: `${base}/pokrivenost`,
+			naziv: 'Pokrivenost',
+			ikona: ChartColumn,
+			poklapa: (p: string) => p.startsWith('/pokrivenost')
+		},
+		{
+			href: `${base}/zakon`,
+			naziv: 'Zakon',
+			ikona: BookOpen,
+			poklapa: (p: string) => p.startsWith('/zakon') || p.startsWith('/izmjene')
+		}
+	];
+
+	const putanja = $derived(page.url.pathname.slice(base.length) || '/');
 
 	onMount(() => {
 		ucitajTemu();
@@ -33,10 +73,9 @@
 	<link rel="icon" href={favicon} />
 	<link rel="manifest" href="{base}/manifest.webmanifest" />
 	<link rel="apple-touch-icon" href="{base}/icons/icon-180.png" />
-	<meta name="theme-color" content="#171717" />
 	<meta name="mobile-web-app-capable" content="yes" />
 	<meta name="apple-mobile-web-app-capable" content="yes" />
-	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+	<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 	<title>Saobraćajni priručnik BiH — brza pretraga prekršaja</title>
 	<meta
 		name="description"
@@ -45,46 +84,94 @@
 </svelte:head>
 
 <div class="min-h-screen bg-background text-foreground">
-	<header class="sticky top-0 z-10 border-b bg-primary text-primary-foreground">
-		<div
-			class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-x-2 gap-y-1 px-3 py-2 sm:px-4"
-		>
-			<a href="{base}/" class="min-w-0 flex-1 truncate text-base font-bold sm:text-lg"
-				>🚔 Saobraćajni priručnik BiH</a
-			>
+	<header class="sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur">
+		<div class="mx-auto flex h-14 max-w-5xl items-center gap-2 px-4">
+			<a href="{base}/" class="flex min-w-0 items-center gap-2">
+				<span
+					class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground"
+				>
+					<Siren size={18} aria-hidden="true" />
+				</span>
+				<span class="truncate text-base font-bold lg:hidden">ZOBS BiH</span>
+				<span class="hidden truncate text-base font-bold lg:inline"
+					>Saobraćajni priručnik BiH</span
+				>
+			</a>
+
+			<nav class="ml-auto hidden items-center gap-1 md:flex" aria-label="Glavna navigacija">
+				{#each kartice as k}
+					{@const Ikona = k.ikona}
+					{@const aktivna = k.poklapa(putanja)}
+					<Button
+						variant={aktivna ? 'secondary' : 'ghost'}
+						size="sm"
+						href={k.href}
+						aria-current={aktivna ? 'page' : undefined}
+						class={aktivna ? 'text-foreground' : 'text-muted-foreground'}
+					>
+						<Ikona size={18} aria-hidden="true" />
+						{k.naziv}
+					</Button>
+				{/each}
+			</nav>
+
 			<Button
 				variant="ghost"
-				size="sm"
+				size="icon"
+				class="ml-auto md:ml-0"
 				onclick={() => primijeniTemu(!$tamnaTema)}
-				class="h-11 shrink-0 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
 				aria-pressed={$tamnaTema}
 				aria-label={$tamnaTema ? 'Prebaci na svijetlu temu' : 'Prebaci na tamnu temu'}
-				>{$tamnaTema ? '☀️ Svijetla' : '🌙 Tamna'}</Button
 			>
-			<nav class="flex w-full justify-between gap-1 text-sm sm:w-auto sm:shrink-0 sm:justify-end">
-				<Button variant="ghost" size="sm" href="{base}/" class="h-11 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground">Pretraga</Button>
-				<Button variant="ghost" size="sm" href="{base}/kategorije" class="h-11 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground">Kategorije</Button>
-				<Button variant="ghost" size="sm" href="{base}/pokrivenost" class="h-11 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground">Pokrivenost</Button>
-				<Button variant="ghost" size="sm" href="{base}/zakon" class="h-11 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground">Zakon</Button>
-			</nav>
+				{#if $tamnaTema}
+					<Sun aria-hidden="true" />
+				{:else}
+					<Moon aria-hidden="true" />
+				{/if}
+			</Button>
 		</div>
 	</header>
-	<main class="mx-auto max-w-4xl px-4 py-6">
+
+	<main class="mx-auto w-full max-w-3xl px-4 py-5 pb-24 md:pb-10">
 		{@render children()}
-	</main>
-	<footer class="mx-auto max-w-4xl space-y-1 px-4 pb-10 text-xs text-muted-foreground">
-		<p>
-			⚠️ Pravna napomena: aplikacija služi kao pomoćno sredstvo za brzo pronalaženje propisa.
-			U slučaju neslaganja, mjerodavan je tekst objavljen u „Službenom glasniku Bosne i
-			Hercegovine“.
-		</p>
-		<p>Izvor: Parlamentarna skupština BiH, lawId=1218. Posljednja provjerena izmjena: 35/2026.</p>
-		{#if installEvt}
+
+		<footer class="mt-10 space-y-2 border-t border-border pt-4 text-xs text-muted-foreground">
 			<p>
-				<Button variant="outline" size="sm" onclick={installApp} class="h-11">
-					📲 Instaliraj aplikaciju (offline)
-				</Button>
+				Pravna napomena: aplikacija služi kao pomoćno sredstvo za brzo pronalaženje propisa. U
+				slučaju neslaganja, mjerodavan je tekst objavljen u „Službenom glasniku Bosne i
+				Hercegovine“.
 			</p>
-		{/if}
-	</footer>
+			<p>Izvor: Parlamentarna skupština BiH, lawId=1218. Posljednja provjerena izmjena: 35/2026.</p>
+			{#if installEvt}
+				<p>
+					<Button variant="outline" size="sm" onclick={installApp}>
+						<Download aria-hidden="true" />
+						Instaliraj aplikaciju (offline)
+					</Button>
+				</p>
+			{/if}
+		</footer>
+	</main>
+
+	<nav
+		class="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+		aria-label="Glavna navigacija"
+	>
+		<div class="mx-auto grid max-w-3xl grid-cols-4">
+			{#each kartice as k}
+				{@const Ikona = k.ikona}
+				{@const aktivna = k.poklapa(putanja)}
+				<a
+					href={k.href}
+					aria-current={aktivna ? 'page' : undefined}
+					class="flex min-h-14 flex-col items-center justify-center gap-0.5 px-1 py-2 text-[13px] font-medium {aktivna
+						? 'text-primary'
+						: 'text-muted-foreground'}"
+				>
+					<Ikona size={22} aria-hidden="true" />
+					{k.naziv}
+				</a>
+			{/each}
+		</div>
+	</nav>
 </div>
