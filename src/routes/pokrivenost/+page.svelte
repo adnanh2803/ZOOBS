@@ -53,7 +53,7 @@
 								{#if r.nacrti === 0}
 									<Badge variant="secondary">potvrđeno</Badge>
 								{:else}
-									<Badge variant="outline" class="border-amber-500 text-amber-700"
+									<Badge variant="outline" class="border-amber-500 text-amber-700 dark:border-amber-400 dark:text-amber-300"
 										>{r.nacrti} nacrt{r.nacrti === 1 ? '' : 'a'}</Badge
 									>
 								{/if}

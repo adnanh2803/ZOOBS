@@ -99,8 +99,8 @@
 	</Card.Root>
 
 	{#if v.status === 'nacrt'}
-		<Card.Root class="border-amber-500 bg-amber-50">
-			<Card.Content class="p-4 text-sm text-amber-950">
+		<Card.Root class="border-amber-500 bg-amber-50 dark:border-amber-400 dark:bg-amber-950/40">
+			<Card.Content class="p-4 text-sm text-amber-950 dark:text-amber-100">
 				<p class="font-bold">⚠️ Nacrt — provjeri prije primjene</p>
 				<p class="mt-1">{v.napomena_zakonodavca}</p>
 			</Card.Content>

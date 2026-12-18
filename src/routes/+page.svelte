@@ -124,7 +124,7 @@
 								{v.clan_norme} → {v.clan_sankcije} · {v.ucinilac}
 							</p>
 							{#if v.status === 'nacrt'}
-								<Badge variant="outline" class="mt-2 border-amber-500 text-amber-700"
+								<Badge variant="outline" class="mt-2 border-amber-500 text-amber-700 dark:border-amber-400 dark:text-amber-300"
 									>Nacrt</Badge
 								>
 							{/if}

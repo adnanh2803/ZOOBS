@@ -84,7 +84,7 @@
 							{clan.paragrafi[i]}
 						</p>
 						<p class="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-							<Badge variant="outline" class="border-red-400 text-red-700"
+							<Badge variant="outline" class="border-red-400 text-red-700 dark:border-red-400 dark:text-red-300"
 								>Brisano 35/2026</Badge
 							>
 							<span>{izmjena?.clanIzmjene} Zakona o izmjenama i dopunama.</span>
@@ -105,14 +105,14 @@
 					<div class="space-y-1">
 						{#if stavka}
 							<p>
-								<Badge variant="outline" class="border-amber-500 text-amber-700"
+								<Badge variant="outline" class="border-amber-500 text-amber-700 dark:border-amber-400 dark:text-amber-300"
 									>{stavka.vrsta === 'dodano' ? 'Dodano 35/2026' : 'Izmijenjeno 35/2026'}</Badge
 								>
 							</p>
 						{/if}
 						<p id={`p-${i}`} class="scroll-mt-28">
 							{#each paragrafDijelovi as dio}{#if dio.pogodak}<mark
-										class="rounded bg-amber-200 px-0.5 text-slate-900">{dio.tekst}</mark
+										class="rounded bg-amber-200 px-0.5 text-slate-900 dark:bg-amber-300 dark:text-slate-950">{dio.tekst}</mark
 									>{:else}{dio.tekst}{/if}{/each}
 						</p>
 						{#if stavka?.vrsta === 'zamjena' && stavka.stari}

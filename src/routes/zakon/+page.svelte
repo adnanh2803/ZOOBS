@@ -43,8 +43,8 @@
 	</div>
 
 	{#if !online}
-		<Card.Root class="border-amber-500 bg-amber-50">
-			<Card.Content class="p-4 text-sm text-amber-950">
+		<Card.Root class="border-amber-500 bg-amber-50 dark:border-amber-400 dark:bg-amber-950/40">
+			<Card.Content class="p-4 text-sm text-amber-950 dark:text-amber-100">
 				<p class="font-bold">📴 Offline</p>
 				<p class="mt-1">
 					Nema internet veze. Članovi koje ste već otvorili ostaju čitljivi iz sačuvanog
@@ -93,7 +93,7 @@
 								</span>
 								<span class="block text-sm text-muted-foreground">
 									{#each podijeliTekst(p.isjecak, upit) as dio}{#if dio.pogodak}<mark
-												class="rounded bg-amber-200 px-0.5 text-slate-900">{dio.tekst}</mark
+												class="rounded bg-amber-200 px-0.5 text-slate-900 dark:bg-amber-300 dark:text-slate-950">{dio.tekst}</mark
 											>{:else}{dio.tekst}{/if}{/each}
 								</span>
 							</span>
@@ -152,7 +152,7 @@
 										<span>Član {broj}.</span>
 										{#if nadjiClan(broj)?.izmjena}
 											<span
-												class="shrink-0 rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-bold text-amber-800"
+												class="shrink-0 rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-bold text-amber-800 dark:bg-amber-900/60 dark:text-amber-200"
 												aria-label="Izmijenjeno 35/2026">35/26</span
 											>
 										{/if}
