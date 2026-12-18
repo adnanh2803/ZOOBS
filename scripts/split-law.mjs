@@ -108,6 +108,12 @@ for (let i = 0; i < telo.length; i++) {
 
 	if (!clan) continue; // title and front matter
 
+	// A numbered item ("1) …", "32) …", "76a) …") that starts a line begins its
+	// own paragraph: lists such as the definitions of član 9 are not always
+	// separated by blank lines in the source. 35/2026 patches them by item, so
+	// each item must be its own paragraph.
+	if (paragraf.length > 0 && /^\d+[a-z]?\)\s/.test(l)) zavrsiParagraf();
+
 	paragraf.push(l);
 }
 zavrsiParagraf();
