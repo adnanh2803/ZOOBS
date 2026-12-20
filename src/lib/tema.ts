@@ -39,16 +39,27 @@ function jestTamna(): boolean {
 
 export const tamnaTema = writable<boolean>(jestTamna());
 
+let tajmerTranzicija: number | undefined;
+
 export function primijeniTemu(tamna: boolean) {
 	tamnaTema.set(tamna);
 	if (typeof document === 'undefined') return;
-	document.documentElement.classList.toggle('dark', tamna);
+	const korijen = document.documentElement;
+
+	// Freeze CSS transitions for this frame, so the page background, header,
+	// cards, buttons, badges and inputs all change colour together. Without this
+	// only the elements that carry transition-colors fade, one after another.
+	korijen.classList.add('bez-tranzicija');
+	korijen.classList.toggle('dark', tamna);
 	try {
 		window.localStorage.setItem(KLJUC, tamna ? 'tamna' : 'svijetla');
 	} catch {
 		// Pohrana nedostupna (privatni način rada) — tema i dalje radi u ovoj sesiji.
 	}
 	odrediMetu(tamna);
+	void korijen.offsetWidth;
+	window.clearTimeout(tajmerTranzicija);
+	tajmerTranzicija = window.setTimeout(() => korijen.classList.remove('bez-tranzicija'), 80);
 }
 
 export function ucitajTemu() {

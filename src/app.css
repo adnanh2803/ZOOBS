@@ -114,3 +114,11 @@
 		@apply rounded-sm bg-warning-bg px-0.5 text-warning;
 	}
 }
+
+/* While the theme flips, every element swaps its colours in the same frame. */
+.bez-tranzicija,
+.bez-tranzicija *,
+.bez-tranzicija *::before,
+.bez-tranzicija *::after {
+	transition: none !important;
+}
