@@ -84,7 +84,10 @@
 </svelte:head>
 
 <div class="min-h-screen bg-background text-foreground">
-	<header class="sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur">
+	<header
+		id="safari-gore"
+		class="sticky top-0 z-30 border-b border-border bg-background"
+	>
 		<div class="mx-auto flex h-14 max-w-5xl items-center gap-2 px-4">
 			<a href="{base}/" class="flex min-w-0 items-center gap-2">
 				<span
@@ -154,7 +157,8 @@
 	</main>
 
 	<nav
-		class="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+		id="safari-dolje"
+		class="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background pb-[env(safe-area-inset-bottom)] md:hidden"
 		aria-label="Glavna navigacija"
 	>
 		<div class="mx-auto grid max-w-3xl grid-cols-4">
