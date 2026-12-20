@@ -11,6 +11,7 @@
 		Download,
 		LayoutGrid,
 		Moon,
+		RefreshCw,
 		Search,
 		Siren,
 		Sun
@@ -19,6 +20,10 @@
 
 	let { children } = $props();
 	let installEvt = $state<(Event & { prompt: () => Promise<void> }) | null>(null);
+	let novaVerzija = $state(false);
+	let osvjezava = $state(false);
+	let azurirajSW: ((reloadPage?: boolean) => Promise<void>) | undefined;
+	let swRegistracija: ServiceWorkerRegistration | undefined;
 
 	const kartice = [
 		{
@@ -56,11 +61,43 @@
 			installEvt = e as Event & { prompt: () => Promise<void> };
 		});
 		if ('serviceWorker' in navigator) {
-			navigator.serviceWorker.register(`${base}/sw.js`).catch(() => {
-				// Offline unavailable (e.g. dev server) — app still works online.
+			import('virtual:pwa-register')
+				.then(({ registerSW }) => {
+					azurirajSW = registerSW({
+						immediate: true,
+						onNeedRefresh() {
+							novaVerzija = true;
+						},
+						onRegisteredSW(_url, registracija) {
+							swRegistracija = registracija;
+						}
+					});
+				})
+				.catch(() => {
+					// Offline unavailable (e.g. dev server) — app still works online.
+				});
+
+			// Installed PWAs stay open for days, so look for a new version when the
+			// app returns to the screen and once an hour while it is open.
+			document.addEventListener('visibilitychange', () => {
+				if (document.visibilityState === 'visible') swRegistracija?.update().catch(() => {});
 			});
+			window.setInterval(() => swRegistracija?.update().catch(() => {}), 60 * 60 * 1000);
 		}
 	});
+
+	async function osvjezi() {
+		if (osvjezava) return;
+		osvjezava = true;
+		navigator.serviceWorker.addEventListener(
+			'controllerchange',
+			() => window.location.reload(),
+			{ once: true }
+		);
+		await azurirajSW?.(true);
+		// Reload even if this browser keeps the old worker in control.
+		window.setTimeout(() => window.location.reload(), 2500);
+	}
 
 	async function installApp() {
 		if (!installEvt) return;
@@ -134,6 +171,31 @@
 			</Button>
 		</div>
 	</header>
+
+	{#if novaVerzija}
+		<div
+			role="status"
+			aria-live="polite"
+			class="sticky top-14 z-20 border-b border-warning-border bg-warning-bg text-warning"
+		>
+			<div class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-2 gap-y-1 px-4 py-2">
+				<p class="flex min-w-0 flex-1 items-center gap-2 text-sm font-semibold">
+					<RefreshCw size={18} class="shrink-0" aria-hidden="true" />
+					<span>Nova verzija je dostupna.</span>
+				</p>
+				<Button size="sm" class="h-11 shrink-0" onclick={osvjezi} disabled={osvjezava}>
+					{osvjezava ? 'Osvježavam…' : 'Osvježi'}
+				</Button>
+				<Button
+					variant="ghost"
+					class="h-11 shrink-0 text-warning hover:bg-warning/10 hover:text-warning"
+					onclick={() => (novaVerzija = false)}
+				>
+					Kasnije
+				</Button>
+			</div>
+		</div>
+	{/if}
 
 	<main class="mx-auto w-full max-w-3xl px-4 py-5 pb-24 md:pb-10">
 		{@render children()}

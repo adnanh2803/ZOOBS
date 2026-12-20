@@ -22,10 +22,18 @@ export default defineConfig(({ mode }) => ({
 		// (StaleWhileRevalidate), so the handbook works roadside without internet.
 		// Manifest is hand-written in static/ (relative URLs work under any base).
 		VitePWA({
-			registerType: 'autoUpdate',
+			// prompt: a new service worker waits until the user taps "Osvježi" in the
+			// app's new-version banner, instead of swapping the app under their hands.
+			registerType: 'prompt',
+			// Registered from the layout (virtual:pwa-register) so it knows the base.
+			injectRegister: null,
+			base: mode === 'github' ? '/ZOOBS/' : '/',
 			manifest: false,
 			devOptions: { enabled: false },
 			workbox: {
+				// The new worker claims open pages on activation, so the app reloads
+				// into the new version as soon as the user taps "Osvježi".
+				clientsClaim: true,
 				globPatterns: ['**/*.{js,css,svg,png,webmanifest,ico}'],
 				// Precache the app shell HTML too (written by the adapter, so it can't
 				// be globbed): enables offline cold start. revision:null re-fetches it
