@@ -53,7 +53,11 @@
 		subtitle={`${violations.length} zapisa iz kaznenih odredaba. Upišite pojam, član ili situaciju — npr. „brzina“, „alkohol 1.5“, „pojas“, „235 tačka 6“.`}
 	>
 		<div class="mt-2">
-			<Button variant="outline" href="{base}/izmjene" class="h-11 rounded-full">
+			<Button
+				variant="outline"
+				href="{base}/izmjene"
+				class="h-auto min-h-11 rounded-2xl py-2 text-left whitespace-normal"
+			>
 				<History size={16} aria-hidden="true" />
 				Važeća verzija: 35/2026 — šta je promijenjeno?
 			</Button>
