@@ -17,6 +17,7 @@
 		Sun
 	} from '@lucide/svelte';
 	import { tamnaTema, primijeniTemu, ucitajTemu } from '$lib/tema';
+	import { ucitajSacuvane } from '$lib/sacuvano';
 
 	let { children } = $props();
 	let installEvt = $state<(Event & { prompt: () => Promise<void> }) | null>(null);
@@ -56,6 +57,7 @@
 
 	onMount(() => {
 		ucitajTemu();
+		ucitajSacuvane();
 		window.addEventListener('beforeinstallprompt', (e) => {
 			e.preventDefault();
 			installEvt = e as Event & { prompt: () => Promise<void> };

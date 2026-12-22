@@ -7,9 +7,10 @@
 	import { Input } from '$lib/components/ui/input';
 	import PageHeader from '$lib/components/PageHeader.svelte';
 	import EmptyState from '$lib/components/EmptyState.svelte';
-	import { History, Search, SearchX } from '@lucide/svelte';
+	import { Bookmark, History, Search, SearchX, X } from '@lucide/svelte';
 	import { searchViolations, violations } from '$lib/search';
-	import { KATEGORIJE } from '$lib/types';
+	import { sacuvani, ukloniSacuvan } from '$lib/sacuvano';
+	import { KATEGORIJE, type Violation } from '$lib/types';
 
 	const STRANICA = 25;
 
@@ -35,6 +36,13 @@
 	);
 	let shown = $derived(results.slice(0, limit));
 
+	/** Bookmarked offences that still exist in the offence map. */
+	let sacuvane = $derived(
+		$sacuvani
+			.map((id) => violations.find((v) => v.id === id))
+			.filter((v): v is Violation => Boolean(v))
+	);
+
 	/** Sanction articles present in the data, for the filter row. */
 	const clanovi = [...new Set(violations.map((v) => v.clan_broj))];
 </script>
@@ -51,6 +59,49 @@
 			</Button>
 		</div>
 	</PageHeader>
+
+	{#if sacuvane.length}
+		<section class="space-y-2" aria-labelledby="sacuvano-naslov">
+			<h2 id="sacuvano-naslov" class="flex items-center gap-1.5 text-base font-bold">
+				<Bookmark size={18} class="text-primary" aria-hidden="true" />
+				Sačuvano
+			</h2>
+			<ul class="grid grid-cols-1 gap-2">
+				{#each sacuvane as v}
+					<li class="min-w-0">
+						<Card.Root class="min-w-0 transition-colors hover:ring-primary">
+							<Card.Content class="flex items-center gap-1 p-1 pl-3">
+								<a
+									href={`${base}/prekrsaj/${v.id}`}
+									class="flex min-h-12 min-w-0 flex-1 items-center justify-between gap-2 py-1.5"
+								>
+									<span class="min-w-0">
+										<span class="block truncate text-sm font-semibold">{v.naziv}</span>
+										<span class="block truncate text-xs text-muted-foreground"
+											>{v.clan_sankcije} · {v.kategorija}</span
+										>
+									</span>
+									<span class="shrink-0 text-base font-bold whitespace-nowrap tabular-nums"
+										>{v.kazna_min === v.kazna_max
+											? `${v.kazna_min} KM`
+											: `${v.kazna_min}–${v.kazna_max} KM`}</span
+									>
+								</a>
+								<Button
+									variant="ghost"
+									size="icon"
+									onclick={() => ukloniSacuvan(v.id)}
+									aria-label={`Ukloni ${v.naziv} iz sačuvanih`}
+								>
+									<X aria-hidden="true" />
+								</Button>
+							</Card.Content>
+						</Card.Root>
+					</li>
+				{/each}
+			</ul>
+		</section>
+	{/if}
 
 	<div class="relative">
 		<Search

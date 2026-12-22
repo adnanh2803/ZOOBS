@@ -6,8 +6,11 @@
 	import StatTile from '$lib/components/StatTile.svelte';
 	import Disclaimer from '$lib/components/Disclaimer.svelte';
 	import { podijeliCitat } from '$lib/zakon';
+	import { promijeniSacuvan, sacuvani } from '$lib/sacuvano';
 	import {
 		ArrowLeft,
+		Bookmark,
+		BookmarkCheck,
 		Check,
 		CircleCheck,
 		Copy,
@@ -17,6 +20,7 @@
 
 	let { data } = $props();
 	let v = $derived(data.v);
+	let sacuvan = $derived($sacuvani.includes(v.id));
 	let copied = $state(false);
 	let copiedOsnov = $state(false);
 
@@ -49,10 +53,26 @@
 	}
 </script>
 
-<Button variant="ghost" href="{base}/" class="-ml-4">
-	<ArrowLeft aria-hidden="true" />
-	Pretraga
-</Button>
+<div class="flex items-center justify-between gap-2">
+	<Button variant="ghost" href="{base}/" class="-ml-4">
+		<ArrowLeft aria-hidden="true" />
+		Pretraga
+	</Button>
+	<Button
+		variant={sacuvan ? 'secondary' : 'outline'}
+		onclick={() => promijeniSacuvan(v.id)}
+		aria-pressed={sacuvan}
+		aria-label={sacuvan ? 'Ukloni prekršaj iz sačuvanih' : 'Sačuvaj prekršaj'}
+	>
+		{#if sacuvan}
+			<BookmarkCheck aria-hidden="true" />
+			Sačuvano
+		{:else}
+			<Bookmark aria-hidden="true" />
+			Sačuvaj
+		{/if}
+	</Button>
+</div>
 
 <article class="mt-2 space-y-4">
 	<div>
