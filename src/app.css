@@ -122,3 +122,31 @@
 .bez-tranzicija *::after {
 	transition: none !important;
 }
+
+/* Phone navigation: the installed app gets the fixed bottom tab bar like a
+   native app; a browser tab (Safari has its own bottom toolbar) gets the same
+   tabs under the header instead, so two bottom bars never stack. */
+.navigacija-preglednik {
+	display: block;
+}
+.navigacija-aplikacija {
+	display: none;
+}
+html.aplikacija .navigacija-preglednik {
+	display: none;
+}
+html.aplikacija .navigacija-aplikacija {
+	display: block;
+}
+html.aplikacija .aplikacija-odmak {
+	padding-bottom: 6rem;
+}
+@media (min-width: 48rem) {
+	.navigacija-preglednik,
+	html.aplikacija .navigacija-aplikacija {
+		display: none;
+	}
+	html.aplikacija .aplikacija-odmak {
+		padding-bottom: 2.5rem;
+	}
+}

@@ -174,6 +174,28 @@
 		</div>
 	</header>
 
+	<nav
+		class="navigacija-preglednik border-b border-border bg-background"
+		aria-label="Glavna navigacija"
+	>
+		<div class="mx-auto grid max-w-3xl grid-cols-4 px-2">
+			{#each kartice as k}
+				{@const Ikona = k.ikona}
+				{@const aktivna = k.poklapa(putanja)}
+				<a
+					href={k.href}
+					aria-current={aktivna ? 'page' : undefined}
+					class="flex min-h-12 flex-col items-center justify-center gap-0.5 px-1 py-1.5 text-[13px] font-medium {aktivna
+						? 'text-primary'
+						: 'text-muted-foreground'}"
+				>
+					<Ikona size={20} aria-hidden="true" />
+					{k.naziv}
+				</a>
+			{/each}
+		</div>
+	</nav>
+
 	{#if novaVerzija}
 		<div
 			role="status"
@@ -199,7 +221,7 @@
 		</div>
 	{/if}
 
-	<main class="mx-auto w-full max-w-3xl px-4 py-5 pb-24 md:pb-10">
+	<main class="aplikacija-odmak mx-auto w-full max-w-3xl px-4 py-5 pb-6 md:pb-10">
 		{@render children()}
 
 		<footer class="mt-10 space-y-2 border-t border-border pt-4 text-xs text-muted-foreground">
@@ -222,7 +244,7 @@
 
 	<nav
 		id="safari-dolje"
-		class="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background pb-[env(safe-area-inset-bottom)] md:hidden"
+		class="navigacija-aplikacija fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background pb-[env(safe-area-inset-bottom)]"
 		aria-label="Glavna navigacija"
 	>
 		<div class="mx-auto grid max-w-3xl grid-cols-4">
