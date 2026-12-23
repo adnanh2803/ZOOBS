@@ -43,6 +43,10 @@ export default defineConfig(({ mode }) => {
 				// Old stylesheet aliases below are only for pages cached by browsers
 				// before the stable name; the service worker needs just app.css.
 				globIgnores: ['**/0.*.css'],
+				// app.css has a stable name outside _app/immutable, so it is not
+				// content-hashed; let Workbox give it a revision instead of treating
+				// it as unversioned (which would keep an old copy cached forever).
+				dontCacheBustURLsMatching: /\/_app\/immutable\/assets\//,
 				// Precache the app shell HTML too (written by the adapter, so it can't
 				// be globbed): enables offline cold start. A fresh revision per build
 				// re-fetches it on every SW install, so deploys never serve a stale
@@ -97,13 +101,17 @@ export default defineConfig(({ mode }) => {
 						const ekstenzija = tacka > 0 ? ime.slice(tacka) : '';
 						putanja = staro.replace('[name]', osnovno).replace('[extname]', ekstenzija);
 					}
-					return putanja.endsWith('.css') ? putanja.replace(/[^/]+\.css$/, 'app.css') : putanja;
+					// Outside _app/immutable on purpose: Cloudflare serves that folder
+					// with a one-year immutable cache header, and a stable filename
+					// there would stay stale after a deploy. Outside it, hosts
+					// revalidate app.css on every load.
+					return putanja.endsWith('.css') ? 'assets/app.css' : putanja;
 				};
 			},
 			// Pages cached from earlier deploys still ask for the stylesheet under its
 			// old hashed name; copy app.css there so they render styled too.
 			generateBundle(_, bundle) {
-				const glavni = bundle['_app/immutable/assets/app.css'];
+				const glavni = bundle['assets/app.css'];
 				if (!glavni || glavni.type !== 'asset') return;
 				for (const staro of [
 					'0.6UearrYy.css',
