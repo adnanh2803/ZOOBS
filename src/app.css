@@ -125,9 +125,12 @@
 
 /* Phone navigation: the installed app gets the fixed bottom tab bar like a
    native app; a browser tab (Safari has its own bottom toolbar) gets the same
-   tabs under the header instead, so two bottom bars never stack. */
+   tabs fixed under the header instead, so two bottom bars never stack. */
 .navigacija-preglednik {
 	display: block;
+	position: sticky;
+	top: 3.5rem;
+	z-index: 20;
 }
 .navigacija-aplikacija {
 	display: none;
@@ -141,6 +144,14 @@ html.aplikacija .navigacija-aplikacija {
 html.aplikacija .aplikacija-odmak {
 	padding-bottom: 6rem;
 }
+.obavijest {
+	position: sticky;
+	top: 3.5rem;
+	z-index: 15;
+}
+html:not(.aplikacija) .obavijest {
+	top: 7rem;
+}
 @media (min-width: 48rem) {
 	.navigacija-preglednik,
 	html.aplikacija .navigacija-aplikacija {
@@ -148,5 +159,15 @@ html.aplikacija .aplikacija-odmak {
 	}
 	html.aplikacija .aplikacija-odmak {
 		padding-bottom: 2.5rem;
+	}
+	.obavijest,
+	html:not(.aplikacija) .obavijest {
+		top: 3.5rem;
+	}
+}
+@media (max-width: 47.99rem) {
+	/* Under the sticky header and tab row, anchors land below both bars. */
+	html:not(.aplikacija) main [id] {
+		scroll-margin-top: 8rem;
 	}
 }

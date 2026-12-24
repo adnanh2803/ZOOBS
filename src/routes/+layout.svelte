@@ -185,7 +185,7 @@
 				<a
 					href={k.href}
 					aria-current={aktivna ? 'page' : undefined}
-					class="flex min-h-12 flex-col items-center justify-center gap-0.5 px-1 py-1.5 text-[13px] font-medium {aktivna
+					class="flex h-14 flex-col items-center justify-center gap-0.5 px-1 text-[13px] font-medium {aktivna
 						? 'text-primary'
 						: 'text-muted-foreground'}"
 				>
@@ -200,7 +200,7 @@
 		<div
 			role="status"
 			aria-live="polite"
-			class="sticky top-14 z-20 border-b border-warning-border bg-warning-bg text-warning"
+			class="obavijest border-b border-warning-border bg-warning-bg text-warning"
 		>
 			<div class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-2 gap-y-1 px-4 py-2">
 				<p class="flex min-w-0 flex-1 items-center gap-2 text-sm font-semibold">
