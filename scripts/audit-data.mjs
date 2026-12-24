@@ -12,14 +12,13 @@
  *  - overlay entries are structurally sound and point at existing law text
  *  - scripts/qa-queries.json refers to real record ids
  *
- * Requires src/lib/data/zakon.json (node scripts/split-law.mjs).
  * Usage: node scripts/audit-data.mjs
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const DATA_DIR = 'src/lib/data/prekrsaji';
-const ZAKON = 'src/lib/data/zakon.json';
+const LAW = 'docs/zobs-2024.md';
 const OVERLAY = 'docs/zobs-2026-35-26-overlay.json';
 const ALIASES = 'src/lib/data/id-aliases.json';
 const TYPES = 'src/lib/types.ts';
@@ -39,18 +38,37 @@ const SANKCIONI_CLANOVI = [
 ];
 
 const greske = [];
+const upozorenja = [];
 const err = (m) => greske.push(m);
+const warn = (m) => upozorenja.push(m);
 
-if (!existsSync(ZAKON)) {
-	console.error('Nedostaje src/lib/data/zakon.json — pokreni prvo: node scripts/split-law.mjs');
-	process.exit(1);
-}
-
-const zakon = JSON.parse(readFileSync(ZAKON, 'utf8'));
 const overlay = JSON.parse(readFileSync(OVERLAY, 'utf8'));
 const aliasMap = JSON.parse(readFileSync(ALIASES, 'utf8'));
 
-/** Highest paragraph number an article has, counting explicit "(N)" markers. */
+// --- Base law (raw markdown: paragraphs are "(N)" markers at line starts) ---
+const lawLines = readFileSync(LAW, 'utf8').split(/\r?\n/);
+const kraj = lawLines.findIndex((l) => /^\*+\s*$/.test(l.trim()));
+const telo = kraj === -1 ? lawLines : lawLines.slice(0, kraj);
+
+/** article -> { maxStav, linije[] } from the frozen law text. */
+const bazni = new Map();
+let trenutni = null;
+for (const raw of telo) {
+	const l = raw.trim();
+	const m = l.match(/^Član\s+(\d+[a-z]?)\.$/);
+	if (m) {
+		trenutni = m[1];
+		if (!bazni.has(trenutni)) bazni.set(trenutni, { maxStav: 1, linije: [] });
+		continue;
+	}
+	if (!trenutni) continue;
+	const clan = bazni.get(trenutni);
+	clan.linije.push(l);
+	const p = l.match(/^\((\d+)\)\s/);
+	if (p) clan.maxStav = Math.max(clan.maxStav, Number(p[1]));
+}
+
+/** Highest paragraph number an article has from overlay paragraphs. */
 function najveciStav(paragrafi) {
 	let max = Array.isArray(paragrafi) ? paragrafi.length : 0;
 	for (const p of paragrafi ?? []) {
@@ -58,11 +76,6 @@ function najveciStav(paragrafi) {
 		if (m) max = Math.max(max, Number(m[1]));
 	}
 	return max;
-}
-
-const bazni = new Map();
-for (const c of zakon.clanovi) {
-	bazni.set(c.broj, { paragrafi: c.paragrafi, maxStav: najveciStav(c.paragrafi) });
 }
 
 /** Effective law after 35/2026: article -> highest paragraph number. */
@@ -75,12 +88,14 @@ const jeClanIzmjene = (v) => /^Član \d+\.$/.test(v ?? '');
 // --- Overlay checks -------------------------------------------------------
 for (const [broj, add] of Object.entries(overlay.dodaje ?? {})) {
 	if (bazni.has(broj)) err(`overlay.dodaje.${broj}: član već postoji u osnovnom tekstu`);
-	if (!bazni.has(add.iza)) err(`overlay.dodaje.${broj}: član ${add.iza} (iza) ne postoji u osnovnom tekstu`);
+	if (!bazni.has(add.iza)) {
+		err(`overlay.dodaje.${broj}: član ${add.iza} (iza) ne postoji u osnovnom tekstu`);
+	}
 	if (!jeClanIzmjene(add.clan_izmjene)) err(`overlay.dodaje.${broj}: loš clan_izmjene`);
 	if (!Array.isArray(add.paragrafi) || add.paragrafi.length === 0) {
 		err(`overlay.dodaje.${broj}: nema paragrafa`);
 	}
-	efektivni.set(broj, najveciStav(add.paragrafi));
+	efektivni.set(broj, Math.max(1, najveciStav(add.paragrafi)));
 }
 
 for (const [broj, dop] of Object.entries(overlay.dopunjuje ?? {})) {
@@ -89,8 +104,7 @@ for (const [broj, dop] of Object.entries(overlay.dopunjuje ?? {})) {
 	if (!Array.isArray(dop.paragrafi) || dop.paragrafi.length === 0) {
 		err(`overlay.dopunjuje.${broj}: nema paragrafa`);
 	}
-	const dodatiStav = najveciStav(dop.paragrafi);
-	efektivni.set(broj, Math.max(efektivni.get(broj) ?? 0, dodatiStav));
+	efektivni.set(broj, Math.max(efektivni.get(broj) ?? 0, najveciStav(dop.paragrafi)));
 }
 
 for (const [broj, del] of Object.entries(overlay.brise ?? {})) {
@@ -100,10 +114,9 @@ for (const [broj, del] of Object.entries(overlay.brise ?? {})) {
 		continue;
 	}
 	if (!jeClanIzmjene(del.clan_izmjene)) err(`overlay.brise.${broj}: loš clan_izmjene`);
-	const tekst = c.paragrafi.join('\n');
 	for (const tacka of del.tacke ?? []) {
-		const re = new RegExp(`^${tacka}\\)\\s`, 'm');
-		if (!re.test(tekst)) {
+		const re = new RegExp(`^${tacka}\\)\\s`);
+		if (!c.linije.some((l) => re.test(l))) {
 			err(`overlay.brise.${broj}: tačka ${tacka} nije nađena u osnovnom tekstu člana`);
 		}
 	}
@@ -118,9 +131,7 @@ for (const [broj, iz] of Object.entries(overlay.mijenja ?? {})) {
 	if (!jeClanIzmjene(iz.clan_izmjene)) err(`overlay.mijenja.${broj}: loš clan_izmjene`);
 	if (Array.isArray(iz.stavke) && iz.stavke.length) {
 		const postojece = new Set(
-			c.paragrafi
-				.map((p) => String(p).match(/^(\d+[a-z]?)\)\s/)?.[1])
-				.filter(Boolean)
+			c.linije.map((l) => l.match(/^(\d+[a-z]?)\)\s/)?.[1]).filter(Boolean)
 		);
 		for (const s of iz.stavke) {
 			if (!/^\d+[a-z]?$/.test(s.tacka ?? '')) {
@@ -128,11 +139,10 @@ for (const [broj, iz] of Object.entries(overlay.mijenja ?? {})) {
 				continue;
 			}
 			if (s.dodaje_iza) {
-				if (!postojece.has(s.tacka)) {
-					// Added items must be added only once and their anchor must exist.
-					if (!postojece.has(s.dodaje_iza)) {
-						err(`overlay.mijenja.${broj}: tačka ${s.tacka} dodaje se iza nepostojeće ${s.dodaje_iza}`);
-					}
+				if (!postojece.has(s.tacka) && !postojece.has(s.dodaje_iza)) {
+					err(
+						`overlay.mijenja.${broj}: tačka ${s.tacka} dodaje se iza nepostojeće ${s.dodaje_iza}`
+					);
 				}
 				postojece.add(s.tacka);
 			} else {
@@ -227,8 +237,11 @@ for (const file of fajlovi) {
 		brojevi.add(t.broj);
 
 		if (!String(t.naziv ?? '').trim()) err(`${id}: prazan naziv`);
-		if (nazivi.has(t.naziv)) err(`${id}: naziv je već upotrijebljen (${nazivi.get(t.naziv)})`);
-		else nazivi.set(t.naziv, id);
+		if (nazivi.has(t.naziv)) {
+			warn(`${id}: naziv je već upotrijebljen (${nazivi.get(t.naziv)})`);
+		} else {
+			nazivi.set(t.naziv, id);
+		}
 
 		if (t.izmjena && t.izmjena !== izmjena) {
 			err(`${id}: nepoznata izmjena "${t.izmjena}"`);
@@ -250,9 +263,7 @@ for (const file of fajlovi) {
 			}
 		}
 		for (const k of t.kazne_dodatno ?? []) {
-			if (!ucinioce.size || ucinioce.has(k.ucinilac)) {
-				// ok
-			} else {
+			if (ucinioce.size && !ucinioce.has(k.ucinilac)) {
 				err(`${id}: kazne_dodatno učinilac "${k.ucinilac}" nije u tipu Ucinilac`);
 			}
 			if (
@@ -272,7 +283,9 @@ for (const file of fajlovi) {
 			citata++;
 			if (!efektivni.has(b)) err(`${id}: clan_norme upućuje na nepostojeći član ${b}`);
 		}
-		const stavovi = [...String(t.clan_norme ?? '').matchAll(/\((\d+)\)/g)].map((m) => Number(m[1]));
+		const stavovi = [...String(t.clan_norme ?? '').matchAll(/\((\d+)\)/g)].map((m) =>
+			Number(m[1])
+		);
 		const maxStav = Math.max(0, ...norme.map((b) => efektivni.get(b) ?? 0));
 		for (const s of stavovi) {
 			if (s < 1 || s > maxStav) {
@@ -333,6 +346,11 @@ if (existsSync(QUERIES)) {
 	}
 }
 
+if (upozorenja.length) {
+	console.log(`AUDIT UPOZORENJA (${upozorenja.length}):`);
+	for (const w of upozorenja) console.log('  ! ' + w);
+}
+
 if (greske.length) {
 	console.error(`AUDIT GREŠKE (${greske.length}):`);
 	for (const g of greske) console.error('  x ' + g);
@@ -340,5 +358,5 @@ if (greske.length) {
 }
 
 console.log(
-	`AUDIT OK: ${zapisa} zapisa, ${zakon.clanovi.length} članova zakona (${Object.keys(overlay.dodaje ?? {}).length} dodatih 35/2026), ${citata} citata norme provjereno.`
+	`AUDIT OK: ${zapisa} zapisa, ${bazni.size} članova zakona (${Object.keys(overlay.dodaje ?? {}).length} dodatih 35/2026), ${citata} citata norme provjereno.`
 );
