@@ -17,6 +17,12 @@ mark fixed with the commit when solved.
 
 ## Open — usability / search quality
 
+- [ ] **Law reference**: records `235-1-24` and `235-1-29` mention "čl. 229" in
+      their `opis`/`postupanje` (exclusion of a vehicle from traffic), but the
+      consolidated law text has no article 229 (numbering gap: 181, 201, 229).
+      The broken `povezano` links were removed by the data audit; a lawyer/reviewer
+      should check the official text for the intended article and correct the
+      prose. Severity: law/usability.
 - [ ] **Search (offence)**: diacritics are not folded, unlike the law search.
       `saobracaj` returns 0 hits, `pjesak` 0, `zeljeznicki prijelaz` 0,
       `vuca tereta` 0, `vozac bez dozvole` 0. Expected: same folding as
