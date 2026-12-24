@@ -259,7 +259,15 @@
 				slučaju neslaganja, mjerodavan je tekst objavljen u „Službenom glasniku Bosne i
 				Hercegovine“.
 			</p>
-			<p>Izvor: Parlamentarna skupština BiH, lawId=1218. Posljednja provjerena izmjena: 35/2026.</p>
+			<p>
+				Izvor:
+				<a
+					class="text-primary underline"
+					href="https://www.parlament.ba/law/LawDetails?lawId=1218"
+					target="_blank"
+					rel="noreferrer">Parlamentarna skupština BiH, lawId=1218</a
+				>. Posljednja provjerena izmjena: 35/2026.
+			</p>
 			{#if installEvt}
 				<p>
 					<Button variant="outline" size="sm" onclick={installApp}>
