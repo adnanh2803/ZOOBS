@@ -25,6 +25,8 @@
 	let osvjezava = $state(false);
 	let azurirajSW: ((reloadPage?: boolean) => Promise<void>) | undefined;
 	let swRegistracija: ServiceWorkerRegistration | undefined;
+	let prethodniY = 0;
+	let zadnjaPutanja = '';
 
 	const kartice = [
 		{
@@ -55,9 +57,37 @@
 
 	const putanja = $derived(page.url.pathname.slice(base.length) || '/');
 
+	// A new page starts with the top bar visible again.
+	$effect(() => {
+		if (putanja === zadnjaPutanja) return;
+		zadnjaPutanja = putanja;
+		document.getElementById('vrh')?.classList.remove('sakriven');
+		prethodniY = window.scrollY;
+	});
+
 	onMount(() => {
 		ucitajTemu();
 		ucitajSacuvane();
+		const vrh = document.getElementById('vrh');
+		prethodniY = window.scrollY;
+		// Hide the top bar while scrolling down, bring it back on the first
+		// upward scroll or at the top of the page.
+		window.addEventListener(
+			'scroll',
+			() => {
+				if (!vrh) return;
+				const y = Math.max(0, window.scrollY);
+				const delta = y - prethodniY;
+				prethodniY = y;
+				if (y <= 40) {
+					vrh.classList.remove('sakriven');
+					return;
+				}
+				if (delta > 4) vrh.classList.add('sakriven');
+				else if (delta < -4) vrh.classList.remove('sakriven');
+			},
+			{ passive: true }
+		);
 		window.addEventListener('beforeinstallprompt', (e) => {
 			e.preventDefault();
 			installEvt = e as Event & { prompt: () => Promise<void> };
@@ -123,11 +153,9 @@
 </svelte:head>
 
 <div class="min-h-screen bg-background text-foreground">
-	<header
-		id="safari-gore"
-		class="sticky top-0 z-30 border-b border-border bg-background"
-	>
-		<div class="mx-auto flex h-14 max-w-5xl items-center gap-2 px-4">
+	<div id="vrh" class="vrh sticky top-0 z-30">
+		<header id="safari-gore" class="border-b border-border bg-background">
+			<div class="mx-auto flex h-14 max-w-5xl items-center gap-2 px-4">
 			<a href="{base}/" class="flex min-w-0 items-center gap-2">
 				<span
 					class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground"
@@ -200,7 +228,7 @@
 		<div
 			role="status"
 			aria-live="polite"
-			class="obavijest border-b border-warning-border bg-warning-bg text-warning"
+			class="border-b border-warning-border bg-warning-bg text-warning"
 		>
 			<div class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-2 gap-y-1 px-4 py-2">
 				<p class="flex min-w-0 flex-1 items-center gap-2 text-sm font-semibold">
@@ -220,6 +248,7 @@
 			</div>
 		</div>
 	{/if}
+	</div>
 
 	<main class="aplikacija-odmak mx-auto w-full max-w-3xl px-4 py-5 pb-6 md:pb-10">
 		{@render children()}

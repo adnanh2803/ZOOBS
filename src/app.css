@@ -128,9 +128,6 @@
    tabs fixed under the header instead, so two bottom bars never stack. */
 .navigacija-preglednik {
 	display: block;
-	position: sticky;
-	top: 3.5rem;
-	z-index: 20;
 }
 .navigacija-aplikacija {
 	display: none;
@@ -144,13 +141,17 @@ html.aplikacija .navigacija-aplikacija {
 html.aplikacija .aplikacija-odmak {
 	padding-bottom: 6rem;
 }
-.obavijest {
-	position: sticky;
-	top: 3.5rem;
-	z-index: 15;
+/* The top bar slides away while scrolling down and returns on scroll up. */
+.vrh {
+	transition: transform 0.2s ease;
 }
-html:not(.aplikacija) .obavijest {
-	top: 7rem;
+.vrh.sakriven {
+	transform: translateY(-100%);
+}
+@media (prefers-reduced-motion: reduce) {
+	.vrh {
+		transition: none;
+	}
 }
 @media (min-width: 48rem) {
 	.navigacija-preglednik,
@@ -159,10 +160,6 @@ html:not(.aplikacija) .obavijest {
 	}
 	html.aplikacija .aplikacija-odmak {
 		padding-bottom: 2.5rem;
-	}
-	.obavijest,
-	html:not(.aplikacija) .obavijest {
-		top: 3.5rem;
 	}
 }
 @media (max-width: 47.99rem) {
