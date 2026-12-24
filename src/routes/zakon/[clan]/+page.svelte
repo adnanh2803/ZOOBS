@@ -3,7 +3,6 @@
 	import { Badge } from '$lib/components/ui/badge';
 	import { Button } from '$lib/components/ui/button';
 	import * as Card from '$lib/components/ui/card';
-	import Disclaimer from '$lib/components/Disclaimer.svelte';
 	import { podijeliTekst } from '$lib/zakon';
 	import { sacuvajZakonStranicu } from '$lib/offline';
 	import { ArrowLeft, ArrowRight, WifiOff } from '@lucide/svelte';
@@ -181,7 +180,6 @@
 
 	<Card.Root class="border-dashed">
 		<Card.Content class="space-y-1 p-4 text-xs text-muted-foreground">
-			<Disclaimer />
 			<p>
 				<a
 					class="text-primary underline"

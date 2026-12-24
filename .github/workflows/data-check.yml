@@ -21,5 +21,20 @@ jobs:
         run: node scripts/coverage.mjs
       - name: Validate data (quotes verbatim, ids unique, drafts flagged)
         run: node scripts/validate-data.mjs
+      - name: Cross-reference audit (citations, overlay, aliases, QA fixture)
+        run: node scripts/audit-data.mjs
       - name: Type check and build
         run: npm run check && npm run build
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Browser checks (police queries and app smoke tests)
+        run: |
+          node scripts/serve-build.mjs 4173 > /tmp/qa-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID' EXIT
+          for i in $(seq 1 30); do
+            curl -fsS http://localhost:4173/ >/dev/null && break
+            sleep 1
+          done
+          BASE_URL=http://localhost:4173 node scripts/tester-queries.mjs
+          BASE_URL=http://localhost:4173 node scripts/qa-smoke.mjs

@@ -22,8 +22,24 @@ npm run dev -- --host
 ```sh
 node scripts/validate-data.mjs   # quotes are verbatim, ids unique, nacrt flagged
 node scripts/coverage.mjs        # mapped vs. every tačka in the law (exit 1 if incomplete)
-node scripts/tester-queries.mjs  # police queries hit the right record (needs dev server)
+node scripts/audit-data.mjs      # citations, overlay, aliases, QA fixture
 ```
+
+## QA
+
+The full plan (automated gates, law review and device checklist) is in
+`docs/qa-checklist.md`; known findings are in `docs/qa-findings.md` and the
+draft records waiting for a lawyer's decision in `docs/qa-nacrt-review.md`.
+
+```sh
+npm run build
+node scripts/serve-build.mjs 4173 &
+BASE_URL=http://localhost:4173 node scripts/tester-queries.mjs  # golden police queries
+BASE_URL=http://localhost:4173 node scripts/qa-smoke.mjs        # browser smoke tests
+```
+
+Both browser scripts use Playwright (`npx playwright install chromium` once); CI
+runs them after build (`npx playwright install --with-deps chromium`).
 
 ## Build
 

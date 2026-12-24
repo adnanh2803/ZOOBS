@@ -4,7 +4,6 @@
 	import { Button } from '$lib/components/ui/button';
 	import * as Card from '$lib/components/ui/card';
 	import StatTile from '$lib/components/StatTile.svelte';
-	import Disclaimer from '$lib/components/Disclaimer.svelte';
 	import { podijeliCitat } from '$lib/zakon';
 	import { promijeniSacuvan, sacuvani } from '$lib/sacuvano';
 	import {
@@ -275,7 +274,6 @@
 			{/if}
 			<div class="space-y-1 border-t border-border pt-4 text-xs text-muted-foreground">
 				<p>Status: {v.status} · Izvor: {v.source_md}</p>
-				<Disclaimer />
 			</div>
 		</Card.Content>
 	</Card.Root>

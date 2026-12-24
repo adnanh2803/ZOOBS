@@ -1,0 +1,304 @@
+import { chromium } from 'playwright';
+
+// App smoke tests against the built site (scripts/serve-build.mjs).
+// Covers the routes, search deep links, offence and law pages, bookmarks,
+// theme persistence, navigation modes, the 404 page, scroll-hide top bar and
+// the offline PWA shell.
+const BASE = (process.env.BASE_URL ?? 'http://localhost:4173').replace(/\/$/, '');
+const launchOpts = process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {};
+const browser = await chromium.launch(launchOpts);
+
+let passed = 0;
+const failed = [];
+async function test(name, fn) {
+	try {
+		await fn();
+		passed++;
+		console.log('PASS', name);
+	} catch (e) {
+		failed.push(name);
+		console.log('FAIL', name, '::', e?.message ?? e);
+	}
+}
+const assert = (cond, msg) => {
+	if (!cond) throw new Error(msg);
+};
+
+async function open(page, path) {
+	const res = await page.goto(BASE + path, { waitUntil: 'load' });
+	await page.waitForSelector('main');
+	return res;
+}
+
+async function readResults(page) {
+	return page.evaluate(() => {
+		const p = [...document.querySelectorAll('main p')].find((el) =>
+			/^\d+ rezultata/.test(el.textContent.trim())
+		);
+		const count = p ? Number(p.textContent.trim().split(' ')[0]) : -1;
+		let first = null;
+		const ul = p?.nextElementSibling;
+		if (ul && ul.tagName === 'UL') {
+			const a = ul.querySelector('a[href*="/prekrsaj/"]');
+			first = a ? a.getAttribute('href').split('/').pop() : null;
+		}
+		return { count, first };
+	});
+}
+
+// --- Phone, browser mode ---------------------------------------------------
+const phone = await browser.newContext({ viewport: { width: 390, height: 844 } });
+const p = await phone.newPage();
+
+await test('home renders styled in browser mode with top tabs', async () => {
+	await open(p, '/');
+	assert((await p.title()).includes('Saobraćajni priručnik BiH'), 'page title');
+	await p.getByRole('heading', { level: 1, name: 'Brza pretraga prekršaja' }).waitFor();
+	const st = await p.evaluate(() => ({
+		bg: getComputedStyle(document.body).backgroundColor,
+		top: getComputedStyle(document.querySelector('.navigacija-preglednik')).display,
+		bottom: getComputedStyle(document.getElementById('safari-dolje')).display,
+		sw: document.documentElement.scrollWidth,
+		iw: innerWidth
+	}));
+	assert(st.bg !== 'rgba(0, 0, 0, 0)', 'stylesheet not applied');
+	assert(st.top === 'block', 'top tabs should show in browser');
+	assert(st.bottom === 'none', 'bottom bar should be hidden in browser');
+	assert(st.sw <= st.iw + 1, `horizontal overflow ${st.sw} > ${st.iw}`);
+});
+
+await test('search finds the expected record', async () => {
+	await open(p, '/');
+	await p.getByLabel('Pretraga prekršaja').fill('0.9 promila');
+	await p.waitForTimeout(120);
+	const r = await readResults(p);
+	assert(r.count === 1 && r.first === '235-1-26', `got ${r.count} / ${r.first}`);
+});
+
+await test('offence page shows fine, copy action and source link', async () => {
+	await open(p, '/prekrsaj/235-1-26');
+	const text = await p.locator('main').innerText();
+	assert(text.includes('100–300 KM'), 'fine amount missing');
+	assert(await p.getByRole('button', { name: 'Kopiraj za zapisnik' }).isVisible(), 'copy button');
+	assert((await p.locator('a[href*="/zakon/174"]').count()) > 0, 'norm link to član 174');
+	assert((await p.locator('a[href*="parlament.ba"]').count()) > 0, 'source link missing');
+});
+
+await test('bookmark toggle persists and can be removed', async () => {
+	await open(p, '/prekrsaj/235-1-26');
+	await p.locator('button[aria-label="Sačuvaj prekršaj"]').click();
+	await p.locator('button[aria-label="Ukloni prekršaj iz sačuvanih"]').waitFor();
+	await p.reload({ waitUntil: 'load' });
+	await p.waitForSelector('main');
+	assert(
+		(await p.locator('button[aria-label="Ukloni prekršaj iz sačuvanih"]').count()) === 1,
+		'bookmark lost after reload'
+	);
+	await open(p, '/');
+	await p.getByRole('heading', { name: 'Sačuvano' }).waitFor();
+	assert(
+		(await p.locator('a[href$="/prekrsaj/235-1-26"]').count()) > 0,
+		'bookmarked offence not in Sačuvano'
+	);
+	await p.locator('button[aria-label^="Ukloni"]').first().click();
+	await p.getByRole('heading', { name: 'Sačuvano' }).waitFor({ state: 'detached' });
+	await p.reload({ waitUntil: 'load' });
+	await p.waitForSelector('main');
+	assert(
+		(await p.getByRole('heading', { name: 'Sačuvano' }).count()) === 0,
+		'removed bookmark came back'
+	);
+});
+
+await test('theme toggle is remembered', async () => {
+	await open(p, '/');
+	const before = await p.evaluate(() => document.documentElement.classList.contains('dark'));
+	await p.locator('header button[aria-label*="temu"]').click();
+	await p.waitForTimeout(150);
+	const after = await p.evaluate(() => document.documentElement.classList.contains('dark'));
+	assert(before !== after, 'theme class did not change');
+	await p.reload({ waitUntil: 'load' });
+	await p.waitForSelector('main');
+	const reloaded = await p.evaluate(() => document.documentElement.classList.contains('dark'));
+	assert(reloaded === after, 'theme choice not persisted');
+	await p.locator('header button[aria-label*="temu"]').click();
+});
+
+await test('law browser searches and marks amendments', async () => {
+	await open(p, '/zakon');
+	await p.getByLabel('Pretraži tekst zakona').fill('saobracaj');
+	await p.waitForTimeout(150);
+	assert(
+		(await p.locator('main section ul li button').count()) > 0,
+		'law search returned no hits'
+	);
+	await p.locator('main section ul li button').first().click();
+	await p.waitForURL(/\/zakon\/\d+[a-z]?/);
+	await p.waitForSelector('main mark');
+	assert((await p.locator('main mark').count()) > 0, 'search hit not highlighted');
+
+	await open(p, '/zakon/235');
+	const text = await p.locator('main').innerText();
+	assert(text.includes('Član 235.'), 'article heading');
+	assert(text.includes('Izmijenjeno 35/2026'), '35/2026 badge missing');
+	assert(text.includes('Brisano 35/2026'), 'deleted paragraph badge missing');
+	assert((await p.locator('a[href$="/zakon/235a"]').count()) > 0, 'replacement link missing');
+});
+
+await test('secondary pages render', async () => {
+	await open(p, '/izmjene');
+	await p.getByRole('heading', { level: 1, name: 'Šta je promijenjeno?' }).waitFor();
+	await open(p, '/kategorije');
+	await p.getByRole('heading', { level: 1, name: 'Kategorije' }).waitFor();
+	await open(p, '/pokrivenost');
+	await p.getByRole('heading', { level: 1, name: 'Pokrivenost zakona' }).waitFor();
+	assert((await p.locator('main').innerText()).includes('266'), 'coverage count missing');
+});
+
+await test('unknown route shows the 404 page', async () => {
+	const res = await p.goto(`${BASE}/nepostojeca-stranica`, { waitUntil: 'load' });
+	assert(res?.status() === 404, `status ${res?.status()}`);
+	await p.getByText('Stranica nije pronađena').first().waitFor();
+	assert((await p.locator('a[href$="/"]').count()) > 0, 'no link back home');
+});
+
+await test('top bar hides on scroll down and returns on scroll up', async () => {
+	await open(p, '/');
+	await p.evaluate(() => window.scrollTo(0, 500));
+	await p.waitForTimeout(350);
+	assert(
+		await p.evaluate(() => document.getElementById('vrh').classList.contains('sakriven')),
+		'top bar did not hide'
+	);
+	await p.evaluate(() => window.scrollTo(0, 300));
+	await p.waitForTimeout(350);
+	assert(
+		!(await p.evaluate(() => document.getElementById('vrh').classList.contains('sakriven'))),
+		'top bar did not return'
+	);
+});
+
+await test('no horizontal overflow on main pages', async () => {
+	for (const path of [
+		'/',
+		'/prekrsaj/235-1-26',
+		'/zakon',
+		'/zakon/235',
+		'/kategorije',
+		'/pokrivenost',
+		'/izmjene'
+	]) {
+		await open(p, path);
+		const r = await p.evaluate(() => ({
+			sw: document.documentElement.scrollWidth,
+			iw: innerWidth
+		}));
+		assert(r.sw <= r.iw + 1, `${path}: overflow ${r.sw} > ${r.iw}`);
+	}
+});
+
+await phone.close();
+
+// --- Desktop ---------------------------------------------------------------
+const desktop = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+const d = await desktop.newPage();
+
+await test('desktop shows header navigation only', async () => {
+	await open(d, '/');
+	const st = await d.evaluate(() => ({
+		headNav: getComputedStyle(document.querySelector('header nav')).display,
+		top: getComputedStyle(document.querySelector('.navigacija-preglednik')).display,
+		bottom: getComputedStyle(document.getElementById('safari-dolje')).display,
+		sw: document.documentElement.scrollWidth,
+		iw: innerWidth
+	}));
+	assert(st.headNav === 'flex', 'header nav hidden');
+	assert(st.top === 'none' && st.bottom === 'none', 'phone nav shown on desktop');
+	assert(st.sw <= st.iw + 1, `horizontal overflow ${st.sw} > ${st.iw}`);
+	await d.locator('header nav a', { hasText: 'Kategorije' }).click();
+	await d.waitForURL('**/kategorije');
+	await d.getByRole('heading', { level: 1, name: 'Kategorije' }).waitFor();
+});
+
+await desktop.close();
+
+// --- Installed app (standalone) -------------------------------------------
+const standalone = await browser.newContext({ viewport: { width: 390, height: 844 } });
+await standalone.addInitScript(() => {
+	try {
+		Object.defineProperty(navigator, 'standalone', { get: () => true, configurable: true });
+	} catch {
+		// ignore
+	}
+});
+const s = await standalone.newPage();
+
+await test('installed app uses the fixed bottom tab bar', async () => {
+	await open(s, '/');
+	const st = await s.evaluate(() => {
+		const top = document.querySelector('.navigacija-preglednik');
+		const bottom = document.getElementById('safari-dolje');
+		const r = bottom.getBoundingClientRect();
+		return {
+			cls: document.documentElement.className,
+			top: getComputedStyle(top).display,
+			bottom: getComputedStyle(bottom).display,
+			pos: getComputedStyle(bottom).position,
+			bottomEdge: Math.round(r.bottom),
+			ih: innerHeight
+		};
+	});
+	assert(st.cls.includes('aplikacija'), 'standalone class missing');
+	assert(st.top === 'none', 'top tabs visible in installed app');
+	assert(st.bottom === 'block' && st.pos === 'fixed', 'bottom bar not fixed');
+	assert(Math.abs(st.bottomEdge - st.ih) <= 2, 'bottom bar not at screen bottom');
+	await s.locator('#safari-dolje a', { hasText: 'Zakon' }).click();
+	await s.waitForURL(/\/zakon$/);
+	await s.getByRole('heading', { level: 1 }).waitFor();
+});
+
+await standalone.close();
+
+// --- Offline PWA -----------------------------------------------------------
+const offline = await browser.newContext({ viewport: { width: 390, height: 844 } });
+const o = await offline.newPage();
+
+await test('visited law article opens offline', async () => {
+	await open(o, '/zakon/235');
+	const sw = await o.evaluate(() =>
+		Promise.race([
+			'serviceWorker' in navigator
+				? navigator.serviceWorker.ready.then((reg) => (reg.active ? 'ready' : 'no-active'))
+				: Promise.resolve('no-sw'),
+			new Promise((r) => setTimeout(() => r('timeout'), 15000))
+		])
+	);
+	assert(sw === 'ready', `service worker: ${sw}`);
+	await o.reload({ waitUntil: 'load' });
+	await o.waitForSelector('main');
+	for (let i = 0; i < 3; i++) {
+		if (await o.evaluate(() => !!navigator.serviceWorker.controller)) break;
+		await o.reload({ waitUntil: 'load' });
+		await o.waitForSelector('main');
+	}
+	assert(await o.evaluate(() => !!navigator.serviceWorker.controller), 'page not controlled by SW');
+	await o.waitForTimeout(700);
+	await offline.setOffline(true);
+	await o.reload({ waitUntil: 'domcontentloaded' });
+	await o.waitForSelector('main h1', { timeout: 10000 });
+	await o.getByText('Offline').first().waitFor({ timeout: 10000 });
+	const text = await o.locator('main').innerText();
+	assert(text.includes('Član 235.'), 'offline law text missing');
+	assert(text.includes('Offline'), 'offline indicator missing');
+	await offline.setOffline(false);
+});
+
+await offline.close();
+
+await browser.close();
+
+console.log(`\n${passed} smoke checks passed, ${failed.length} failed`);
+if (failed.length) {
+	console.log('Failed: ' + failed.join('; '));
+	process.exit(1);
+}
