@@ -14,6 +14,17 @@ mark fixed with the commit when solved.
       keeps the single site-wide note and source link.
 - [x] **UI**: unknown routes had no branded page. Added `src/routes/+error.svelte`
       ("Stranica nije pronađena" + link back to search); covered by smoke test.
+- [x] **Search (offence)**: diacritics were not folded, unlike the law search.
+      `saobracaj`, `pjesak`, `zeljeznicki prijelaz`, `vuca tereta`, `vozac bez
+      dozvole` returned 0 hits. Fixed in `9e3ff96`: `src/lib/tekst.ts` holds the
+      shared folding, offence search normalises both the query and every record
+      once, and golden queries cover the unaccented forms.
+- [x] **Search keywords**: everyday words that returned nothing now resolve
+      (`9e3ff96`): `stop` (stopping offences), `neregistrovano` →
+      neregistriran, `kamion` → teretno, `pola promila` / `dva promila` parsed
+      as numbers, `odbijanje alkotesta` and `vožnja pod uticajem alkohola`
+      rewritten to the law's wording, `željeznica` → željeznički, `mobitel` →
+      telefon. Golden queries pin the new counts.
 
 ## Open — usability / search quality
 
@@ -23,18 +34,6 @@ mark fixed with the commit when solved.
       The broken `povezano` links were removed by the data audit; a lawyer/reviewer
       should check the official text for the intended article and correct the
       prose. Severity: law/usability.
-- [ ] **Search (offence)**: diacritics are not folded, unlike the law search.
-      `saobracaj` returns 0 hits, `pjesak` 0, `zeljeznicki prijelaz` 0,
-      `vuca tereta` 0, `vozac bez dozvole` 0. Expected: same folding as
-      `normalizuj` in `src/lib/zakon.ts` so unaccented typing finds the record.
-      Severity: usability.
-- [ ] **Search keywords**: several everyday words return nothing: `stop` 0,
-      `neregistrovano` 0 (title uses "neregistriranog"), `kaciga` works but
-      `kacige`/`kočnice` not tested; `pola promila` / `dva promila` 0 (number
-      words not parsed); `odbijanje alkotesta` 0 (record text uses
-      "alkotestiranja"); `kamion` 0 (titles/keywords use "teretno vozilo").
-      Expected: add those synonyms to `keywords` or query aliases in
-      `src/lib/search.ts`. Severity: usability.
 - [ ] **Search ambiguity**: `0.5 promila` and `0.8 promila` return two records
       (`235-1-27` and `236-1-27`) because the law itself overlaps; both are
       `nacrt` and documented in `docs/qa-nacrt-review.md`. Not a bug to fix by
