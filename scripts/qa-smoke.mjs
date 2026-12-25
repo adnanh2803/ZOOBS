@@ -115,6 +115,11 @@ await test('search clear button empties the field', async () => {
 
 await test('category filter narrows and can be cleared', async () => {
 	await open(p, '/');
+	assert(
+		(await p.locator('main [role="group"] button').count()) === 0,
+		'filters should start collapsed'
+	);
+	await p.locator('main').getByRole('button', { name: 'Filteri' }).click();
 	const chip = p.locator('main [role="group"] button', { hasText: 'Alkohol' }).first();
 	await chip.click();
 	await p.waitForTimeout(120);

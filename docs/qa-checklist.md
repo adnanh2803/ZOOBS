@@ -53,9 +53,11 @@ Phone, Safari (browser tab):
 
 - [ ] Home loads styled (no unstyled flash after a deploy); tabs sit fixed under
       the header and hide when scrolling down, return on scroll up or at the top.
-- [ ] Search: input and clear button, diacritic-free and everyday-word queries
-      (`saobracaj`, `kamion`, `pola promila`), category and article filters with
-      "Očisti filtere", "Prikaži još", recent searches, empty-state suggestions
+- [ ] Search: input and clear button, info toggle for the explanation and
+      35/2026 link, collapsed "Filteri" panel (category chips, article select,
+      "Očisti filtere") with the active filter shown beside the result count,
+      diacritic-free and everyday-word queries (`saobracaj`, `kamion`,
+      `pola promila`), "Prikaži još", recent searches, empty-state suggestions
       and law-search link, deep links (`/?q=…`, `/?kat=…`, `/?clan=…`) and editing
       a deep-linked query.
 - [ ] Offence page: fine visible without zooming, copy buttons, norm links open
