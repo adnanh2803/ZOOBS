@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import { page } from '$app/state';
 	import { base } from '$app/paths';
 	import { Badge } from '$lib/components/ui/badge';
@@ -9,34 +10,42 @@
 	import EmptyState from '$lib/components/EmptyState.svelte';
 	import { Bookmark, History, Search, SearchX, X } from '@lucide/svelte';
 	import { searchViolations, violations } from '$lib/search';
+	import { podijeliTekst } from '$lib/tekst';
 	import { sacuvani, ukloniSacuvan } from '$lib/sacuvano';
 	import { skorePretrage, zapamtiPretragu, obrisiSkorePretrage } from '$lib/pretrage';
 	import { KATEGORIJE, type Violation } from '$lib/types';
 
 	const STRANICA = 25;
 	const MIN_UPIT = 2;
+	const PREDLOZI = ['brzina', 'alkohol', 'pojas', 'kaciga', 'mobitel', 'stop'];
 
 	let q = $state('');
 	let kat = $state('');
 	let clan = $state('');
 	let limit = $state(STRANICA);
+	let polje = $state<HTMLInputElement | null>(null);
 	// Deep links: detail "Povezano" chips and kategorije cards navigate to /?q= / ?kat=.
-	// Sync on URL change (same-route client nav reuses the component instance).
+	// Sync on URL change only (untrack keeps typing from being overwritten by the
+	// old URL value, and the same-route client nav reuses the component instance).
 	$effect(() => {
 		const uq = page.url.searchParams.get('q');
-		if (uq !== null && uq !== q) {
-			q = uq;
-			limit = STRANICA;
-		}
 		const uk = page.url.searchParams.get('kat');
-		if (uk !== null && uk !== kat) kat = uk;
 		const uc = page.url.searchParams.get('clan');
-		if (uc !== null && uc !== clan) clan = uc;
+		untrack(() => {
+			if (uq !== null && uq !== q) {
+				q = uq;
+				limit = STRANICA;
+			}
+			if (uk !== null && uk !== kat) kat = uk;
+			if (uc !== null && uc !== clan) clan = uc;
+		});
 	});
 	let results = $derived(
 		searchViolations(q, kat).filter((v) => (clan ? v.clan_broj === clan : true))
 	);
 	let shown = $derived(results.slice(0, limit));
+	let imaFilter = $derived(Boolean(kat || clan));
+	let upit = $derived(q.trim());
 
 	/** Bookmarked offences that still exist in the offence map. */
 	let sacuvane = $derived(
@@ -48,6 +57,9 @@
 	/** Sanction articles present in the data, for the filter row. */
 	const clanovi = [...new Set(violations.map((v) => v.clan_broj))];
 
+	/** Queries offered when nothing matched, minus the one already tried. */
+	let predlozi = $derived(PREDLOZI.filter((p) => p !== upit.toLowerCase()));
+
 	function zapisiPretragu(vrijednost = q) {
 		const upit = vrijednost.trim().replace(/\s+/g, ' ');
 		if (upit.length < MIN_UPIT) return;
@@ -58,6 +70,17 @@
 		q = upit;
 		limit = STRANICA;
 		zapamtiPretragu(upit);
+	}
+
+	function ocistiUpit() {
+		q = '';
+		limit = STRANICA;
+		polje?.focus();
+	}
+
+	function ocistiFiltere() {
+		kat = '';
+		clan = '';
 	}
 
 	// Remember a query after typing pauses, and immediately on Enter, blur or
@@ -138,14 +161,31 @@
 		/>
 		<Input
 			bind:value={q}
+			bind:ref={polje}
+			type="search"
+			enterkeyhint="search"
+			autocapitalize="off"
+			autocorrect="off"
+			spellcheck={false}
 			placeholder="Pretraga… npr. brzina, alkohol, pojas"
 			aria-label="Pretraga prekršaja"
-			class="h-12 pl-10"
+			class="pretraga-polje h-12 pr-12 pl-10"
 			onkeydown={(e) => {
 				if (e.key === 'Enter') zapisiPretragu();
 			}}
 			onblur={() => zapisiPretragu()}
 		/>
+		{#if q}
+			<Button
+				variant="ghost"
+				size="icon"
+				class="absolute top-1/2 right-1 -translate-y-1/2 text-muted-foreground"
+				onclick={ocistiUpit}
+				aria-label="Obriši pretragu"
+			>
+				<X aria-hidden="true" />
+			</Button>
+		{/if}
 	</div>
 
 	{#if !q.trim() && $skorePretrage.length}
@@ -183,34 +223,16 @@
 		</section>
 	{/if}
 
-	<div class="grid gap-3 sm:grid-cols-2">
-		<select
-			bind:value={kat}
-			aria-label="Filter po kategoriji"
-			class="h-12 w-full rounded-xl border border-input bg-card px-3 text-base text-foreground"
-		>
-			<option value="">Sve kategorije</option>
-			{#each KATEGORIJE as k}
-				<option value={k}>{k}</option>
-			{/each}
-		</select>
-		<select
-			bind:value={clan}
-			aria-label="Filter po članu sankcije"
-			class="h-12 w-full rounded-xl border border-input bg-card px-3 text-base text-foreground"
-		>
-			<option value="">Svi članovi</option>
-			{#each clanovi as c}
-				<option value={c}>Član {c}.</option>
-			{/each}
-		</select>
-	</div>
-
-	<div class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+	<div
+		class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1"
+		role="group"
+		aria-label="Filter po kategoriji"
+	>
 		<Button
 			size="sm"
 			variant={kat === '' ? 'default' : 'outline'}
 			class="h-11 shrink-0 rounded-full"
+			aria-pressed={kat === ''}
 			onclick={() => (kat = '')}
 		>
 			Sve
@@ -220,11 +242,36 @@
 				size="sm"
 				variant={kat === k ? 'default' : 'outline'}
 				class="h-11 shrink-0 rounded-full"
+				aria-pressed={kat === k}
 				onclick={() => (kat = kat === k ? '' : k)}
 			>
 				{k}
 			</Button>
 		{/each}
+	</div>
+
+	<div class="flex flex-wrap items-center gap-2">
+		<select
+			bind:value={clan}
+			aria-label="Filter po članu sankcije"
+			class="h-12 min-w-0 flex-1 rounded-xl border border-input bg-card px-3 text-base text-foreground sm:max-w-xs"
+		>
+			<option value="">Svi članovi</option>
+			{#each clanovi as c}
+				<option value={c}>Član {c}.</option>
+			{/each}
+		</select>
+		{#if imaFilter}
+			<Button
+				variant="ghost"
+				size="sm"
+				class="h-11 px-3 text-muted-foreground"
+				onclick={ocistiFiltere}
+			>
+				<X aria-hidden="true" />
+				Očisti filtere
+			</Button>
+		{/if}
 	</div>
 
 	<p class="text-sm text-muted-foreground">
@@ -252,7 +299,11 @@
 											: `${v.kazna_min}–${v.kazna_max} KM`}</span
 									>
 								</div>
-								<h2 class="mt-2 text-base font-semibold sm:text-lg">{v.naziv}</h2>
+								<h2 class="mt-2 text-base font-semibold sm:text-lg">
+									{#each podijeliTekst(v.naziv, q) as dio}{#if dio.pogodak}<mark
+												>{dio.tekst}</mark
+											>{:else}{dio.tekst}{/if}{/each}
+								</h2>
 								<p class="mt-0.5 text-sm text-muted-foreground">
 									{v.clan_norme} → {v.clan_sankcije} · {v.ucinilac}
 								</p>
@@ -282,7 +333,43 @@
 		<EmptyState
 			icon={SearchX}
 			title="Nema rezultata"
-			text="Pokušajte sa kraćim pojmom, npr. „brzina“, „174“ ili „235 tačka 6“."
-		/>
+			text={upit
+				? `Nema zapisa za „${upit}“. Pokušajte kraći pojam, drugi oblik riječi ili pretražite tekst zakona.`
+				: 'Nema zapisa uz ove filtere. Očistite filtere ili odaberite drugu kategoriju.'}
+		>
+			<div class="mt-3 flex flex-col items-center gap-2">
+				{#if imaFilter}
+					<Button variant="outline" class="h-11 rounded-full" onclick={ocistiFiltere}>
+						<X aria-hidden="true" />
+						Očisti filtere
+					</Button>
+				{/if}
+				{#if upit.length >= MIN_UPIT}
+					<Button
+						variant="outline"
+						href={`${base}/zakon?q=${encodeURIComponent(upit)}`}
+						class="h-auto min-h-11 rounded-full py-2 whitespace-normal"
+					>
+						<Search size={16} aria-hidden="true" />
+						Pretraži tekst zakona za „{upit}“
+					</Button>
+				{/if}
+				{#if predlozi.length}
+					<p class="mt-1 text-xs text-muted-foreground">Česte pretrage</p>
+					<div class="flex flex-wrap justify-center gap-2">
+						{#each predlozi as p}
+							<Button
+								variant="secondary"
+								size="sm"
+								class="h-11 rounded-full"
+								onclick={() => postaviPretragu(p)}
+							>
+								{p}
+							</Button>
+						{/each}
+					</div>
+				{/if}
+			</div>
+		</EmptyState>
 	{/if}
 </div>

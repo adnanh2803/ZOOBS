@@ -1,15 +1,17 @@
 <script lang="ts">
-	import type { Component } from 'svelte';
+	import type { Component, Snippet } from 'svelte';
 	import * as Card from '$lib/components/ui/card';
 
 	let {
 		icon: Ikona,
 		title,
-		text
+		text,
+		children
 	}: {
 		icon: Component<any>;
 		title: string;
 		text: string;
+		children?: Snippet;
 	} = $props();
 </script>
 
@@ -18,5 +20,6 @@
 		<Ikona size={28} class="text-muted-foreground" aria-hidden="true" />
 		<p class="font-semibold">{title}</p>
 		<p class="text-sm text-muted-foreground">{text}</p>
+		{@render children?.()}
 	</Card.Content>
 </Card.Root>

@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
+	import { page } from '$app/state';
 	import { base } from '$app/paths';
 	import { goto } from '$app/navigation';
 	import { Badge } from '$lib/components/ui/badge';
@@ -8,10 +10,25 @@
 	import PageHeader from '$lib/components/PageHeader.svelte';
 	import { podijeliTekst, pretraziZakon, zakon, nadjiClan } from '$lib/zakon';
 	import { sacuvajZakonStranicu } from '$lib/offline';
-	import { ArrowLeft, Search, WifiOff } from '@lucide/svelte';
+	import { ArrowLeft, Search, WifiOff, X } from '@lucide/svelte';
 
+	// The offence search hands a query over as /zakon?q=… when nothing matched.
+	// Read on the client (an effect never runs while the page is prerendered).
 	let upit = $state('');
+	let polje = $state<HTMLInputElement | null>(null);
 	let pogoci = $derived(pretraziZakon(upit));
+
+	$effect(() => {
+		const uq = page.url.searchParams.get('q');
+		untrack(() => {
+			if (uq !== null && uq !== upit) upit = uq;
+		});
+	});
+
+	function ocistiUpit() {
+		upit = '';
+		polje?.focus();
+	}
 
 	let online = $state(true);
 	$effect(() => {
@@ -65,11 +82,27 @@
 		/>
 		<Input
 			bind:value={upit}
+			bind:ref={polje}
 			type="search"
+			enterkeyhint="search"
+			autocapitalize="off"
+			autocorrect="off"
+			spellcheck={false}
 			placeholder="Pretraži tekst zakona… npr. saobracaj, sigurnosni pojas"
 			aria-label="Pretraži tekst zakona"
-			class="h-12 pl-10"
+			class="h-12 pr-12 pl-10"
 		/>
+		{#if upit}
+			<Button
+				variant="ghost"
+				size="icon"
+				class="absolute top-1/2 right-1 -translate-y-1/2 text-muted-foreground"
+				onclick={ocistiUpit}
+				aria-label="Obriši pretragu zakona"
+			>
+				<X aria-hidden="true" />
+			</Button>
+		{/if}
 	</div>
 
 	{#if upit.trim()}

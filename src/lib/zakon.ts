@@ -2,6 +2,9 @@ import podaci from './data/zakon.json';
 import overlayJson from '../../docs/zobs-2026-35-26-overlay.json';
 import { violations } from './data';
 import type { Violation } from './types';
+import { normalizuj, podijeliTekst } from './tekst';
+
+export { podijeliTekst, type DioTeksta } from './tekst';
 
 export interface ZakonIzmjenaStavka {
 	/** Index in `paragrafi`. */
@@ -240,63 +243,6 @@ export function susjedi(broj: string): { prethodni?: ZakonClan; sljedeci?: Zakon
 
 export function nadjiOdsjek(id: string | null): ZakonOdsjek | undefined {
 	return zakon.odsjeci.find((o) => o.id === id);
-}
-
-/** Bosnian diacritics folded to plain letters, so "saobracaj" finds "saobraćaj". */
-const BEZ_DIJAKRITIKA: Record<string, string> = {
-	č: 'c',
-	ć: 'c',
-	š: 's',
-	ž: 'z',
-	đ: 'd'
-};
-
-/** Lower-cased text with diacritics folded, plus a map back to the original index. */
-function normalizuj(tekst: string): { tekst: string; mapa: number[] } {
-	let out = '';
-	const mapa: number[] = [];
-	for (let i = 0; i < tekst.length; i++) {
-		const c = tekst[i].toLowerCase();
-		out += BEZ_DIJAKRITIKA[c] ?? c;
-		mapa.push(i);
-	}
-	return { tekst: out, mapa };
-}
-
-export interface DioTeksta {
-	tekst: string;
-	pogodak: boolean;
-}
-
-/**
- * Splits text into parts, marking every occurrence of the query's words
- * (case and diacritics ignored). Used to highlight a hit in the law text.
- */
-export function podijeliTekst(tekst: string, upit: string): DioTeksta[] {
-	const rijeci = normalizuj(upit.trim()).tekst.split(/\s+/).filter(Boolean);
-	if (rijeci.length === 0) return [{ tekst, pogodak: false }];
-
-	const norm = normalizuj(tekst);
-	const mark = new Array<boolean>(tekst.length).fill(false);
-	for (const r of rijeci) {
-		let od = 0;
-		for (;;) {
-			const at = norm.tekst.indexOf(r, od);
-			if (at === -1) break;
-			for (let k = at; k < at + r.length; k++) mark[norm.mapa[k]] = true;
-			od = at + r.length;
-		}
-	}
-
-	const dijelovi: DioTeksta[] = [];
-	let start = 0;
-	for (let i = 1; i <= tekst.length; i++) {
-		if (i === tekst.length || mark[i] !== mark[start]) {
-			dijelovi.push({ tekst: tekst.slice(start, i), pogodak: mark[start] });
-			start = i;
-		}
-	}
-	return dijelovi;
 }
 
 export interface ZakonPogodak {

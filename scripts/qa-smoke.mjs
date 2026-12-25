@@ -75,6 +75,81 @@ await test('search finds the expected record', async () => {
 	assert(r.count === 1 && r.first === '235-1-26', `got ${r.count} / ${r.first}`);
 });
 
+await test('search folds diacritics and synonyms', async () => {
+	await open(p, '/');
+	const input = p.getByLabel('Pretraga prekršaja');
+	for (const q of ['zeljeznicki prijelaz', 'željeznički prijelaz']) {
+		await input.fill(q);
+		await p.waitForTimeout(120);
+		const r = await readResults(p);
+		assert(r.count === 9 && r.first === '239-1-25', `${q}: got ${r.count} / ${r.first}`);
+	}
+	await input.fill('kamion');
+	await p.waitForTimeout(120);
+	assert((await readResults(p)).first === '233-1-3', 'kamion did not find teretno vozilo');
+	await input.fill('pola promila');
+	await p.waitForTimeout(120);
+	assert((await readResults(p)).count === 2, 'pola promila did not parse as 0.5');
+});
+
+await test('search clear button empties the field', async () => {
+	await open(p, '/');
+	const input = p.getByLabel('Pretraga prekršaja');
+	await input.fill('kaciga');
+	await p.waitForTimeout(120);
+	await p.getByRole('button', { name: 'Obriši pretragu' }).click();
+	await p.waitForTimeout(120);
+	assert((await input.inputValue()) === '', 'input not cleared');
+	assert((await readResults(p)).count === 266, 'full list not restored');
+	assert((await p.getByRole('button', { name: 'Obriši pretragu' }).count()) === 0, 'clear stayed');
+});
+
+await test('category filter narrows and can be cleared', async () => {
+	await open(p, '/');
+	await p.locator('main').getByRole('button', { name: 'Alkohol', exact: true }).click();
+	await p.waitForTimeout(120);
+	const r = await readResults(p);
+	assert(r.count === 13 && r.first === '233-1-17', `filtered got ${r.count} / ${r.first}`);
+	await p.locator('main').getByRole('button', { name: 'Očisti filtere' }).click();
+	await p.waitForTimeout(120);
+	assert((await readResults(p)).count === 266, 'filters not cleared');
+});
+
+await test('empty result offers suggestions and law search', async () => {
+	await open(p, '/');
+	const input = p.getByLabel('Pretraga prekršaja');
+	await input.fill('asdfgh');
+	await p.waitForTimeout(120);
+	await p.getByText('Nema rezultata').first().waitFor();
+	assert((await p.locator('a[href*="/zakon?q=asdfgh"]').count()) === 1, 'law search link missing');
+	await p.locator('main').getByRole('button', { name: 'stop', exact: true }).click();
+	await p.waitForTimeout(120);
+	assert((await input.inputValue()) === 'stop', 'suggestion did not fill the field');
+	const r = await readResults(p);
+	assert(r.count === 38 && r.first === '235-1-1', `suggestion got ${r.count} / ${r.first}`);
+});
+
+await test('deep-linked query can still be edited', async () => {
+	await open(p, '/?q=kaciga');
+	const input = p.getByLabel('Pretraga prekršaja');
+	await p.waitForFunction(
+		() => document.querySelector('input[aria-label="Pretraga prekršaja"]')?.value === 'kaciga'
+	);
+	await input.fill('pojas');
+	await p.waitForTimeout(120);
+	assert((await input.inputValue()) === 'pojas', 'typing was overwritten by the URL');
+	assert((await readResults(p)).count === 6, 'edited query results wrong');
+});
+
+await test('law search accepts a query in the address', async () => {
+	await open(p, '/zakon?q=pojas');
+	const input = p.getByLabel('Pretraži tekst zakona');
+	await p.waitForFunction(
+		() => document.querySelector('input[aria-label="Pretraži tekst zakona"]')?.value === 'pojas'
+	);
+	assert((await p.locator('main section ul li').count()) > 0, 'law query gave no hits');
+});
+
 await test('offence page shows fine, copy action and source link', async () => {
 	await open(p, '/prekrsaj/235-1-26');
 	const text = await p.locator('main').innerText();
