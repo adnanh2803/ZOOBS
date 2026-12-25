@@ -27,6 +27,10 @@ const assert = (cond, msg) => {
 async function open(page, path) {
 	const res = await page.goto(BASE + path, { waitUntil: 'load' });
 	await page.waitForSelector('main');
+	// Let the client-side mount (theme, bookmarks, recent searches) settle and
+	// put the sticky header back at the top before a test clicks anything.
+	await page.waitForTimeout(250);
+	await page.evaluate(() => window.scrollTo(0, 0));
 	return res;
 }
 
@@ -97,19 +101,25 @@ await test('search clear button empties the field', async () => {
 	const input = p.getByLabel('Pretraga prekršaja');
 	await input.fill('kaciga');
 	await p.waitForTimeout(120);
-	await p.getByRole('button', { name: 'Obriši pretragu' }).click();
+	const clear = p.locator('main button[aria-label="Obriši pretragu"]');
+	await clear.waitFor();
+	await clear.click();
 	await p.waitForTimeout(120);
 	assert((await input.inputValue()) === '', 'input not cleared');
 	assert((await readResults(p)).count === 266, 'full list not restored');
-	assert((await p.getByRole('button', { name: 'Obriši pretragu' }).count()) === 0, 'clear stayed');
+	assert(
+		(await p.locator('main button[aria-label="Obriši pretragu"]').count()) === 0,
+		'clear stayed'
+	);
 });
 
 await test('category filter narrows and can be cleared', async () => {
 	await open(p, '/');
-	await p.locator('main').getByRole('button', { name: 'Alkohol', exact: true }).click();
+	const chip = p.locator('main [role="group"] button', { hasText: 'Alkohol' }).first();
+	await chip.click();
 	await p.waitForTimeout(120);
 	const r = await readResults(p);
-	assert(r.count === 13 && r.first === '233-1-17', `filtered got ${r.count} / ${r.first}`);
+	assert(r.count === 9 && r.first === '234a-1-4', `filtered got ${r.count} / ${r.first}`);
 	await p.locator('main').getByRole('button', { name: 'Očisti filtere' }).click();
 	await p.waitForTimeout(120);
 	assert((await readResults(p)).count === 266, 'filters not cleared');

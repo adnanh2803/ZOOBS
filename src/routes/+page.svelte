@@ -179,7 +179,7 @@
 			<Button
 				variant="ghost"
 				size="icon"
-				class="absolute top-1/2 right-1 -translate-y-1/2 text-muted-foreground"
+				class="absolute top-1/2 right-1 z-10 -translate-y-1/2 text-muted-foreground"
 				onclick={ocistiUpit}
 				aria-label="Obriši pretragu"
 			>
