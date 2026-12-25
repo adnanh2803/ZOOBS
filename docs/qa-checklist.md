@@ -24,8 +24,8 @@ What each gate protects:
 | `coverage.mjs` | a tačka missing from the offence map, or a parser that silently finds fewer items |
 | `validate-data.mjs` | paraphrased quotes, duplicate ids, inconsistent `nacrt`/`needs_human`, non-numeric fines |
 | `audit-data.mjs` | citations to non-existent articles or paragraphs, malformed `povezano`, broken aliases, unknown categories/liable parties, broken overlay entries, fixture ids that no longer exist |
-| `tester-queries.mjs` | search regressions (dialect-free terms, numeric brackets, article and tačka queries) against the built site |
-| `qa-smoke.mjs` | broken routes, law links, bookmarks, theme persistence, header/bottom navigation modes, 404 page, scroll-hide top bar, offline PWA shell |
+| `tester-queries.mjs` | search regressions (dialect-free terms, diacritic-free and synonym queries, numeric brackets, article and tačka queries) against the built site |
+| `qa-smoke.mjs` | broken routes, search clear/filters/empty state/deep-link editing, law links and law `?q=`, bookmarks, recent searches, theme persistence, header/bottom navigation modes, 404 page, scroll-hide top bar, offline PWA shell |
 
 CI runs all of the above on every push (`.github/workflows/data-check.yml`).
 
@@ -53,8 +53,11 @@ Phone, Safari (browser tab):
 
 - [ ] Home loads styled (no unstyled flash after a deploy); tabs sit fixed under
       the header and hide when scrolling down, return on scroll up or at the top.
-- [ ] Search: input, category and article filters, "Prikaži još", deep links
-      (`/?q=…`, `/?kat=…`, `/?clan=…`), empty state.
+- [ ] Search: input and clear button, diacritic-free and everyday-word queries
+      (`saobracaj`, `kamion`, `pola promila`), category and article filters with
+      "Očisti filtere", "Prikaži još", recent searches, empty-state suggestions
+      and law-search link, deep links (`/?q=…`, `/?kat=…`, `/?clan=…`) and editing
+      a deep-linked query.
 - [ ] Offence page: fine visible without zooming, copy buttons, norm links open
       `/zakon/N#p-…`, bookmark toggle saved and removed.
 - [ ] Law tab: section list, article text, search hit opens the paragraph and
