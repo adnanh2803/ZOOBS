@@ -110,6 +110,34 @@ await test('bookmark toggle persists and can be removed', async () => {
 	);
 });
 
+await test('recent searches are remembered, rerun and cleared', async () => {
+	await open(p, '/');
+	await p.evaluate(() => localStorage.removeItem('zoobs-pretrage'));
+	await p.reload({ waitUntil: 'load' });
+	await p.waitForSelector('main');
+	const input = p.getByLabel('Pretraga prekršaja');
+	await input.fill('kaciga');
+	await input.press('Enter');
+	await input.fill('');
+	const chip = p
+		.locator('section[aria-labelledby="nedavne-pretrage-naslov"] button', { hasText: 'kaciga' })
+		.first();
+	await chip.waitFor();
+	await chip.click();
+	await p.waitForTimeout(150);
+	const r = await readResults(p);
+	assert(r.count === 3 && r.first === '237-1-15', `chip search got ${r.count} / ${r.first}`);
+	await input.fill('');
+	await p.getByRole('button', { name: 'Obriši nedavne pretrage' }).click();
+	await p.getByRole('heading', { name: 'Nedavne pretrage' }).waitFor({ state: 'detached' });
+	await p.reload({ waitUntil: 'load' });
+	await p.waitForSelector('main');
+	assert(
+		(await p.getByRole('heading', { name: 'Nedavne pretrage' }).count()) === 0,
+		'cleared searches came back'
+	);
+});
+
 await test('theme toggle is remembered', async () => {
 	await open(p, '/');
 	const before = await p.evaluate(() => document.documentElement.classList.contains('dark'));

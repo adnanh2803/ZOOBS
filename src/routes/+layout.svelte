@@ -18,6 +18,7 @@
 	} from '@lucide/svelte';
 	import { tamnaTema, primijeniTemu, ucitajTemu } from '$lib/tema';
 	import { ucitajSacuvane } from '$lib/sacuvano';
+	import { ucitajSkorePretrage } from '$lib/pretrage';
 
 	let { children } = $props();
 	let installEvt = $state<(Event & { prompt: () => Promise<void> }) | null>(null);
@@ -68,6 +69,7 @@
 	onMount(() => {
 		ucitajTemu();
 		ucitajSacuvane();
+		ucitajSkorePretrage();
 		const vrh = document.getElementById('vrh');
 		prethodniY = window.scrollY;
 		// Hide the top bar while scrolling down, bring it back on the first

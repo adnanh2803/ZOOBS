@@ -10,9 +10,11 @@
 	import { Bookmark, History, Search, SearchX, X } from '@lucide/svelte';
 	import { searchViolations, violations } from '$lib/search';
 	import { sacuvani, ukloniSacuvan } from '$lib/sacuvano';
+	import { skorePretrage, zapamtiPretragu, obrisiSkorePretrage } from '$lib/pretrage';
 	import { KATEGORIJE, type Violation } from '$lib/types';
 
 	const STRANICA = 25;
+	const MIN_UPIT = 2;
 
 	let q = $state('');
 	let kat = $state('');
@@ -45,6 +47,27 @@
 
 	/** Sanction articles present in the data, for the filter row. */
 	const clanovi = [...new Set(violations.map((v) => v.clan_broj))];
+
+	function zapisiPretragu(vrijednost = q) {
+		const upit = vrijednost.trim().replace(/\s+/g, ' ');
+		if (upit.length < MIN_UPIT) return;
+		zapamtiPretragu(upit);
+	}
+
+	function postaviPretragu(upit: string) {
+		q = upit;
+		limit = STRANICA;
+		zapamtiPretragu(upit);
+	}
+
+	// Remember a query after typing pauses, and immediately on Enter, blur or
+	// opening a result.
+	$effect(() => {
+		const upit = q.trim();
+		if (upit.length < MIN_UPIT) return;
+		const id = setTimeout(() => zapamtiPretragu(upit), 1200);
+		return () => clearTimeout(id);
+	});
 </script>
 
 <div class="space-y-4">
@@ -118,8 +141,47 @@
 			placeholder="Pretraga… npr. brzina, alkohol, pojas"
 			aria-label="Pretraga prekršaja"
 			class="h-12 pl-10"
+			onkeydown={(e) => {
+				if (e.key === 'Enter') zapisiPretragu();
+			}}
+			onblur={() => zapisiPretragu()}
 		/>
 	</div>
+
+	{#if !q.trim() && $skorePretrage.length}
+		<section class="space-y-2" aria-labelledby="nedavne-pretrage-naslov">
+			<div class="flex items-center justify-between gap-2">
+				<h2
+					id="nedavne-pretrage-naslov"
+					class="flex items-center gap-1.5 text-sm font-semibold text-muted-foreground"
+				>
+					<History size={16} aria-hidden="true" />
+					Nedavne pretrage
+				</h2>
+				<Button
+					variant="ghost"
+					size="sm"
+					class="h-11 px-3 text-muted-foreground"
+					onclick={obrisiSkorePretrage}
+					aria-label="Obriši nedavne pretrage"
+				>
+					Obriši
+				</Button>
+			</div>
+			<div class="flex flex-wrap gap-2">
+				{#each $skorePretrage as p}
+					<Button
+						variant="outline"
+						size="sm"
+						class="h-11 min-w-0 max-w-full rounded-full"
+						onclick={() => postaviPretragu(p)}
+					>
+						<span class="min-w-0 truncate">{p}</span>
+					</Button>
+				{/each}
+			</div>
+		</section>
+	{/if}
 
 	<div class="grid gap-3 sm:grid-cols-2">
 		<select
@@ -173,7 +235,11 @@
 		<ul class="grid gap-3">
 			{#each shown as v}
 				<li>
-					<a href={`${base}/prekrsaj/${v.id}`} class="block">
+					<a
+						href={`${base}/prekrsaj/${v.id}`}
+						class="block"
+						onclick={() => zapisiPretragu()}
+					>
 						<Card.Root class="transition-colors hover:ring-primary">
 							<Card.Content class="p-4">
 								<div class="flex items-center justify-between gap-2">
