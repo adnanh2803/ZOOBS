@@ -103,6 +103,21 @@ await test('search clear button empties the field', async () => {
 	await p.waitForTimeout(120);
 	const clear = p.locator('main button[aria-label="Obriši pretragu"]');
 	await clear.waitFor();
+	const dbg = await p.evaluate(() => {
+		const b = document.querySelector('main button[aria-label="Obriši pretragu"]');
+		const r = b.getBoundingClientRect();
+		const x = r.left + r.width / 2;
+		const y = r.top + r.height / 2;
+		const top = document.elementFromPoint(x, y);
+		return {
+			rect: { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) },
+			top: top ? `${top.tagName}[${top.getAttribute('aria-label') ?? ''}]` : null,
+			scrollY,
+			innerHeight,
+			innerWidth
+		};
+	});
+	console.log('CLEAR DEBUG', JSON.stringify(dbg));
 	await clear.click();
 	await p.waitForTimeout(120);
 	assert((await input.inputValue()) === '', 'input not cleared');
