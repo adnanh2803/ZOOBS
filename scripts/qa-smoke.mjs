@@ -40,13 +40,8 @@ async function readResults(page) {
 			/^\d+ rezultata/.test(el.textContent.trim())
 		);
 		const count = p ? Number(p.textContent.trim().split(' ')[0]) : -1;
-		let first = null;
-		const ul = p?.nextElementSibling;
-		if (ul && ul.tagName === 'UL') {
-			const a = ul.querySelector('a[href*="/prekrsaj/"]');
-			first = a ? a.getAttribute('href').split('/').pop() : null;
-		}
-		return { count, first };
+		const a = document.querySelector('ul#rezultati a[href*="/prekrsaj/"]');
+		return { count, first: a ? a.getAttribute('href').split('/').pop() : null };
 	});
 }
 

@@ -218,65 +218,69 @@
 	</div>
 
 	{#if !q.trim() && $skorePretrage.length}
-		<section class="space-y-1.5" aria-labelledby="nedavne-pretrage-naslov">
-			<div class="flex items-center justify-between gap-2">
-				<h2
-					id="nedavne-pretrage-naslov"
-					class="flex items-center gap-1.5 text-sm font-semibold text-muted-foreground"
-				>
-					<History size={16} aria-hidden="true" />
-					Nedavne pretrage
-				</h2>
-				<Button
-					variant="ghost"
-					size="sm"
-					class="h-11 px-3 text-muted-foreground"
-					onclick={obrisiSkorePretrage}
-					aria-label="Obriši nedavne pretrage"
-				>
-					Obriši
-				</Button>
-			</div>
-			<div class="flex flex-wrap gap-2">
-				{#each $skorePretrage as p}
-					<Button
-						variant="outline"
-						size="sm"
-						class="h-11 min-w-0 max-w-full rounded-full"
-						onclick={() => postaviPretragu(p)}
-					>
-						<span class="min-w-0 truncate">{p}</span>
-					</Button>
-				{/each}
-			</div>
-		</section>
-	{/if}
-
-	<div class="flex flex-wrap items-center gap-2">
-		<Button
-			variant={imaFilter ? 'secondary' : 'outline'}
-			size="sm"
-			class="h-11 rounded-xl"
-			onclick={() => (filteri = !filteri)}
-			aria-expanded={filteri}
+		<section
+			class="flex flex-wrap items-center gap-2"
+			aria-labelledby="nedavne-pretrage-naslov"
 		>
-			<SlidersHorizontal size={16} aria-hidden="true" />
-			Filteri
-			{#if brojFiltera}
-				<Badge variant="default" class="h-5 px-1.5 text-[11px]">{brojFiltera}</Badge>
-			{/if}
-		</Button>
-		{#if imaFilter}
+			<h2
+				id="nedavne-pretrage-naslov"
+				class="flex shrink-0 items-center gap-1 text-xs font-semibold text-muted-foreground"
+			>
+				<History size={14} aria-hidden="true" />
+				Nedavne pretrage
+			</h2>
+			{#each $skorePretrage as p}
+				<Button
+					variant="outline"
+					size="sm"
+					class="h-11 min-w-0 max-w-full rounded-full"
+					onclick={() => postaviPretragu(p)}
+				>
+					<span class="min-w-0 truncate">{p}</span>
+				</Button>
+			{/each}
 			<Button
 				variant="ghost"
 				size="sm"
 				class="h-11 px-3 text-muted-foreground"
-				onclick={ocistiFiltere}
+				onclick={obrisiSkorePretrage}
+				aria-label="Obriši nedavne pretrage"
 			>
-				<X aria-hidden="true" />
-				Očisti filtere
+				Obriši
 			</Button>
-		{/if}
+		</section>
+	{/if}
+
+	<div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+		<div class="flex flex-wrap items-center gap-2">
+			<Button
+				variant={imaFilter ? 'secondary' : 'outline'}
+				size="sm"
+				class="h-11 rounded-xl"
+				onclick={() => (filteri = !filteri)}
+				aria-expanded={filteri}
+			>
+				<SlidersHorizontal size={16} aria-hidden="true" />
+				Filteri
+				{#if brojFiltera}
+					<Badge variant="default" class="h-5 px-1.5 text-[11px]">{brojFiltera}</Badge>
+				{/if}
+			</Button>
+			{#if imaFilter}
+				<Button
+					variant="ghost"
+					size="sm"
+					class="h-11 px-3 text-muted-foreground"
+					onclick={ocistiFiltere}
+				>
+					<X aria-hidden="true" />
+					Očisti filtere
+				</Button>
+			{/if}
+		</div>
+		<p class="text-sm text-muted-foreground">
+			{results.length} rezultata{kat ? ` · ${kat}` : ''}{clan ? ` · član ${clan}.` : ''}
+		</p>
 	</div>
 
 	{#if filteri}
@@ -322,12 +326,8 @@
 		</Card.Root>
 	{/if}
 
-	<p class="text-sm text-muted-foreground">
-		{results.length} rezultata{kat ? ` · ${kat}` : ''}{clan ? ` · član ${clan}.` : ''}
-	</p>
-
 	{#if shown.length}
-		<ul class="grid gap-2">
+		<ul id="rezultati" class="grid gap-2">
 			{#each shown as v}
 				<li>
 					<a
