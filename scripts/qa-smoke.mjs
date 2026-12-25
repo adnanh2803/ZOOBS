@@ -109,16 +109,24 @@ await test('search clear button empties the field', async () => {
 		const x = r.left + r.width / 2;
 		const y = r.top + r.height / 2;
 		const top = document.elementFromPoint(x, y);
+		const cs = getComputedStyle(b);
 		return {
 			rect: { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) },
 			top: top ? `${top.tagName}[${top.getAttribute('aria-label') ?? ''}]` : null,
+			pos: cs.position,
+			z: cs.zIndex,
+			cls: b.className.toString().slice(0, 200),
 			scrollY,
 			innerHeight,
 			innerWidth
 		};
 	});
 	console.log('CLEAR DEBUG', JSON.stringify(dbg));
-	await clear.click();
+	try {
+		await clear.click({ timeout: 4000 });
+	} catch {
+		throw new Error('click intercepted: ' + JSON.stringify(dbg));
+	}
 	await p.waitForTimeout(120);
 	assert((await input.inputValue()) === '', 'input not cleared');
 	assert((await readResults(p)).count === 266, 'full list not restored');
