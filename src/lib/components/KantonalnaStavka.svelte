@@ -4,12 +4,18 @@
 	import { Button } from '$lib/components/ui/button';
 	import { findViolation } from '$lib/data';
 	import { izvorKantona, type KantonalnaStavka } from '$lib/kantoni';
+	import type { Violation } from '$lib/types';
 
 	let { stavka, kantonId }: { stavka: KantonalnaStavka; kantonId: string } = $props();
 
 	let izvor = $derived(izvorKantona(kantonId, stavka.izvor));
 	let prekrsaji = $derived(stavka.prekrsaji ?? []);
 	let clanovi = $derived(stavka.clanovi ?? []);
+	let povezani = $derived(
+		prekrsaji
+			.map((pid) => ({ pid, v: findViolation(pid) }))
+			.filter((x): x is { pid: string; v: Violation } => Boolean(x.v))
+	);
 	const iznos = (min: number, max: number) => (min === max ? `${min} KM` : `${min}–${max} KM`);
 </script>
 
@@ -52,23 +58,20 @@
 		{/if}
 	</div>
 
-	{#if prekrsaji.length || clanovi.length}
+	{#if povezani.length || clanovi.length}
 		<div class="flex flex-wrap items-center gap-2 pt-1">
-			{#each prekrsaji as pid}
-				{@const v = findViolation(pid)}
-				{#if v}
-					<Button
-						variant="outline"
-						size="sm"
-						href={`${base}/prekrsaj/${pid}`}
-						class="h-11 max-w-full rounded-full"
+			{#each povezani as p (p.pid)}
+				<Button
+					variant="outline"
+					size="sm"
+					href={`${base}/prekrsaj/${p.pid}`}
+					class="h-11 max-w-full rounded-full"
+				>
+					<span class="min-w-0 truncate">{p.v.naziv}</span>
+					<span class="shrink-0 text-xs text-muted-foreground tabular-nums"
+						>{iznos(p.v.kazna_min, p.v.kazna_max)}</span
 					>
-						<span class="min-w-0 truncate">{v.naziv}</span>
-						<span class="shrink-0 text-xs text-muted-foreground tabular-nums"
-							>{iznos(v.kazna_min, v.kazna_max)}</span
-						>
-					</Button>
-				{/if}
+				</Button>
 			{/each}
 			{#each clanovi as c}
 				<Button variant="secondary" size="sm" href={`${base}/zakon/${c}`} class="h-11 rounded-full">
