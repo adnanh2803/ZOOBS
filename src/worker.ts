@@ -1,4 +1,10 @@
 import { rangUpita } from './lib/search';
+import {
+	jeKanton,
+	nadjiKanton,
+	stavkeZaPrekrsaj,
+	type KantonalnaStavka
+} from './lib/kantoni';
 import type { Violation } from './lib/types';
 
 /**
@@ -37,10 +43,27 @@ Odgovaraš ISKLJUČIVO na osnovu zapisa iz priručnika koji su priloženi u poru
 4. Ako zapis ima oznaku Nacrt, upozori da je to nacrt i da treba provjeriti prije primjene.
 5. Ne računaj iznose koji nisu navedeni u zapisima (npr. zbir kazni, umanjenja).
 6. Piši na bosanskom jeziku, kratko i jasno: 2 do 4 rečenice, običan tekst bez Markdown naslova i lista. Kada zapis navodi kaznu, bodove ili zabranu, navedi ih.
-7. Ne pominji proces, modele ni da si AI osim ako korisnik to izričito pita.`;
+7. Ne pominji proces, modele ni da si AI osim ako korisnik to izričito pita.
+8. Ako su priloženi KANTONALNI ZAPISI, oni važe samo za navedeni kanton. Označi ih kao kantonalne ([K1], [K2]…) i reci da važe na području tog kantona; ne mijenjaju ZOBS kaznu i ne smiju se stapati s njome. Ako nema kantonalnih zapisa, kanton ne pominji.`;
 
 function iznos(min: number, max: number): string {
 	return min === max ? `${min} KM` : `${min}–${max} KM`;
+}
+
+/** One cantonal entry, as text the model may quote (labelled K1, K2, …). */
+function opisKantonalneStavke(s: KantonalnaStavka, redni: number, kantonNaziv: string): string {
+	const redovi = [
+		`[K${redni}] KANTONALNO (${kantonNaziv}) — ${s.naslov} (${s.odredba})`,
+		`Opis: ${s.opis}`,
+		`Citat: „${s.citat}“`
+	];
+	if (s.kazna) redovi.push(`Kantonalna kazna: ${iznos(s.kazna.min, s.kazna.max)} (${s.kazna.odredba})`);
+	if (s.status === 'nacrt') {
+		redovi.push(
+			`STATUS: NACRT — nije potvrđeno.${s.napomena_zakonodavca ? ` Napomena: ${s.napomena_zakonodavca}` : ''}`
+		);
+	}
+	return redovi.join('\n');
 }
 
 /** One matching record, as plain text the model may quote from. */
@@ -97,7 +120,7 @@ function tekstOdgovora(rezultat: unknown): string {
 	return typeof izbor === 'string' ? izbor : '';
 }
 
-async function odgovoriNaPitanje(env: Env, upit: string): Promise<Response> {
+async function odgovoriNaPitanje(env: Env, upit: string, kanton = ''): Promise<Response> {
 	// Retrieval happens in code with the app's own search (diacritics, synonyms,
 	// numeric brackets, article queries); the model never chooses the records.
 	const nadjeni = rangUpita(upit, NAJ_VISE_IZVORA);
@@ -105,13 +128,39 @@ async function odgovoriNaPitanje(env: Env, upit: string): Promise<Response> {
 	if (!env.AI) return json({ greska: GRESKA_NEDOSTUPNO }, 503);
 
 	const zapisi = nadjeni.map((v, i) => opisZapisa(v, i + 1)).join('\n\n');
+
+	// Cantonal entries only for the selected canton and only for the retrieved
+	// offences; they are labelled separately so the model cannot merge them with
+	// the state ZOBS fine.
+	const kantonNaziv = kanton ? (nadjiKanton(kanton)?.naziv ?? '') : '';
+	const kantonalne: KantonalnaStavka[] = [];
+	if (kanton) {
+		const vidjeni = new Set<string>();
+		for (const v of nadjeni) {
+			for (const s of stavkeZaPrekrsaj(kanton, v.id)) {
+				if (vidjeni.has(s.id)) continue;
+				vidjeni.add(s.id);
+				kantonalne.push(s);
+			}
+		}
+	}
+	const kantonalniDeo = kantonalne.length
+		? `\n\nKantonalni zapisi (važe samo za ${kantonNaziv}):\n\n${kantonalne
+				.map((s, i) => opisKantonalneStavke(s, i + 1, kantonNaziv))
+				.join('\n\n')}`
+		: '';
+
 	// The drafts are known here, so the warning is asked for explicitly rather
 	// than left to the model to notice in the record text.
 	const nacrti = nadjeni
 		.map((v, i) => (v.status === 'nacrt' ? `[${i + 1}]` : null))
 		.filter((x): x is string => x !== null);
-	const upozorenjeNacrt = nacrti.length
-		? `\n\nVAŽNO: ${nacrti.join(', ')} ${nacrti.length > 1 ? 'su označeni' : 'je označen'} kao NACRT (nije pravno potvrđeno). U odgovoru obavezno napomeni da je to nacrt i da ga treba provjeriti prije primjene.`
+	const nacrtiK = kantonalne
+		.map((s, i) => (s.status === 'nacrt' ? `[K${i + 1}]` : null))
+		.filter((x): x is string => x !== null);
+	const sviNacrti = [...nacrti, ...nacrtiK];
+	const upozorenjeNacrt = sviNacrti.length
+		? `\n\nVAŽNO: ${sviNacrti.join(', ')} ${sviNacrti.length > 1 ? 'su označeni' : 'je označen'} kao NACRT (nije pravno potvrđeno). U odgovoru obavezno napomeni da je to nacrt i da ga treba provjeriti prije primjene.`
 		: '';
 	try {
 		const rezultat = await env.AI.run(MODEL, {
@@ -119,7 +168,7 @@ async function odgovoriNaPitanje(env: Env, upit: string): Promise<Response> {
 				{ role: 'system', content: UPUTSTVO },
 				{
 					role: 'user',
-					content: `Pitanje: ${upit}\n\nZapisi iz priručnika:\n\n${zapisi}${upozorenjeNacrt}`
+					content: `Pitanje: ${upit}\n\nZapisi iz priručnika:\n\n${zapisi}${kantonalniDeo}${upozorenjeNacrt}`
 				}
 			],
 			temperature: 0.2,
@@ -127,6 +176,14 @@ async function odgovoriNaPitanje(env: Env, upit: string): Promise<Response> {
 		});
 		const odgovor = tekstOdgovora(rezultat).trim();
 		if (!odgovor) return json({ greska: GRESKA_NEDOSTUPNO }, 503);
+		if (kantonalne.length) {
+			return json({
+				odgovor,
+				izvori: nadjeni.map((v) => v.id),
+				kanton,
+				kantonalniIzvori: kantonalne.map((s) => ({ id: s.id, naslov: s.naslov }))
+			});
+		}
 		return json({ odgovor, izvori: nadjeni.map((v) => v.id) });
 	} catch {
 		// Quota spent, model unavailable or a network error at the binding.
@@ -151,10 +208,14 @@ export default {
 							.trim()
 							.replace(/\s+/g, ' ')
 					: '';
+			const kanton =
+				tijelo && typeof tijelo === 'object' && 'kanton' in tijelo
+					? String((tijelo as { kanton: unknown }).kanton ?? '')
+					: '';
 			if (upit.length < MIN_UPIT || upit.length > MAX_UPIT) {
 				return json({ greska: 'neispravan_upit' }, 400);
 			}
-			return odgovoriNaPitanje(env, upit);
+			return odgovoriNaPitanje(env, upit, jeKanton(kanton) ? kanton : '');
 		}
 		if (url.pathname.startsWith('/api/')) return json({ greska: 'nepoznato' }, 404);
 		return env.ASSETS.fetch(request);

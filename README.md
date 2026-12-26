@@ -21,9 +21,33 @@ npm run dev -- --host
 
 ```sh
 node scripts/validate-data.mjs   # quotes are verbatim, ids unique, nacrt flagged
+node scripts/validate-kantoni.mjs # cantonal quotes verbatim in docs/kantoni, links exist
 node scripts/coverage.mjs        # mapped vs. every tačka in the law (exit 1 if incomplete)
 node scripts/audit-data.mjs      # citations, overlay, aliases, QA fixture
 ```
+
+## Kantonalni priručnici
+
+The header has a **Kanton** selector with the 10 cantons of the Federation of
+BiH. Choosing one layers that canton's regulations on top of the ZOBS handbook
+without changing the state law:
+
+- `/kantoni` lists all cantons and their handbook pages; `/kantoni/<kanton>`
+  shows that canton's entries, official sources and gazette reference.
+- On `/prekrsaj/<id>` and `/zakon/<član>` the selected canton's entries appear
+  in a separate **"Kantonalno"** card with their own quote, official source link
+  and `Nacrt` badge when a draft. ZOBS text and fines stay untouched.
+- The search page shows matching cantonal entries in a separate section and marks
+  ZOBS results that have a cantonal entry.
+- "Pitaj" includes the selected canton's entries for the retrieved offences as a
+  separate `KANTONALNO` block and returns them as cantonal source links.
+
+Kanton Sarajevo is the first canton entered: *Zakon o uređenju saobraćaja na
+području Kantona Sarajevo* (Sl. novine KS 30/17, 46/17, 1/22), official PDFs in
+`docs/source/kantoni/ks/`, quoted articles in `docs/kantoni/ks/zousks.md`, data in
+`src/lib/data/kantoni/ks.json`. The other nine cantons appear in the selector as
+"nema unosa" until sources are added. See `docs/kantoni/README.md` for the rules
+and the steps to add a canton.
 
 ## AI answers ("Pitaj")
 

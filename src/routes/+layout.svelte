@@ -10,6 +10,7 @@
 		ChartColumn,
 		Download,
 		LayoutGrid,
+		MapPin,
 		Moon,
 		RefreshCw,
 		Search,
@@ -19,11 +20,16 @@
 	import { tamnaTema, primijeniTemu, ucitajTemu } from '$lib/tema';
 	import { ucitajSacuvane } from '$lib/sacuvano';
 	import { ucitajSkorePretrage } from '$lib/pretrage';
+	import KantonSheet from '$lib/components/KantonSheet.svelte';
+	import { nadjiKanton } from '$lib/kantoni';
+	import { odabraniKanton, ucitajKanton } from '$lib/kantonskiIzbor';
 
 	let { children } = $props();
 	let installEvt = $state<(Event & { prompt: () => Promise<void> }) | null>(null);
 	let novaVerzija = $state(false);
 	let osvjezava = $state(false);
+	let kantonOtvoren = $state(false);
+	let izabraniKanton = $derived(nadjiKanton($odabraniKanton));
 	let azurirajSW: ((reloadPage?: boolean) => Promise<void>) | undefined;
 	let swRegistracija: ServiceWorkerRegistration | undefined;
 	let prethodniY = 0;
@@ -70,6 +76,7 @@
 		ucitajTemu();
 		ucitajSacuvane();
 		ucitajSkorePretrage();
+		ucitajKanton();
 		const vrh = document.getElementById('vrh');
 		prethodniY = window.scrollY;
 		// Hide the top bar while scrolling down, bring it back on the first
@@ -187,20 +194,33 @@
 				{/each}
 			</nav>
 
-			<Button
-				variant="ghost"
-				size="icon"
-				class="ml-auto md:ml-0"
-				onclick={() => primijeniTemu(!$tamnaTema)}
-				aria-pressed={$tamnaTema}
-				aria-label={$tamnaTema ? 'Prebaci na svijetlu temu' : 'Prebaci na tamnu temu'}
-			>
-				{#if $tamnaTema}
-					<Sun aria-hidden="true" />
-				{:else}
-					<Moon aria-hidden="true" />
-				{/if}
-			</Button>
+			<div class="ml-auto flex shrink-0 items-center gap-1 md:ml-0">
+				<Button
+					variant="outline"
+					size="sm"
+					class="h-11 shrink-0 gap-1 px-2"
+					onclick={() => (kantonOtvoren = true)}
+					aria-label={izabraniKanton
+						? `Odaberi kanton (${izabraniKanton.naziv})`
+						: 'Odaberi kanton'}
+				>
+					<MapPin size={16} aria-hidden="true" />
+					{izabraniKanton ? izabraniKanton.kratica : 'BiH'}
+				</Button>
+				<Button
+					variant="ghost"
+					size="icon"
+					onclick={() => primijeniTemu(!$tamnaTema)}
+					aria-pressed={$tamnaTema}
+					aria-label={$tamnaTema ? 'Prebaci na svijetlu temu' : 'Prebaci na tamnu temu'}
+				>
+					{#if $tamnaTema}
+						<Sun aria-hidden="true" />
+					{:else}
+						<Moon aria-hidden="true" />
+					{/if}
+				</Button>
+			</div>
 		</div>
 	</header>
 
@@ -303,4 +323,6 @@
 			{/each}
 		</div>
 	</nav>
+
+	<KantonSheet bind:otvoren={kantonOtvoren} />
 </div>

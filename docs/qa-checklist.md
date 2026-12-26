@@ -9,6 +9,7 @@ against the source, never against a screenshot (see `AGENTS.md`).
 node scripts/split-law.mjs                        # docs/zobs-2024.md -> src/lib/data/zakon.json
 node scripts/coverage.mjs                         # every tačka of čl. 232–239 is mapped
 node scripts/validate-data.mjs                    # verbatim quotes, ids, nacrt flags, numeric fines
+node scripts/validate-kantoni.mjs                 # cantonal quotes verbatim, links exist, drafts flagged
 node scripts/audit-data.mjs                       # cross-references, overlay, aliases, QA fixture
 npm run check && npm run build
 node scripts/serve-build.mjs 4173 &               # serve the built site
@@ -23,9 +24,10 @@ What each gate protects:
 | `split-law.mjs` | drift between the frozen law markdown and the law browser data |
 | `coverage.mjs` | a tačka missing from the offence map, or a parser that silently finds fewer items |
 | `validate-data.mjs` | paraphrased quotes, duplicate ids, inconsistent `nacrt`/`needs_human`, non-numeric fines |
+| `validate-kantoni.mjs` | cantonal quotes not found verbatim in `docs/kantoni/<kanton>/*.md`, unknown cantons/sources, broken ZOBS links, non-https source URLs, inconsistent `nacrt`/`needs_human` |
 | `audit-data.mjs` | citations to non-existent articles or paragraphs, malformed `povezano`, broken aliases, unknown categories/liable parties, broken overlay entries, fixture ids that no longer exist |
 | `tester-queries.mjs` | search regressions (dialect-free terms, diacritic-free and synonym queries, numeric brackets, article and tačka queries) against the built site |
-| `qa-smoke.mjs` | broken routes, search clear/filters/empty state/deep-link editing, law links and law `?q=`, bookmarks, recent searches, theme persistence, header/bottom navigation modes, 404 page, scroll-hide top bar, offline PWA shell, AI sheet (answer with source cards, no-data fallback, 503 message, Escape, 390 px fit — `/api/pitaj` mocked) |
+| `qa-smoke.mjs` | broken routes, search clear/filters/empty state/deep-link editing, law links and law `?q=`, bookmarks, recent searches, theme persistence, header/bottom navigation modes, 404 page, scroll-hide top bar, offline PWA shell, AI sheet (answer with source cards, no-data fallback, 503 message, Escape, 390 px fit — `/api/pitaj` mocked), Kanton selector (selection persisted and cleared, cantonal cards on offence and law article pages, cantonal search section, handbook pages, empty canton state) |
 
 CI runs all of the above on every push (`.github/workflows/data-check.yml`).
 
@@ -62,6 +64,13 @@ Phone, Safari (browser tab):
       a deep-linked query.
 - [ ] Offence page: fine visible without zooming, copy buttons, norm links open
       `/zakon/N#p-…`, bookmark toggle saved and removed.
+- [ ] Kanton selector (header button showing `BiH` or the canton code): opens the
+      10-canton sheet, selection is remembered after reload, `BiH`/short code and
+      `/kantoni` reflect it; a selected canton adds a separate "Kantonalno" card on
+      a linked offence page and law article page, with its own quote, official
+      source link and fine; ZOBS fine and "Pravna osnova" are unchanged; clearing
+      the canton removes the cards. `/kantoni` lists 10 cantons; `/kantoni/ks`
+      shows sources and entries; cantons without data say "Nema unesenih propisa".
 - [ ] Pitaj AI (only on the published Cloudflare app, `zoobs…workers.dev`):
       button under the search field opens the sheet prefilled with the search
       text; an in-scope question returns a short answer whose source cards open

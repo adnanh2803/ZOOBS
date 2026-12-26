@@ -1,0 +1,309 @@
+{
+	"kanton": "ks",
+	"izvori": [
+		{
+			"id": "ks-zousks",
+			"naslov": "Zakon o uređenju saobraćaja na području Kantona Sarajevo",
+			"vrsta": "zakon",
+			"glasnik": "Službene novine Kantona Sarajevo 30/17, 46/17, 1/22",
+			"url": "https://ms.ks.gov.ba/node/1434",
+			"dokument": "docs/kantoni/ks/zousks.md"
+		}
+	],
+	"stavke": [
+		{
+			"id": "ks-zousks-29-1",
+			"izvor": "ks-zousks",
+			"odredba": "Član 29. stav (1)",
+			"naslov": "Glasna muzika i slušalice u vozilu",
+			"opis": "Vozač ne smije slušati audio uređaj tako glasno da ne čuje druge učesnike, niti nositi slušalice na oba uha.",
+			"citat": "Vozaču motornog vozila za vrijeme vožnje nije dozvoljeno da u vozilu uključi audio - video uređaj, tako glasno, da ne može da čuje signale ostalih učesnika u saobraćaju, niti mu je dozvoljeno da upotrebljava slušalice za slušanje audio uređaja na oba uha.",
+			"vrsta": "pravilo",
+			"kazna": {
+				"min": 50,
+				"max": 250,
+				"odredba": "Član 105. stav (1) tačka a)",
+				"citat": "Novčanom kaznom u iznosu od 50 KM do 250 KM kaznit će se za prekršaj fizičko lice- vozač vozila ako:"
+			},
+			"prekrsaji": [],
+			"clanovi": [],
+			"status": "potvrđeno"
+		},
+		{
+			"id": "ks-zousks-29-2",
+			"izvor": "ks-zousks",
+			"odredba": "Član 29. stav (2)",
+			"naslov": "Uređaji za ometanje rada radara",
+			"opis": "Zabranjen je uređaj za ometanje rada radara u vozilu i na njegovim spoljašnjim dijelovima, uključujući registarske tablice. Kantonalni dodatak uz ZOBS čl. 33a.",
+			"citat": "U motornom vozilu, kao i na spoljašnjim dijelovima motornog vozila (registarske tablice i sl.) ne smiju se nalaziti i koristiti uređaji, niti bilo kakvi drugi predmeti kojima se može ometati rad uređaja za mjerenje brzine kretanja motornog vozila, odnosno drugih uređaja namijenjenih za dokumentovanje prekršaja.",
+			"vrsta": "pravilo",
+			"kazna": {
+				"min": 50,
+				"max": 250,
+				"odredba": "Član 105. stav (1) tačka a)",
+				"citat": "Novčanom kaznom u iznosu od 50 KM do 250 KM kaznit će se za prekršaj fizičko lice- vozač vozila ako:"
+			},
+			"prekrsaji": ["235a-1-2", "236-1-3a"],
+			"clanovi": ["33a"],
+			"status": "potvrđeno"
+		},
+		{
+			"id": "ks-zousks-33-1",
+			"izvor": "ks-zousks",
+			"odredba": "Član 33. stav (1)",
+			"naslov": "Radnja vozilom bez prethodne provjere sigurnosti",
+			"opis": "Prije pomjeranja vozila, promjene trake, preticanja, skretanja, polukružnog okretanja ili uključivanja u saobraćaj vozač se mora uvjeriti da to može učiniti bez opasnosti.",
+			"citat": "Vozač koji namjerava da obavi neku radnju vozilom na putu (pomjeranje vozila udesno ili ulijevo, mijenjanje saobraćajne trake, preticanje, obilaženje, zaustavljanje, skretanje udesno ili ulijevo, polukružno okretanje, vožnja unazad i sl.) ili vozilo uključiti u saobraćaj, smije da počne takvu radnju samo ako se prethodno uvjerio da to može učiniti bez opasnosti za druge učesnike u saobraćaju ili imovinu, vodeći pri tome računa o položaju vozila, pravcu i brzini kretanja.",
+			"vrsta": "pravilo",
+			"kazna": {
+				"min": 50,
+				"max": 250,
+				"odredba": "Član 105. stav (1) tačka e)",
+				"citat": "Novčanom kaznom u iznosu od 50 KM do 250 KM kaznit će se za prekršaj fizičko lice- vozač vozila ako:"
+			},
+			"prekrsaji": ["236-1-4"],
+			"clanovi": ["36"],
+			"status": "potvrđeno"
+		},
+		{
+			"id": "ks-zousks-35-3",
+			"izvor": "ks-zousks",
+			"odredba": "Član 35. stav (3)",
+			"naslov": "Pješak na kolovozu pod uticajem alkohola",
+			"opis": "Kanton Sarajevo zabranjuje kretanje pješaka kolovozom ako je pod dejstvom alkohola, utvrđeno iznad 0,8 g/kg ili stručnim pregledom.",
+			"citat": "Po kolovozu je zabranjeno kretanje pješaka ako je pod dejstvom alkohola.",
+			"vrsta": "pravilo",
+			"kazna": {
+				"min": 50,
+				"max": 250,
+				"odredba": "Član 105. stav (1) tačka f)",
+				"citat": "Novčanom kaznom u iznosu od 50 KM do 250 KM kaznit će se za prekršaj fizičko lice- vozač vozila ako:"
+			},
+			"prekrsaji": [],
+			"clanovi": [],
+			"status": "potvrđeno"
+		},
+		{
+			"id": "ks-zousks-35-5",
+			"izvor": "ks-zousks",
+			"odredba": "Član 35. stav (5)",
+			"naslov": "Pješak ne smije koristiti telefon ni slušalice",
+			"opis": "Za vrijeme kretanja kolovozom, prelaska kolovoza i prelaska obilježenog pješačkog prelaza pješak ne smije koristiti mobilni telefon niti imati slušalice u oba uha.",
+			"citat": "Za vrijeme kretanja kolovozom, prelaska preko kolovoza i prelaska preko obilježenog pješačkog prelaza pješak ne smije da koristi mobilni telefon niti da ima slušalice u oba uha.",
+			"vrsta": "pravilo",
+			"kazna": {
+				"min": 50,
+				"max": 250,
+				"odredba": "Član 105. stav (1) tačka f)",
+				"citat": "Novčanom kaznom u iznosu od 50 KM do 250 KM kaznit će se za prekršaj fizičko lice- vozač vozila ako:"
+			},
+			"prekrsaji": ["238-1-28a"],
+			"clanovi": ["108"],
+			"status": "potvrđeno"
+		},
+		{
+			"id": "ks-zousks-37-5",
+			"izvor": "ks-zousks",
+			"odredba": "Član 37. stav (5)",
+			"naslov": "Bicikli i mopedi ne smiju na pješačke površine",
+			"opis": "Zabranjeno je kretanje bicikala, mopeda i električnih balansirajućih prijevoznih sredstava površinama namijenjenim za pješake.",
+			"citat": "Zabranjuje se kretanje bicikala, mopeda i električnih balansirajućih prijevoznih sredstava na površinama koje su namijenjene za kretanje pješaka.",
+			"vrsta": "pravilo",
+			"kazna": {
+				"min": 50,
+				"max": 250,
+				"odredba": "Član 105. stav (1) tačka h)",
+				"citat": "Novčanom kaznom u iznosu od 50 KM do 250 KM kaznit će se za prekršaj fizičko lice- vozač vozila ako:"
+			},
+			"prekrsaji": ["238-1-21"],
+			"clanovi": ["99"],
+			"status": "potvrđeno"
+		},
+		{
+			"id": "ks-zousks-39-4",
+			"izvor": "ks-zousks",
+			"odredba": "Član 39. stav (4)",
+			"naslov": "Biciklističke staze i trake — dozvoljeno kretanje",
+			"opis": "Biciklističkim stazama i trakama dozvoljeno je kretanje bicikala, mopeda na sopstveni pogon i električnih balansirajućih prijevoznih sredstava.",
+			"citat": "Biciklističkim stazama i biciklističkim trakama dozvoljeno je kretanje bicikala, mopeda ukoliko je pokretan snagom vozača i električnih balansirajućih prijevoznih sredstava.",
+			"vrsta": "pravilo",
+			"kazna": {
+				"min": 50,
+				"max": 250,
+				"odredba": "Član 105. stav (1) tačka i)",
+				"citat": "Novčanom kaznom u iznosu od 50 KM do 250 KM kaznit će se za prekršaj fizičko lice- vozač vozila ako:"
+			},
+			"prekrsaji": ["238-1-21"],
+			"clanovi": ["99"],
+			"status": "potvrđeno"
+		},
+		{
+			"id": "ks-zousks-43-3",
+			"izvor": "ks-zousks",
+			"odredba": "Član 43. stav (3)",
+			"naslov": "Pješačka zona — brzina hoda pješaka",
+			"opis": "U pješačkoj zoni vozilo se ne smije kretati brže od brzine hoda pješaka.",
+			"citat": "Brzina kretanja vozila u pješačkoj zoni ne smije biti veća od brzine hoda pješaka.",
+			"vrsta": "pravilo",
+			"kazna": {
+				"min": 50,
+				"max": 250,
+				"odredba": "Član 105. stav (1) tačka l)",
+				"citat": "Novčanom kaznom u iznosu od 50 KM do 250 KM kaznit će se za prekršaj fizičko lice- vozač vozila ako:"
+			},
+			"prekrsaji": [],
+			"clanovi": [],
+			"status": "potvrđeno"
+		},
+		{
+			"id": "ks-zousks-59-1",
+			"izvor": "ks-zousks",
+			"odredba": "Član 59. stav (1)",
+			"naslov": "Životinje na cesti bez nadzora",
+			"opis": "Zabranjeno je ostavljati životinje na cesti bez nadzora, kao i hraniti, zadržavati ili prikupljati životinje na javnim cestama.",
+			"citat": "Zabranjeno je ostavljanje životinja na cesti bez nadzora, kao i hranjenje, zadržavanje ili prikupljanje životinja na javnim cestama.",
+			"vrsta": "pravilo",
+			"kazna": {
+				"min": 50,
+				"max": 250,
+				"odredba": "Član 105. stav (1) tačka s)",
+				"citat": "Novčanom kaznom u iznosu od 50 KM do 250 KM kaznit će se za prekršaj fizičko lice- vozač vozila ako:"
+			},
+			"prekrsaji": ["236-1-14"],
+			"clanovi": ["104"],
+			"status": "potvrđeno"
+		},
+		{
+			"id": "ks-zousks-68-1",
+			"izvor": "ks-zousks",
+			"odredba": "Član 68. stav (1)",
+			"naslov": "Zabrana kretanja motornih sanki",
+			"opis": "Motorne sanke u privatnom i pravnom vlasništvu ne smiju se kretati javnom cestom ni pješačkim površinama, osim službenih sanki ski centara i hitnih službi.",
+			"citat": "Zabranjeno je kretanje motornim sankama u vlasništvu fizičkih i pravnih lica po javnoj cesti i površinama namijenjenim za kretanje pješaka, osim službenim motornim sankama u službi ski centra i službi za hitne intervencije.",
+			"vrsta": "pravilo",
+			"kazna": {
+				"min": 50,
+				"max": 250,
+				"odredba": "Član 105. stav (1) tačka ee)",
+				"citat": "Novčanom kaznom u iznosu od 50 KM do 250 KM kaznit će se za prekršaj fizičko lice- vozač vozila ako:"
+			},
+			"prekrsaji": [],
+			"clanovi": [],
+			"status": "potvrđeno"
+		},
+		{
+			"id": "ks-zousks-71-1",
+			"izvor": "ks-zousks",
+			"odredba": "Član 71. stav (1)",
+			"naslov": "Vrata vozila javnog prevoza u kretanju",
+			"opis": "U vozilu javnog prevoza putnika vrata se ne smiju otvarati niti držati otvorenim tokom kretanja.",
+			"citat": "Vrata vozila javnog prevoza nije dozvoljeno otvarati, odnosno držati otvorenim tokom kretanja vozila.",
+			"vrsta": "pravilo",
+			"kazna": {
+				"min": 50,
+				"max": 250,
+				"odredba": "Član 105. stav (1) tačka hh)",
+				"citat": "Novčanom kaznom u iznosu od 50 KM do 250 KM kaznit će se za prekršaj fizičko lice- vozač vozila ako:"
+			},
+			"prekrsaji": [],
+			"clanovi": [],
+			"status": "potvrđeno"
+		},
+		{
+			"id": "ks-zousks-72-1",
+			"izvor": "ks-zousks",
+			"odredba": "Član 72. stav (1)",
+			"naslov": "Prevoz lica u tovarnom prostoru teretnog vozila",
+			"opis": "U tovarnom prostoru teretnog vozila dozvoljeno je prevoziti najviše pet lica koja utovaraju ili istovaraju teret, uz izuzetke za policiju i oružane snage.",
+			"citat": "U teretnom vozilu, osim u teretnom vozilu policije i oružanih snaga, u prostoru za smještaj tereta, dozvoljeno je prevoziti najviše pet lica koja utovaraju ili istovaraju teret ili obavljaju poljoprivredne ili druge radnje.",
+			"vrsta": "pravilo",
+			"kazna": {
+				"min": 50,
+				"max": 250,
+				"odredba": "Član 105. stav (1) tačka ii)",
+				"citat": "Novčanom kaznom u iznosu od 50 KM do 250 KM kaznit će se za prekršaj fizičko lice- vozač vozila ako:"
+			},
+			"prekrsaji": [],
+			"clanovi": [],
+			"status": "potvrđeno"
+		},
+		{
+			"id": "ks-zousks-74-3",
+			"izvor": "ks-zousks",
+			"odredba": "Član 74. stav (3)",
+			"naslov": "Dijete do šest godina na kolovozu",
+			"opis": "Dijete mlađe od šest godina smije biti pješak na kolovozu samo uz neposrednog pratioca starijeg od 16 godina.",
+			"citat": "Dijete do šest godina starosti može da učestvuje u saobraćaju kao pješak na kolovozu samo ako ima kao neposrednog pratioca lice starije od 16 godina.",
+			"vrsta": "pravilo",
+			"kazna": {
+				"min": 50,
+				"max": 250,
+				"odredba": "Član 105. stav (1) tačka kk)",
+				"citat": "Novčanom kaznom u iznosu od 50 KM do 250 KM kaznit će se za prekršaj fizičko lice- vozač vozila ako:"
+			},
+			"prekrsaji": [],
+			"clanovi": [],
+			"status": "potvrđeno"
+		},
+		{
+			"id": "ks-zousks-74-4",
+			"izvor": "ks-zousks",
+			"odredba": "Član 74. stav (4)",
+			"naslov": "Reflektirajuće obilježje za dijete",
+			"opis": "Od sumraka do svanuća i pri smanjenoj vidljivosti dijete na kolovozu mora imati vidljivo obilježje sa retroreflektivnim karakteristikama.",
+			"citat": "Od prvog sumraka do potpunog svanuća, kao i danju u slučaju smanjene vidljivosti tokom kretanja po kolovozu neosvijetljene ili slabo osvijetljene ceste, dijete mora imati na vidnom mjestu obilježje sa retroreflektivnim karakteristikama.",
+			"vrsta": "pravilo",
+			"kazna": {
+				"min": 50,
+				"max": 250,
+				"odredba": "Član 105. stav (1) tačka kk)",
+				"citat": "Novčanom kaznom u iznosu od 50 KM do 250 KM kaznit će se za prekršaj fizičko lice- vozač vozila ako:"
+			},
+			"prekrsaji": ["236-1-13"],
+			"clanovi": ["92"],
+			"status": "potvrđeno"
+		},
+		{
+			"id": "ks-zousks-82-1",
+			"izvor": "ks-zousks",
+			"odredba": "Član 82. stav (1)",
+			"naslov": "Parkiranje u dvostrukom redu",
+			"opis": "Zabranjeno je parkirati vozilo u dvostrukom redu na kolovozu, osim bicikla, mopeda, lakog motocikla i motocikla bez bočne prikolice.",
+			"citat": "Zabranjeno je parkirati na kolovozu vozila u dvostrukom redu, osim bicikla, mopeda, lakog motocikla i motocikla bez bočne prikolice.",
+			"vrsta": "pravilo",
+			"prekrsaji": [],
+			"clanovi": [],
+			"status": "potvrđeno"
+		},
+		{
+			"id": "ks-zousks-82-3",
+			"izvor": "ks-zousks",
+			"odredba": "Član 82. stav (3)",
+			"naslov": "Teretna vozila iznad 3.500 kg ne parkiraju u naselju",
+			"opis": "Vozila čija je najveća dozvoljena masa veća od 3.500 kg ne smiju se parkirati na javnim površinama u naseljima, osim na mjestima označenim za teretna vozila.",
+			"citat": "Vozilima čija je najveća dozvoljena masa veća od 3.500 kg nije dozvoljeno parkiranje na javnim površinama u naseljima, osim na mjestima koja su označena kao parkiralište za teretna vozila.",
+			"vrsta": "pravilo",
+			"prekrsaji": [],
+			"clanovi": [],
+			"status": "potvrđeno"
+		},
+		{
+			"id": "ks-zousks-86-1",
+			"izvor": "ks-zousks",
+			"odredba": "Član 86. stav (1)",
+			"naslov": "Olupine i neregistrovana vozila na javnim površinama",
+			"opis": "Zabranjeno je ostavljati oštećena, dotrajala, napuštena i neregistrovana vozila i olupine na javnim površinama, nanositi blato ili bacati otpatke.",
+			"citat": "Zabranjeno je na javnoj cesti, parking prostoru, javnoj garaži, trotoaru i drugim saobraćajnim površinama parkirati oštećena, dotrajala, napuštena i neregistrovana vozila i olupine, nanositi blato na cestu sa savremenim kolovozom ili ostavljati ili bacati otpatke ili predmete i materije koji mogu da ometaju ili ugrožavaju saobraćaj ili zagađuju okolinu.",
+			"vrsta": "pravilo",
+			"kazna": {
+				"min": 50,
+				"max": 250,
+				"odredba": "Član 105. stav (1) tačka rr)",
+				"citat": "Novčanom kaznom u iznosu od 50 KM do 250 KM kaznit će se za prekršaj fizičko lice- vozač vozila ako:"
+			},
+			"prekrsaji": ["236-1-1"],
+			"clanovi": ["26"],
+			"status": "potvrđeno"
+		}
+	]
+}

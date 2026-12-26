@@ -3,8 +3,11 @@
 	import { Badge } from '$lib/components/ui/badge';
 	import { Button } from '$lib/components/ui/button';
 	import * as Card from '$lib/components/ui/card';
+	import KantonalnaStavka from '$lib/components/KantonalnaStavka.svelte';
 	import { podijeliTekst } from '$lib/zakon';
 	import { sacuvajZakonStranicu } from '$lib/offline';
+	import { nadjiKanton, stavkeZaClan } from '$lib/kantoni';
+	import { odabraniKanton } from '$lib/kantonskiIzbor';
 	import { ArrowLeft, ArrowRight, WifiOff } from '@lucide/svelte';
 
 	let { data } = $props();
@@ -16,6 +19,8 @@
 	let stavkePoIndeksu = $derived(
 		new Map((izmjena?.stavke ?? []).map((s) => [s.indeks, s]))
 	);
+	let kanton = $derived(nadjiKanton($odabraniKanton));
+	let kantonStavke = $derived(kanton ? stavkeZaClan(kanton.id, clan.broj) : []);
 
 	let online = $state(true);
 	$effect(() => {
@@ -127,6 +132,29 @@
 			{/each}
 		</Card.Content>
 	</Card.Root>
+
+	{#if kanton && kantonStavke.length}
+		<Card.Root class="border-primary/40">
+			<Card.Header>
+				<div class="flex flex-wrap items-center gap-2">
+					<Card.Title>Kantonalno — {kanton.naziv}</Card.Title>
+					<Badge variant="secondary">{kanton.kratica}</Badge>
+				</div>
+				<Card.Description>
+					Kantonalni propisi uz ovaj član važe na području ovog kantona i prikazani su odvojeno od
+					ZOBS-a. Tekst ZOBS-a se ne mijenja.
+				</Card.Description>
+			</Card.Header>
+			<Card.Content class="space-y-3">
+				{#each kantonStavke as s (s.id)}
+					<KantonalnaStavka stavka={s} kantonId={kanton.id} />
+				{/each}
+				<Button variant="ghost" size="sm" href={`${base}/kantoni/${kanton.id}`}>
+					Priručnik: {kanton.naziv}
+				</Button>
+			</Card.Content>
+		</Card.Root>
+	{/if}
 
 	{#if data.djela.length}
 		<Card.Root>

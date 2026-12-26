@@ -351,6 +351,87 @@ await test('unknown route shows the 404 page', async () => {
 	assert((await p.locator('a[href$="/"]').count()) > 0, 'no link back home');
 });
 
+await test('kanton selector layers cantonal rules and persists', async () => {
+	await open(p, '/');
+	await p.evaluate(() => localStorage.removeItem('zoobs-kanton'));
+	await p.reload({ waitUntil: 'load' });
+	await p.waitForSelector('main');
+	const dugme = p.locator('header button[aria-label^="Odaberi kanton"]');
+	await dugme.waitFor();
+	assert((await dugme.innerText()).includes('BiH'), 'no-canton label missing');
+	await dugme.click();
+	const dijalog = p.locator('dialog[aria-label="Odaberi kanton"]');
+	await dijalog.waitFor();
+	await dijalog.getByRole('button', { name: /^Kanton Sarajevo/ }).click();
+	await p.waitForFunction(() => localStorage.getItem('zoobs-kanton') === 'ks');
+	assert((await dugme.innerText()).includes('KS'), 'header does not show KS after selection');
+
+	// Offence page: cantonal block is separate from the ZOBS legal basis.
+	await open(p, '/prekrsaj/236-1-4');
+	await p.getByText('Kantonalno — Kanton Sarajevo', { exact: true }).first().waitFor();
+	const tekst = await p.locator('main').innerText();
+	assert(tekst.includes('Kantonalna kazna: 50–250 KM'), 'cantonal fine missing');
+	assert(
+		(await p.locator('a[href="https://ms.ks.gov.ba/node/1434"]').count()) > 0,
+		'cantonal official source missing'
+	);
+	assert(tekst.includes('Pravna osnova'), 'ZOBS legal basis missing');
+
+	// Law article page shows the linked cantonal entry too.
+	await open(p, '/zakon/36');
+	await p.getByText('Kantonalno — Kanton Sarajevo', { exact: true }).first().waitFor();
+	assert(
+		(await p.locator('main').innerText()).includes('Radnja vozilom bez prethodne provjere sigurnosti'),
+		'cantonal entry missing on law article'
+	);
+
+	// Search page: selected canton adds a separate "Kantonalno" result section.
+	await open(p, '/');
+	await p.getByLabel('Pretraga prekršaja').fill('telefon slušalice');
+	await p.waitForTimeout(150);
+	await p.locator('#kantonalni-rezultati').waitFor();
+	assert(
+		(await p.locator('article#ks-zousks-35-5').count()) > 0,
+		'cantonal search result missing'
+	);
+
+	// Deselect: the cantonal block disappears and ZOBS stays as it was.
+	await p.locator('header button[aria-label^="Odaberi kanton"]').click();
+	await dijalog.getByRole('button', { name: /^Bez kantona/ }).click();
+	await p.waitForFunction(() => !localStorage.getItem('zoobs-kanton'));
+	await open(p, '/prekrsaj/236-1-4');
+	assert(
+		(await p.getByText('Kantonalno — Kanton Sarajevo', { exact: true }).count()) === 0,
+		'cantonal block stayed after deselect'
+	);
+});
+
+await test('kantonal handbook pages list cantons and entries', async () => {
+	await open(p, '/kantoni');
+	await p.getByRole('heading', { level: 1, name: 'Kantonalni priručnici' }).waitFor();
+	assert((await p.locator('main ul li').count()) >= 10, 'not all cantons listed');
+	const lista = await p.locator('main').innerText();
+	assert(lista.includes('Kanton Sarajevo'), 'KS missing from list');
+	assert(lista.includes('Nema unesenih propisa'), 'empty canton state missing');
+
+	await open(p, '/kantoni/ks');
+	await p.getByRole('heading', { level: 1, name: 'Kanton Sarajevo' }).waitFor();
+	const ks = await p.locator('main').innerText();
+	assert(
+		ks.includes('Zakon o uređenju saobraćaja na području Kantona Sarajevo'),
+		'KS source title missing'
+	);
+	assert(ks.includes('Radnja vozilom bez prethodne provjere sigurnosti'), 'KS entry missing');
+	assert(ks.includes('Kantonalna kazna: 50–250 KM'), 'KS fine missing');
+	assert(
+		(await p.locator('a[href="https://ms.ks.gov.ba/node/1434"]').count()) > 0,
+		'KS source link missing'
+	);
+
+	await open(p, '/kantoni/tk');
+	await p.getByText('Nema unesenih propisa').first().waitFor();
+});
+
 await test('top bar hides on scroll down and returns on scroll up', async () => {
 	await open(p, '/');
 	await p.evaluate(() => window.scrollTo(0, 500));
@@ -375,7 +456,9 @@ await test('no horizontal overflow on main pages', async () => {
 		'/zakon/235',
 		'/kategorije',
 		'/pokrivenost',
-		'/izmjene'
+		'/izmjene',
+		'/kantoni',
+		'/kantoni/ks'
 	]) {
 		await open(p, path);
 		const r = await p.evaluate(() => ({

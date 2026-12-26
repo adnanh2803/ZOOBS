@@ -11,6 +11,7 @@
 		Bookmark,
 		History,
 		Info,
+		Landmark,
 		Search,
 		SearchX,
 		SlidersHorizontal,
@@ -22,6 +23,9 @@
 	import { sacuvani, ukloniSacuvan } from '$lib/sacuvano';
 	import { skorePretrage, zapamtiPretragu, obrisiSkorePretrage } from '$lib/pretrage';
 	import PitajSheet from '$lib/components/PitajSheet.svelte';
+	import KantonalnaStavka from '$lib/components/KantonalnaStavka.svelte';
+	import { nadjiKanton, pretraziKanton, stavkeZaPrekrsaj } from '$lib/kantoni';
+	import { odabraniKanton } from '$lib/kantonskiIzbor';
 	import { KATEGORIJE, type Violation } from '$lib/types';
 
 	const STRANICA = 25;
@@ -60,6 +64,10 @@
 	let imaFilter = $derived(Boolean(kat || clan));
 	let brojFiltera = $derived((kat ? 1 : 0) + (clan ? 1 : 0));
 	let upit = $derived(q.trim());
+	let kanton = $derived(nadjiKanton($odabraniKanton));
+	let kantonPogoci = $derived(
+		kanton && upit.length >= MIN_UPIT ? pretraziKanton(kanton.id, upit) : []
+	);
 
 	/** Bookmarked offences that still exist in the offence map. */
 	let sacuvane = $derived(
@@ -137,6 +145,15 @@
 				>
 					<History size={16} aria-hidden="true" />
 					Važeća verzija: 35/2026 — šta je promijenjeno?
+				</Button>
+				<Button
+					variant="outline"
+					href="{base}/kantoni"
+					size="sm"
+					class="h-auto min-h-11 rounded-xl py-2 text-left whitespace-normal"
+				>
+					<Landmark size={16} aria-hidden="true" />
+					Kantonalni priručnici (10 kantona FBiH)
 				</Button>
 			</Card.Content>
 		</Card.Root>
@@ -371,6 +388,9 @@
 									{#if v.status === 'nacrt'}
 										<Badge variant="warning" class="h-5 px-2 text-[11px]">Nacrt</Badge>
 									{/if}
+									{#if kanton && stavkeZaPrekrsaj(kanton.id, v.id).length}
+										<Badge variant="outline" class="h-5 px-2 text-[11px]">Kantonalno</Badge>
+									{/if}
 									<span>{v.kategorija} · {v.clan_sankcije} · {v.ucinilac}</span>
 								</div>
 							</Card.Content>
@@ -392,7 +412,27 @@
 		</Button>
 	{/if}
 
-	{#if results.length === 0}
+	{#if kanton && kantonPogoci.length}
+		<section class="space-y-2" aria-labelledby="kantonalni-rezultati">
+			<div class="flex flex-wrap items-center gap-2">
+				<h2 id="kantonalni-rezultati" class="flex items-center gap-1.5 text-sm font-bold">
+					<Landmark size={16} class="text-primary" aria-hidden="true" />
+					Kantonalno — {kanton.naziv}
+				</h2>
+				<Badge variant="secondary" class="h-5 px-1.5 text-[11px]">{kanton.kratica}</Badge>
+				<a class="ml-auto text-xs text-primary underline" href={`${base}/kantoni/${kanton.id}`}
+					>Priručnik kantona</a
+				>
+			</div>
+			<div class="space-y-2">
+				{#each kantonPogoci as s (s.id)}
+					<KantonalnaStavka stavka={s} kantonId={kanton.id} />
+				{/each}
+			</div>
+		</section>
+	{/if}
+
+	{#if results.length === 0 && kantonPogoci.length === 0}
 		<EmptyState
 			icon={SearchX}
 			title="Nema rezultata"

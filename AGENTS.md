@@ -30,12 +30,32 @@ After every UI change:
   accuracy is still checked against `docs/zobs-2024.md` only.
 - The free Workers AI quota (10,000 Neurons/day) is the only budget: no key, no
   paid fallback, and a 503 is answered with "unavailable", not with a guess.
+- With a canton selected, cantonal entries retrieved by code (`stavkeZaPrekrsaj`)
+  may be added to the prompt as a separate `KANTONALNO` block; the answer must
+  label them as cantonal, never merge them with the ZOBS fine, and the sheet
+  shows them with their own source links.
+
+## Kantonalni priručnici
+
+- The 10 cantons of FBiH are listed in `src/lib/kantoni.ts`; only cantons with
+  official sources have entries (`src/lib/data/kantoni/<kanton>.json`).
+- Official cantonal acts are kept under `docs/source/kantoni/<kanton>/`, and the
+  quoted articles are frozen in `docs/kantoni/<kanton>/*.md`. Every `citat` and
+  `kazna.citat` must appear verbatim in that file (`scripts/validate-kantoni.mjs`).
+- Cantonal entries are additive: they show in a separate "Kantonalno" block with
+  their own source and badge. Never rewrite ZOBS text, fines or the 35/2026
+  overlay with cantonal rules, and never replace a ZOBS fine with a cantonal one.
+- Links to ZOBS offences (`prekrsaji`) and articles (`clanovi`) only when the
+  cantonal wording clearly addresses the same behaviour; if uncertain, leave the
+  link out or mark the entry `status: "nacrt"`, `needs_human: true` with
+  `napomena_zakonodavca`. See `docs/kantoni/README.md` before adding a canton.
 
 ## Builder vs tester
 - Builder drafts JSON from MD with exact quotes.
 - Tester independently verifies quote exists in MD and runs police queries (e.g. "0.9 promila", "brzina 25 preko") expecting single correct hit.
 - Machine gates, run after every batch:
   - `node scripts/validate-data.mjs` — ids unique, quotes present, nacrt/needs_human consistent, fines numeric.
+  - `node scripts/validate-kantoni.mjs` — cantonal quotes verbatim in their frozen document, links exist, drafts flagged.
   - `node scripts/coverage.mjs` — every tačka of čl. 232–239 present; exits non-zero while anything is unmapped.
   - `node scripts/tester-queries.mjs` — police queries and article queries hit the right record.
 - The coverage page (`/pokrivenost`) states the same numbers in the app; if it disagrees with the script, the script wins.

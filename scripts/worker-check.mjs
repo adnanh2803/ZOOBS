@@ -58,12 +58,14 @@ function ai() {
 	};
 }
 
-async function pitaj(env, upit) {
+async function pitaj(env, upit, kanton) {
+	const tijelo = { upit };
+	if (kanton !== undefined) tijelo.kanton = kanton;
 	const res = await worker.fetch(
 		new Request('https://zoobs.example/api/pitaj', {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({ upit })
+			body: JSON.stringify(tijelo)
 		}),
 		env
 	);
@@ -127,6 +129,46 @@ async function pitaj(env, upit) {
 	const prompt = JSON.stringify(pozivi[0]?.inputs?.messages ?? []);
 	check('prompt carries the draft status', prompt.includes('STATUS: NACRT'));
 	check('prompt asks to flag drafts explicitly', prompt.includes('VAŽNO'));
+}
+
+// --- Cantonal layer (Kanton Sarajevo) --------------------------------------
+{
+	const { pozivi, binding } = ai();
+	const r = await pitaj(
+		{ ASSETS, AI: binding },
+		'radnja vozilom bez prethodne provjere sigurnosti',
+		'ks'
+	);
+	check('canton question answers', r.status === 200 && typeof r.body.odgovor === 'string', r.status);
+	check('canton answer names the canton', r.body.kanton === 'ks', JSON.stringify(r.body));
+	check(
+		'cantonal source is returned',
+		(r.body.kantonalniIzvori ?? []).some((x) => x.id === 'ks-zousks-33-1'),
+		JSON.stringify(r.body.kantonalniIzvori)
+	);
+	const prompt = JSON.stringify(pozivi[0]?.inputs?.messages ?? []);
+	check('prompt carries the cantonal entry', prompt.includes('KANTONALNO (Kanton Sarajevo)'));
+	check(
+		'prompt tells the model cantonal rules are separate',
+		prompt.includes('ne mijenjaju ZOBS kaznu')
+	);
+}
+{
+	const { pozivi, binding } = ai();
+	const r = await pitaj(
+		{ ASSETS, AI: binding },
+		'radnja vozilom bez prethodne provjere sigurnosti'
+	);
+	check('without a canton no cantonal sources', r.body.kantonalniIzvori === undefined);
+	const prompt = JSON.stringify(pozivi[0]?.inputs?.messages ?? []);
+	check('without a canton the prompt has no cantonal block', !prompt.includes('KANTONALNO'));
+}
+{
+	// An unknown canton degrades to the state ZOBS answer instead of failing.
+	const { binding } = ai();
+	const r = await pitaj({ ASSETS, AI: binding }, 'vožnja bez kacige', 'nepostojeci');
+	check('unknown canton still answers', r.status === 200 && r.body.nema !== true, r.status);
+	check('unknown canton returns no cantonal sources', r.body.kantonalniIzvori === undefined);
 }
 
 // --- Failure modes ----------------------------------------------------------

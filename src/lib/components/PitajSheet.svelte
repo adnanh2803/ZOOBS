@@ -5,6 +5,7 @@
 	import { Button } from '$lib/components/ui/button';
 	import { Input } from '$lib/components/ui/input';
 	import { pitaj } from '$lib/pitaj';
+	import { odabraniKanton } from '$lib/kantonskiIzbor';
 	import { BookOpen, CircleAlert, LoaderCircle, Search, Sparkles, X } from '@lucide/svelte';
 
 	let {
@@ -77,12 +78,12 @@
 	}
 
 	async function posalji() {
-		const q = upit.trim();
-		if (stanje === 'cita' || q.length < 2) return;
-		poslaniUpit = q;
+		upit = upit.trim();
+		if (stanje === 'cita' || upit.length < 2) return;
+		poslaniUpit = upit;
 		stanje = 'cita';
 		ishod = null;
-		ishod = await pitaj(q);
+		ishod = await pitaj(upit, $odabraniKanton);
 		stanje = 'gotovo';
 	}
 
@@ -222,9 +223,31 @@
 						</div>
 					{/if}
 
+					{#if ishod.kantonalniIzvori.length && ishod.kantonId}
+						<div>
+							<h3 class="mb-2 text-xs font-bold tracking-wide text-muted-foreground uppercase">
+								Kantonalni izvori
+							</h3>
+							<ul class="space-y-2">
+								{#each ishod.kantonalniIzvori as k (k.id)}
+									<li>
+										<a
+											href="{base}/kantoni/{ishod.kantonId}#{k.id}"
+											class="block rounded-xl border border-border bg-card p-3 text-sm font-semibold"
+											onclick={zatvori}
+										>
+											{k.naslov}
+										</a>
+									</li>
+								{/each}
+							</ul>
+						</div>
+					{/if}
+
 					<p class="text-xs text-muted-foreground">
 						Odgovor je sastavljen samo iz navedenih zapisa. U slučaju neslaganja mjerodavan je
-						tekst objavljen u „Službenom glasniku BiH“ —
+						tekst objavljen u „Službenom glasniku BiH“{#if ishod.kantonalniIzvori.length}, odnosno
+							u službenim novinama kantona{/if} —
 						<a
 							class="text-primary underline"
 							href="https://www.parlament.ba/law/LawDetails?lawId=1218"

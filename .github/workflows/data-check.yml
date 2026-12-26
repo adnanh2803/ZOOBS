@@ -21,6 +21,8 @@ jobs:
         run: node scripts/coverage.mjs
       - name: Validate data (quotes verbatim, ids unique, drafts flagged)
         run: node scripts/validate-data.mjs
+      - name: Validate cantonal data (quotes verbatim, links exist, drafts flagged)
+        run: node scripts/validate-kantoni.mjs
       - name: Cross-reference audit (citations, overlay, aliases, QA fixture)
         run: node scripts/audit-data.mjs
       - name: Type check and build
