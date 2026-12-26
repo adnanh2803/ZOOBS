@@ -18,6 +18,19 @@ After every UI change:
 - Communication in English. App UI content in Bosnian only.
 - Every violation must show disclaimer link to official source.
 
+## AI assistant ("Pitaj")
+- The assistant may answer only from offence records retrieved by code
+  (`rangUpita()` in `src/lib/search.ts`), never from the model's own knowledge.
+  The prompt in `src/worker.ts` is part of the data rules: it forbids inventing
+  fines, points or article numbers, requires `nacrt` records to be flagged and
+  requires "Nema podatka u priručniku." when the records do not cover a question.
+- Every answer shows the records it used as tappable links plus the disclaimer
+  to the official source. Never remove the source cards or the disclaimer.
+- No prompt text, model output or question may become a source of law: legal
+  accuracy is still checked against `docs/zobs-2024.md` only.
+- The free Workers AI quota (10,000 Neurons/day) is the only budget: no key, no
+  paid fallback, and a 503 is answered with "unavailable", not with a guess.
+
 ## Builder vs tester
 - Builder drafts JSON from MD with exact quotes.
 - Tester independently verifies quote exists in MD and runs police queries (e.g. "0.9 promila", "brzina 25 preko") expecting single correct hit.

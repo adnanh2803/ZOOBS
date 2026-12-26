@@ -223,6 +223,79 @@ await test('recent searches are remembered, rerun and cleared', async () => {
 	);
 });
 
+await test('AI assistant answers from records, falls back to search', async () => {
+	let posljednjiUpit = null;
+	let odgovorApi = {
+		status: 200,
+		body: {
+			odgovor: 'Vožnja bez zakopčane zaštitne kacige kažnjava se sa 50 KM [1].',
+			izvori: ['237-1-15']
+		}
+	};
+	await p.route('**/api/pitaj', async (route) => {
+		posljednjiUpit = JSON.parse(route.request().postData() ?? '{}').upit ?? null;
+		await route.fulfill({
+			status: odgovorApi.status,
+			contentType: 'application/json',
+			body: JSON.stringify(odgovorApi.body)
+		});
+	});
+
+	// Success: a mocked Worker answer with the source records it used.
+	await open(p, '/');
+	await p.locator('main').getByRole('button', { name: 'Pitaj AI' }).click();
+	const sheet = p.getByRole('dialog', { name: 'Pitaj AI' });
+	await sheet.waitFor();
+	await sheet.getByLabel('Pitanje za AI pomoćnika').fill('vožnja bez kacige');
+	await sheet.getByRole('button', { name: 'Pitaj', exact: true }).click();
+	await sheet.getByText('Vožnja bez zakopčane zaštitne kacige kažnjava se sa 50 KM [1].').waitFor();
+	assert(posljednjiUpit === 'vožnja bez kacige', `sent ${posljednjiUpit}`);
+	assert((await sheet.innerText()).includes('Izvori iz priručnika'), 'sources heading');
+	const izvor = sheet.locator('a[href$="/prekrsaj/237-1-15"]');
+	await izvor.waitFor();
+	await izvor.click();
+	await p.waitForURL(/\/prekrsaj\/237-1-15/);
+
+	// No matching record: the sheet offers to run the same text as a search.
+	odgovorApi = { status: 200, body: { nema: true } };
+	await open(p, '/');
+	await p.locator('main').getByRole('button', { name: 'Pitaj AI' }).click();
+	await sheet.waitFor();
+	await sheet.getByLabel('Pitanje za AI pomoćnika').fill('kaciga');
+	await sheet.getByRole('button', { name: 'Pitaj', exact: true }).click();
+	await sheet.getByText('Nema podatka u priručniku').waitFor();
+	await sheet.getByRole('button', { name: /Pretraži „kaciga“/ }).click();
+	await p.waitForTimeout(150);
+	assert((await p.getByLabel('Pretraga prekršaja').inputValue()) === 'kaciga', 'query not filled');
+	assert((await readResults(p)).first === '237-1-15', 'fallback search results wrong');
+
+	// Unavailable (503): the sheet explains and still offers the search.
+	odgovorApi = { status: 503, body: { greska: 'nedostupno' } };
+	await open(p, '/');
+	await p.locator('main').getByRole('button', { name: 'Pitaj AI' }).click();
+	await sheet.waitFor();
+	await sheet.getByLabel('Pitanje za AI pomoćnika').fill('vožnja bez kacige');
+	await sheet.getByRole('button', { name: 'Pitaj', exact: true }).click();
+	await sheet.getByText('AI pomoćnik trenutno nije dostupan').waitFor();
+	await p.keyboard.press('Escape');
+	await p.waitForTimeout(150);
+	assert((await p.getByRole('dialog').count()) === 0, 'sheet did not close on Escape');
+
+	await p.unrouteAll();
+});
+
+await test('AI sheet fits a 390px phone without overflow', async () => {
+	await open(p, '/');
+	await p.locator('main').getByRole('button', { name: 'Pitaj AI' }).click();
+	await p.getByRole('dialog', { name: 'Pitaj AI' }).waitFor();
+	const r = await p.evaluate(() => ({
+		sw: document.documentElement.scrollWidth,
+		iw: innerWidth
+	}));
+	assert(r.sw <= r.iw + 1, `overflow ${r.sw} > ${r.iw}`);
+	await p.keyboard.press('Escape');
+});
+
 await test('theme toggle is remembered', async () => {
 	await open(p, '/');
 	const before = await p.evaluate(() => document.documentElement.classList.contains('dark'));

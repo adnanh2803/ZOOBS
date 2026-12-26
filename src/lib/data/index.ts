@@ -1,4 +1,4 @@
-import type { Violation, PosljedicaNesrece, Ucinilac } from '$lib/types';
+import type { Violation, PosljedicaNesrece, Ucinilac } from '../types';
 import aliases from './id-aliases.json';
 
 /** One numbered tačka of a sanction article, as authored from the frozen law text. */

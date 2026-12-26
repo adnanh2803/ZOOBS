@@ -25,6 +25,11 @@ jobs:
         run: node scripts/audit-data.mjs
       - name: Type check and build
         run: npm run check && npm run build
+
+      - name: Validate the Worker bundle and configuration
+        run: |
+          npx --yes wrangler@4 deploy --dry-run --outdir /tmp/wrangler-out
+          WORKER_DIR=/tmp/wrangler-out node scripts/worker-check.mjs
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
       - name: Browser checks (police queries and app smoke tests)

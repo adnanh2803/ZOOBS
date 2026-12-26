@@ -25,7 +25,7 @@ What each gate protects:
 | `validate-data.mjs` | paraphrased quotes, duplicate ids, inconsistent `nacrt`/`needs_human`, non-numeric fines |
 | `audit-data.mjs` | citations to non-existent articles or paragraphs, malformed `povezano`, broken aliases, unknown categories/liable parties, broken overlay entries, fixture ids that no longer exist |
 | `tester-queries.mjs` | search regressions (dialect-free terms, diacritic-free and synonym queries, numeric brackets, article and tačka queries) against the built site |
-| `qa-smoke.mjs` | broken routes, search clear/filters/empty state/deep-link editing, law links and law `?q=`, bookmarks, recent searches, theme persistence, header/bottom navigation modes, 404 page, scroll-hide top bar, offline PWA shell |
+| `qa-smoke.mjs` | broken routes, search clear/filters/empty state/deep-link editing, law links and law `?q=`, bookmarks, recent searches, theme persistence, header/bottom navigation modes, 404 page, scroll-hide top bar, offline PWA shell, AI sheet (answer with source cards, no-data fallback, 503 message, Escape, 390 px fit — `/api/pitaj` mocked) |
 
 CI runs all of the above on every push (`.github/workflows/data-check.yml`).
 
@@ -62,6 +62,15 @@ Phone, Safari (browser tab):
       a deep-linked query.
 - [ ] Offence page: fine visible without zooming, copy buttons, norm links open
       `/zakon/N#p-…`, bookmark toggle saved and removed.
+- [ ] Pitaj AI (only on the published Cloudflare app, `zoobs…workers.dev`):
+      button under the search field opens the sheet prefilled with the search
+      text; an in-scope question returns a short answer whose source cards open
+      the offence pages; a `nacrt` record is flagged as a draft in the answer; an
+      out-of-scope question says "Nema podatka u priručniku." and offers
+      "Pretraži"; "Pretraži" closes the sheet and fills the search. Offline or
+      with no quota the sheet says "AI pomoćnik trenutno nije dostupan" and
+      search still works. On the FreeMilk preview / GitHub Pages the same
+      message is expected.
 - [ ] Law tab: section list, article text, search hit opens the paragraph and
       highlights it, previous/next article, 35/2026 badges and deleted paragraphs.
 - [ ] Theme toggle switches instantly (no staggered colours), survives reload,

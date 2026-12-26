@@ -25,6 +25,39 @@ node scripts/coverage.mjs        # mapped vs. every tačka in the law (exit 1 if
 node scripts/audit-data.mjs      # citations, overlay, aliases, QA fixture
 ```
 
+## AI answers ("Pitaj")
+
+The published Cloudflare app has a **Pitaj AI** button under the search field. It
+opens a sheet that sends the question to `POST /api/pitaj` on the same Worker
+(`src/worker.ts`, configured in `wrangler.jsonc`). Retrieval is done in code by
+`rangUpita()` in `src/lib/search.ts`; only the top matching records are sent to
+Cloudflare Workers AI, and the Worker instructs the model to answer from those
+records alone, flag `nacrt` drafts and say "Nema podatka u priručniku." when they
+do not cover the question. The reply carries the ids of the records used, which
+the sheet shows as tappable source cards. No records matched means no model call.
+
+- Free: Workers AI on the Workers Free plan gives 10,000 Neurons per day (resets
+  00:00 UTC, roughly a few hundred short answers). When the quota is spent or the
+  call fails the endpoint returns 503 and the sheet says the assistant is
+  unavailable; search and the law text keep working.
+- No API key anywhere: the Worker holds the `AI` binding (`wrangler.jsonc`), and
+  the browser only calls `/api/pitaj`.
+- Model: `@cf/meta/llama-3.1-8b-instruct-fp8-fast`, set in one constant at the top
+  of `src/worker.ts`.
+- The FreeMilk preview and GitHub Pages are static, so `/api/pitaj` does not exist
+  there and the sheet shows the "trenutno nije dostupan" message. Questions are
+  not stored and there is no rate limiting beyond the 300-character cap and the
+  daily free allocation.
+- Deploy: Workers Builds runs `npm run build` and `npx wrangler deploy`; the
+  `wrangler.jsonc` serves `build/` as static assets with the Worker in front of
+  `/api/*`. Workers AI must be enabled once on the Cloudflare account (Workers &
+  Pages → AI). `npx --yes wrangler@4 deploy --dry-run --outdir /tmp/wrangler-out`
+  checks the bundle and configuration without deploying, and
+  `WORKER_DIR=/tmp/wrangler-out node scripts/worker-check.mjs` exercises the
+  Worker with a fake AI binding (retrieval, prompt rules, no-data path, 503s,
+  input checks); CI runs both after the build, so Wrangler stays out of
+  `package.json` and `npm ci`.
+
 ## QA
 
 The full plan (automated gates, law review and device checklist) is in

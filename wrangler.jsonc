@@ -1,0 +1,17 @@
+{
+	"name": "zoobs",
+	"main": "src/worker.ts",
+	"compatibility_date": "2026-12-01",
+	// The built static site is served by the Worker, so the app and its API
+	// share one origin (no CORS, no second host).
+	"assets": {
+		"directory": "./build",
+		"binding": "ASSETS",
+		"not_found_handling": "404-page",
+		"run_worker_first": ["/api/*"]
+	},
+	// Workers AI: free daily allocation on the Workers Free plan, no API key.
+	"ai": {
+		"binding": "AI"
+	}
+}

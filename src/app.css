@@ -131,6 +131,12 @@ input[type='search']::-webkit-search-decoration {
 	appearance: none;
 }
 
+/* AI answer sheet: a bottom sheet on phones, a centered dialog on wider
+   screens; the backdrop dims the page behind it. */
+.pitaj-dialog::backdrop {
+	background: rgb(0 0 0 / 0.55);
+}
+
 /* Phone navigation: the installed app gets the fixed bottom tab bar like a
    native app; a browser tab (Safari has its own bottom toolbar) gets the same
    tabs fixed under the header instead, so two bottom bars never stack. */

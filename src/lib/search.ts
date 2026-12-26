@@ -1,6 +1,6 @@
-import type { Violation } from '$lib/types';
-import { violations } from '$lib/data';
-import { sklopi } from '$lib/tekst';
+import type { Violation } from './types';
+import { violations } from './data';
+import { sklopi } from './tekst';
 
 export { violations };
 
@@ -161,4 +161,183 @@ export function searchViolations(q: string, kategorija = ''): Violation[] {
 		scored.push({ v: z.v, score });
 	}
 	return scored.sort((a, b) => b.score - a.score).map((s) => s.v);
+}
+
+/** Question words and filler that say nothing about which offence is meant. */
+const STOP_RIJECI = new Set([
+	'a',
+	'ako',
+	'ali',
+	'bez',
+	'bi',
+	'bio',
+	'bila',
+	'bilo',
+	'biti',
+	'da',
+	'do',
+	'ga',
+	'gdje',
+	'gde',
+	'i',
+	'ili',
+	'ima',
+	'imam',
+	'iz',
+	'je',
+	'jer',
+	'jos',
+	'kad',
+	'kada',
+	'kako',
+	'kakva',
+	'kakav',
+	'kakvo',
+	'ko',
+	'koga',
+	'koja',
+	'koje',
+	'koji',
+	'kolika',
+	'koliki',
+	'koliko',
+	'kroz',
+	'li',
+	'me',
+	'mi',
+	'moze',
+	'mozes',
+	'na',
+	'nad',
+	'nas',
+	'ne',
+	'nego',
+	'nije',
+	'o',
+	'od',
+	'oko',
+	'on',
+	'ona',
+	'ono',
+	'ova',
+	'ovaj',
+	'ovo',
+	'po',
+	'pod',
+	'preko',
+	'prema',
+	'pri',
+	'sa',
+	'sam',
+	'samo',
+	'se',
+	'si',
+	'smije',
+	'smijem',
+	'smo',
+	'sta',
+	'ste',
+	'su',
+	'sve',
+	'ta',
+	'taj',
+	'te',
+	'ti',
+	'to',
+	'tom',
+	'treba',
+	'trebam',
+	'tu',
+	'u',
+	'uz',
+	'vec',
+	'vi',
+	'vise',
+	'za',
+	'zasto',
+	'zato',
+	'zbog',
+	'sto',
+	'kazna',
+	'kazne',
+	'kaznu',
+	'kaznom',
+	'kazni',
+	'novcana',
+	'novcane',
+	'prekrsaj',
+	'prekrsaja',
+	'propis',
+	'propisa',
+	'zakon',
+	'zakona',
+	'policija',
+	'policajac',
+	'policajca',
+	'sluzbenik',
+	'raditi',
+	'uraditi'
+]);
+
+/** Drops a trailing case vowel so "vožnju" matches "vožnja", "pojasa" "pojas". */
+function koren(rijec: string): string {
+	return rijec.length > 4 && /[aeiou]$/.test(rijec) ? rijec.slice(0, -1) : rijec;
+}
+
+/**
+ * Records for a free-form question ("Kolika je kazna za vožnju bez pojasa?").
+ * Unlike the strict every-word search, filler words are dropped and records
+ * are ranked by how many meaningful words they match and where (title above
+ * headings above text). Used by the "Pitaj" endpoint to choose the records the
+ * model may answer from; returns nothing when no record matches at all.
+ */
+export function rangUpita(upit: string, najvise = 5): Violation[] {
+	const query = sklopi(upit.trim());
+	if (!query) return [];
+
+	const poClanu = parseClanQuery(query);
+	if (poClanu) return poClanu.slice(0, najvise);
+
+	// A citation inside a sentence ("šta kaže član 235").
+	const citat = query.match(/\b(?:clan|cl\.?)\s*(\d{2,3}[a-z]?)\b/);
+	if (citat) {
+		const nadjeni = violations.filter((v) => v.clan_broj.toLowerCase() === citat[1]);
+		if (nadjeni.length > 0) return nadjeni.slice(0, najvise);
+	}
+
+	const ranged = parseRangeQuery(query);
+	if (ranged && ranged.length > 0) return ranged.slice(0, najvise);
+
+	const ociscen = query.replace(/[^a-z0-9\s]+/g, ' ').replace(/\s+/g, ' ');
+	const grupe: string[][] = [];
+	for (const alt of pripremiUpit(ociscen)) {
+		const izvorna = alt[0];
+		if (izvorna.length < 3 || STOP_RIJECI.has(izvorna) || /^\d+$/.test(izvorna)) continue;
+		const koreni = [...new Set(alt.map(koren).filter((w) => w.length >= 3))];
+		if (koreni.length > 0) grupe.push(koreni);
+	}
+	if (grupe.length === 0) return [];
+
+	const ocjene: { v: Violation; broj: number; score: number }[] = [];
+	for (const z of ZAPISI) {
+		let broj = 0;
+		let score = 0;
+		for (const alt of grupe) {
+			if (alt.some((w) => z.naziv.includes(w))) {
+				broj++;
+				score += 3;
+			} else if (alt.some((w) => z.head.includes(w))) {
+				broj++;
+				score += 2;
+			} else if (alt.some((w) => z.body.includes(w))) {
+				broj++;
+				score += 1;
+			}
+		}
+		if (broj > 0) ocjene.push({ v: z.v, broj, score });
+	}
+	return ocjene
+		.sort((a, b) => b.broj - a.broj || b.score - a.score)
+		.slice(0, najvise)
+		.map((o) => o.v);
 }

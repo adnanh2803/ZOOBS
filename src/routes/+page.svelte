@@ -14,12 +14,14 @@
 		Search,
 		SearchX,
 		SlidersHorizontal,
+		Sparkles,
 		X
 	} from '@lucide/svelte';
 	import { searchViolations, violations } from '$lib/search';
 	import { podijeliTekst } from '$lib/tekst';
 	import { sacuvani, ukloniSacuvan } from '$lib/sacuvano';
 	import { skorePretrage, zapamtiPretragu, obrisiSkorePretrage } from '$lib/pretrage';
+	import PitajSheet from '$lib/components/PitajSheet.svelte';
 	import { KATEGORIJE, type Violation } from '$lib/types';
 
 	const STRANICA = 25;
@@ -33,6 +35,7 @@
 	let polje = $state<HTMLInputElement | null>(null);
 	let info = $state(false);
 	let filteri = $state(false);
+	let pitajOtvoren = $state(false);
 	// Deep links: detail "Povezano" chips and kategorije cards navigate to /?q= / ?kat=.
 	// Sync on URL change only (untrack keeps typing from being overwritten by the
 	// old URL value, and the same-route client nav reuses the component instance).
@@ -215,6 +218,18 @@
 				<X aria-hidden="true" />
 			</Button>
 		{/if}
+	</div>
+
+	<PitajSheet bind:otvoren={pitajOtvoren} upitPocetni={upit} pretrazi={postaviPretragu} />
+	<div class="flex flex-wrap items-center gap-2">
+		<Button
+			variant="outline"
+			class="h-11 rounded-full"
+			onclick={() => (pitajOtvoren = true)}
+		>
+			<Sparkles aria-hidden="true" />
+			Pitaj AI
+		</Button>
 	</div>
 
 	{#if !q.trim() && $skorePretrage.length}
@@ -400,6 +415,14 @@
 					>
 						<Search size={16} aria-hidden="true" />
 						Pretraži tekst zakona za „{upit}“
+					</Button>
+					<Button
+						variant="outline"
+						class="h-auto min-h-11 rounded-full py-2 whitespace-normal"
+						onclick={() => (pitajOtvoren = true)}
+					>
+						<Sparkles aria-hidden="true" />
+						Pitaj AI o „{upit}“
 					</Button>
 				{/if}
 				{#if predlozi.length}
