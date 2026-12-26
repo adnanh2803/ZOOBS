@@ -250,7 +250,10 @@ await test('AI assistant answers from records, falls back to search', async () =
 	await sheet.getByRole('button', { name: 'Pitaj', exact: true }).click();
 	await sheet.getByText('Vožnja bez zakopčane zaštitne kacige kažnjava se sa 50 KM [1].').waitFor();
 	assert(posljednjiUpit === 'vožnja bez kacige', `sent ${posljednjiUpit}`);
-	assert((await sheet.innerText()).includes('Izvori iz priručnika'), 'sources heading');
+	assert(
+		(await sheet.innerText()).toLowerCase().includes('izvori iz priručnika'),
+		'sources heading'
+	);
 	const izvor = sheet.locator('a[href$="/prekrsaj/237-1-15"]');
 	await izvor.waitFor();
 	await izvor.click();
