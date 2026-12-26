@@ -36,7 +36,7 @@ Odgovaraš ISKLJUČIVO na osnovu zapisa iz priručnika koji su priloženi u poru
 3. Ako zapisi ne sadrže odgovor, odgovori tačno: „Nema podatka u priručniku.“
 4. Ako zapis ima oznaku Nacrt, upozori da je to nacrt i da treba provjeriti prije primjene.
 5. Ne računaj iznose koji nisu navedeni u zapisima (npr. zbir kazni, umanjenja).
-6. Piši na bosanskom jeziku, kratko i jasno: 2 do 4 rečenice, običan tekst bez Markdown naslova i lista.
+6. Piši na bosanskom jeziku, kratko i jasno: 2 do 4 rečenice, običan tekst bez Markdown naslova i lista. Kada zapis navodi kaznu, bodove ili zabranu, navedi ih.
 7. Ne pominji proces, modele ni da si AI osim ako korisnik to izričito pita.`;
 
 function iznos(min: number, max: number): string {
@@ -105,13 +105,21 @@ async function odgovoriNaPitanje(env: Env, upit: string): Promise<Response> {
 	if (!env.AI) return json({ greska: GRESKA_NEDOSTUPNO }, 503);
 
 	const zapisi = nadjeni.map((v, i) => opisZapisa(v, i + 1)).join('\n\n');
+	// The drafts are known here, so the warning is asked for explicitly rather
+	// than left to the model to notice in the record text.
+	const nacrti = nadjeni
+		.map((v, i) => (v.status === 'nacrt' ? `[${i + 1}]` : null))
+		.filter((x): x is string => x !== null);
+	const upozorenjeNacrt = nacrti.length
+		? `\n\nVAŽNO: ${nacrti.join(', ')} ${nacrti.length > 1 ? 'su označeni' : 'je označen'} kao NACRT (nije pravno potvrđeno). U odgovoru obavezno napomeni da je to nacrt i da ga treba provjeriti prije primjene.`
+		: '';
 	try {
 		const rezultat = await env.AI.run(MODEL, {
 			messages: [
 				{ role: 'system', content: UPUTSTVO },
 				{
 					role: 'user',
-					content: `Pitanje: ${upit}\n\nZapisi iz priručnika:\n\n${zapisi}`
+					content: `Pitanje: ${upit}\n\nZapisi iz priručnika:\n\n${zapisi}${upozorenjeNacrt}`
 				}
 			],
 			temperature: 0.2,

@@ -118,6 +118,17 @@ async function pitaj(env, upit) {
 	check('no-data answer carries no sources', r.body.izvori === undefined);
 }
 
+// Draft records are named in the prompt so the model must flag them.
+{
+	const { pozivi, binding } = ai();
+	const r = await pitaj({ ASSETS, AI: binding }, 'alkohol 0,5 promila');
+	check('draft query answers', r.status === 200, r.status);
+	check('draft query returns draft records', (r.body.izvori ?? []).length > 0, String(r.body.izvori));
+	const prompt = JSON.stringify(pozivi[0]?.inputs?.messages ?? []);
+	check('prompt carries the draft status', prompt.includes('STATUS: NACRT'));
+	check('prompt asks to flag drafts explicitly', prompt.includes('VAŽNO'));
+}
+
 // --- Failure modes ----------------------------------------------------------
 {
 	// A record matched but the AI binding is missing (preview, misconfiguration).
