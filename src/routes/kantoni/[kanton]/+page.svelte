@@ -48,7 +48,7 @@
 		</Button>
 	</div>
 
-	{#if podaci?.izvori.length}
+	{#if podaci && podaci.izvori.length}
 		<Card.Root>
 			<Card.Header>
 				<Card.Title>Izvori</Card.Title>
